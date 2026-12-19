@@ -1,6 +1,7 @@
 "use client";
 
 import type { SwapCheck } from "@/domain/compatibility/types";
+import { rankedReasonCodes } from "@/domain/explanations";
 import { formatEur, formatEurDelta, formatEurPerGram, formatGramDelta } from "@/domain/format";
 import { useI18n } from "@/lib/i18n";
 import type { Component } from "@/domain/schemas";
@@ -19,7 +20,7 @@ interface SwapCardProps {
 export function SwapCard({ component, delta, check, selected, onSelect }: SwapCardProps) {
   const { locale, t } = useI18n();
   const unfit = check.status === "incompatible";
-  const codes = check.results.filter((r) => r.status !== "ok").map((r) => r.code);
+  const codes = rankedReasonCodes(check);
   const perGram =
     delta.eurPerGramSaved !== null
       ? t("swap.perGramSaved", { price: formatEurPerGram(delta.eurPerGramSaved, locale) })

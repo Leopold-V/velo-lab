@@ -55,3 +55,22 @@ export function formatEurPerGram(value: number, locale: FormatLocale = "en"): st
     maximumFractionDigits: 2,
   }).format(value);
 }
+
+function millimetresFormatter(locale: FormatLocale) {
+  return new Intl.NumberFormat(intlLocale(locale), { maximumFractionDigits: 1 });
+}
+
+/** A length from the catalog, e.g. "28 mm" / "27,5 mm" in French. */
+export function formatMillimetres(value: number, locale: FormatLocale = "en"): string {
+  return `${millimetresFormatter(locale).format(value)} mm`;
+}
+
+/** An inclusive range, e.g. "25–32 mm". */
+export function formatMillimetreRange(
+  min: number,
+  max: number,
+  locale: FormatLocale = "en",
+): string {
+  const format = millimetresFormatter(locale);
+  return `${format.format(min)}–${format.format(max)} mm`;
+}

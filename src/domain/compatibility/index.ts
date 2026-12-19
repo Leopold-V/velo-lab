@@ -9,3 +9,4 @@ export * from "./shifting-system";
 export * from "./tire-clearance";
 export * from "./tire-rim";
 export * from "./types";
+export * from "./codes";

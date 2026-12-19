@@ -234,8 +234,16 @@ interface Identification {
 
 ### 8.2 Explanations (text model)
 
-- **Model:** a Token Factory text model, configured via `NEBIUS_TEXT_MODEL`.
-- **Input:** the structured compatibility result (§9) and the two components.
+- **Deterministic first (built):** `src/domain/explanations.ts` turns every `checkSwap` result into
+  ordered sentences (i18n keys + typed params read from the catalog/frame data: axle standard,
+  freehub mount, tire width…), worst first (incompatible → warning/extra parts → unknown → what
+  carries over), merged to a few lines; `src/lib/explanation-text.ts` renders them in FR/EN. Every
+  rule code and extra-part id has an explanation (enforced by types and tests). This works with no
+  key and is what the swap panel shows.
+- **Model (later):** a Token Factory text model, configured via `NEBIUS_TEXT_MODEL`, may only
+  rephrase that structured explanation.
+- **Input:** the structured compatibility result (§9), its deterministic explanation and the two
+  components.
 - **Output:** 1–3 plain-language sentences. Must not introduce numbers not present in the input.
 - Results are cached by (componentA, componentB, bike constraints).
 
