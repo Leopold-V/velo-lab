@@ -5,12 +5,12 @@ app comes from here, and every entry says where it came from (docs/SPEC.md §5: 
 
 ## Files
 
-| File                      | Slots                                                                        |
-| ------------------------- | ---------------------------------------------------------------------------- |
-| `catalog/drivetrain.json` | cassette, chain, crankset, rearDerailleur, frontDerailleur, shifters, brakes |
-| `catalog/wheels.json`     | wheelset                                                                     |
-| `catalog/tires.json`      | tires                                                                        |
-| `catalog/cockpit.json`    | handlebar, stem, seatpost, saddle, pedals                                    |
+| File                                                              | Slots                                                                        |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `catalog/drivetrain-shimano.json`, `catalog/drivetrain-sram.json` | cassette, chain, crankset, rearDerailleur, frontDerailleur, shifters, brakes |
+| `catalog/wheels.json`                                             | wheelset                                                                     |
+| `catalog/tires.json`                                              | tires                                                                        |
+| `catalog/cockpit.json`                                            | handlebar, stem, seatpost, saddle, pedals                                    |
 
 Each file is a JSON array of components matching `componentSchema` (`src/domain/schemas/component.ts`).
 `src/lib/catalog.test.ts` validates every file in CI.
