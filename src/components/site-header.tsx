@@ -16,21 +16,29 @@ const NAV: { page: SitePage; href: string; labelKey: MessageKey }[] = [
 export function SiteHeader({ active, children }: { active: SitePage; children?: ReactNode }) {
   const { t } = useI18n();
   return (
-    <header className="flex h-14 shrink-0 items-center gap-4 border-b border-line bg-surface px-4 sm:gap-8 sm:px-10">
-      <Link href="/" className="font-display text-lg font-bold tracking-[0.18em] text-ink">
+    // Mobile (< sm): wordmark + actions on the first row, nav as a second row so nothing overflows
+    // at 375 px. From sm up: one 56 px row, as in the mockup.
+    <header className="flex shrink-0 flex-wrap items-center gap-x-4 border-b border-line bg-surface px-4 sm:h-14 sm:flex-nowrap sm:gap-8 sm:px-10">
+      <Link
+        href="/"
+        className="flex h-14 items-center font-display text-lg font-bold tracking-[0.18em] text-ink sm:h-auto"
+      >
         VELO LAB
       </Link>
-      <nav aria-label={t("nav.main")} className="flex items-center gap-4 text-[15px] sm:gap-6">
+      <nav
+        aria-label={t("nav.main")}
+        className="order-last -mx-4 flex w-[calc(100%+2rem)] items-center gap-6 border-t border-line px-4 text-[15px] sm:order-none sm:mx-0 sm:w-auto sm:border-t-0 sm:px-0"
+      >
         {NAV.map((item) => (
           <Link
             key={item.page}
             href={item.href}
             aria-current={active === item.page ? "page" : undefined}
-            className={
+            className={`flex h-11 items-center sm:h-auto ${
               active === item.page
                 ? "border-b-2 border-signal pb-0.5 font-medium text-ink"
                 : "text-ink-muted"
-            }
+            }`}
           >
             {t(item.labelKey)}
           </Link>
