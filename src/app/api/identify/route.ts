@@ -26,6 +26,13 @@ export async function POST(request: Request): Promise<Response> {
     );
   }
 
+  const contentLength = Number(request.headers.get("content-length") ?? 0);
+  if (contentLength > 1_500_000) {
+    return Response.json(
+      { error: "That photo payload is too large. It should be resized to 1280 px in the browser." },
+      { status: 413 },
+    );
+  }
   const body: unknown = await request.json().catch(() => null);
   const parsed = identifyRequestSchema.safeParse(body);
   if (!parsed.success) {

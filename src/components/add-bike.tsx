@@ -58,7 +58,12 @@ export function AddBike() {
         setError(message);
         return;
       }
-      const result = identifyResponseSchema.parse(payload);
+      const parsedResult = identifyResponseSchema.safeParse(payload);
+      if (!parsedResult.success) {
+        setError("Identification returned an unreadable answer. Your photo was not stored.");
+        return;
+      }
+      const result = parsedResult.data;
       const saved = savePendingIdentification({
         version: 1,
         demo: result.demo,
@@ -66,8 +71,16 @@ export function AddBike() {
         photoDataUrl: photo.storageDataUrl,
       });
       if (!saved) {
-        setError("This browser refused to keep the photo for the next step. Try again.");
-        return;
+        // Session storage quota: keep the identifications, drop the photo copy, still proceed.
+        const savedWithoutPhoto = savePendingIdentification({
+          version: 1,
+          demo: result.demo,
+          identifications: result.identifications,
+        });
+        if (!savedWithoutPhoto) {
+          setError("This browser refused to keep the result for the next step. Try again.");
+          return;
+        }
       }
       router.push("/review");
     } catch {

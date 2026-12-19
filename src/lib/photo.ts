@@ -20,6 +20,31 @@ function isHeic(file: File): boolean {
 }
 
 async function decode(file: File): Promise<ImageBitmap | HTMLImageElement> {
+  // Probe dimensions first so the bitmap can be decoded already reduced to 1280 px instead of
+  // materialising a full-resolution phone photo (tab-crash risk on mobile).
+  try {
+    const probeUrl = URL.createObjectURL(file);
+    try {
+      const probe = new Image();
+      await new Promise<void>((resolve, reject) => {
+        probe.onload = () => resolve();
+        probe.onerror = () => reject(new Error("probe-failed"));
+        probe.src = probeUrl;
+      });
+      const scale = Math.min(1, 1280 / Math.max(probe.naturalWidth, probe.naturalHeight));
+      if (scale < 1) {
+        return await createImageBitmap(file, {
+          resizeWidth: Math.max(1, Math.round(probe.naturalWidth * scale)),
+          resizeHeight: Math.max(1, Math.round(probe.naturalHeight * scale)),
+          resizeQuality: "high",
+        });
+      }
+    } finally {
+      URL.revokeObjectURL(probeUrl);
+    }
+  } catch {
+    // Resize decode unsupported for this browser/format: fall through.
+  }
   try {
     return await createImageBitmap(file);
   } catch {
@@ -60,7 +85,12 @@ function encodeJpeg(
 
 export async function processBikePhoto(file: File): Promise<ProcessedPhoto> {
   if (!file.type.startsWith("image/") && !isHeic(file)) {
-    throw new PhotoError("not-an-image");
+    throw new PhotoError(
+      "That file is not a photo. Choose a JPEG or PNG of the whole bike, drive side.",
+    );
+  }
+  if (file.size > 25 * 1024 * 1024) {
+    throw new PhotoError("That photo is over 25 MB. Export a smaller JPEG copy and try again.");
   }
   let source: ImageBitmap | HTMLImageElement;
   try {
@@ -74,11 +104,13 @@ export async function processBikePhoto(file: File): Promise<ProcessedPhoto> {
   }
   try {
     return {
-      identifyDataUrl: encodeJpeg(source, 1600, 0.82),
-      storageDataUrl: encodeJpeg(source, 1000, 0.75),
+      identifyDataUrl: encodeJpeg(source, 1280, 0.8),
+      storageDataUrl: encodeJpeg(source, 900, 0.72),
       width: source.width,
       height: source.height,
     };
+  } catch {
+    throw new PhotoError("That photo could not be prepared. Try a smaller JPEG of the whole bike.");
   } finally {
     if ("close" in source) source.close();
   }

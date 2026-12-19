@@ -16,9 +16,19 @@ import {
  * garage stays on the rider's device.
  */
 
+// useSyncExternalStore requires a cached snapshot: returning a freshly parsed object on every
+// call makes React re-render forever ("getSnapshot should be cached") and crashes the page.
+// Cache by the raw stored string so identity is stable until storage actually changes.
+let savedGarageCache: { raw: string | null; value: SavedGarage | null } | null = null;
+let pendingCache: { raw: string | null; value: PendingIdentification | null } | null = null;
+
 export function loadSavedGarage(): SavedGarage | null {
   try {
-    return parseSavedGarage(window.localStorage.getItem(GARAGE_STORAGE_KEY));
+    const raw = window.localStorage.getItem(GARAGE_STORAGE_KEY);
+    if (savedGarageCache && savedGarageCache.raw === raw) return savedGarageCache.value;
+    const value = parseSavedGarage(raw);
+    savedGarageCache = { raw, value };
+    return value;
   } catch {
     return null;
   }
@@ -28,6 +38,7 @@ export function loadSavedGarage(): SavedGarage | null {
 export function saveGarage(garage: SavedGarage): boolean {
   try {
     window.localStorage.setItem(GARAGE_STORAGE_KEY, serializeSavedGarage(garage));
+    savedGarageCache = null;
     return true;
   } catch {
     return false;
@@ -37,6 +48,7 @@ export function saveGarage(garage: SavedGarage): boolean {
 export function clearSavedGarage(): void {
   try {
     window.localStorage.removeItem(GARAGE_STORAGE_KEY);
+    savedGarageCache = null;
   } catch {
     // Nothing to clear if storage is unavailable.
   }
@@ -44,7 +56,11 @@ export function clearSavedGarage(): void {
 
 export function loadPendingIdentification(): PendingIdentification | null {
   try {
-    return parsePendingIdentification(window.sessionStorage.getItem(PENDING_IDENTIFICATION_KEY));
+    const raw = window.sessionStorage.getItem(PENDING_IDENTIFICATION_KEY);
+    if (pendingCache && pendingCache.raw === raw) return pendingCache.value;
+    const value = parsePendingIdentification(raw);
+    pendingCache = { raw, value };
+    return value;
   } catch {
     return null;
   }
@@ -56,6 +72,7 @@ export function savePendingIdentification(pending: PendingIdentification): boole
       PENDING_IDENTIFICATION_KEY,
       serializePendingIdentification(pending),
     );
+    pendingCache = null;
     return true;
   } catch {
     return false;
@@ -65,6 +82,7 @@ export function savePendingIdentification(pending: PendingIdentification): boole
 export function clearPendingIdentification(): void {
   try {
     window.sessionStorage.removeItem(PENDING_IDENTIFICATION_KEY);
+    pendingCache = null;
   } catch {
     // Nothing to clear if storage is unavailable.
   }
