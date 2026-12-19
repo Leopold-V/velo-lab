@@ -61,3 +61,16 @@ export function getServerEnv(): ServerEnv {
 export function getVisionEnv(): VisionEnv {
   return parseVisionEnv(process.env);
 }
+
+/**
+ * Vision env if fully configured, else null. Lets /api/identify answer in explicit demo mode
+ * until the Nebius key arrives, instead of failing. A partially configured env is still null
+ * here (demo), never a half-working real call.
+ */
+export function getVisionEnvOrNull(): VisionEnv | null {
+  try {
+    return parseVisionEnv(process.env);
+  } catch {
+    return null;
+  }
+}

@@ -16,9 +16,21 @@ export const frameConstraintsSchema = z.object({
 
 export type FrameConstraints = z.infer<typeof frameConstraintsSchema>;
 
-/** A slot is either matched to a catalog component or known to be there but unidentified. */
+/**
+ * A slot is matched to a catalog component, entered by hand by the rider (brand + model
+ * free text, weight unknown — never invented, excluded from totals), or known to be there
+ * but unidentified. Older saved bikes without manual parts still parse.
+ */
+export const manualPartSchema = z.strictObject({
+  manual: z.literal(true),
+  brand: z.string().trim().min(1).max(80),
+  model: z.string().trim().min(1).max(120),
+});
+export type ManualPart = z.infer<typeof manualPartSchema>;
+
 export const bikePartSchema = z.union([
   z.strictObject({ componentId: z.string().min(1) }),
+  manualPartSchema,
   z.strictObject({ unknown: z.literal(true), label: z.string().min(1).optional() }),
 ]);
 

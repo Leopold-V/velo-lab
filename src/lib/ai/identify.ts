@@ -56,6 +56,11 @@ export interface IdentifyOptions {
   temperature?: number;
   /** Injected clock for tests. */
   now?: () => number;
+  /**
+   * Set when the single photo is a close-up rather than the whole bike: the prompt then
+   * describes it as a close-up of this focus (e.g. "the cassette") instead of the whole bike.
+   */
+  closeUpFocus?: string;
 }
 
 export interface TokenUsage {
@@ -86,13 +91,17 @@ export function toDataUrl(image: InputImage): string {
   return `data:${image.mimeType};base64,${Buffer.from(image.data).toString("base64")}`;
 }
 
-export function buildIdentifyMessages(images: IdentifyImages): ChatCompletionMessageParam[] {
+export function buildIdentifyMessages(
+  images: IdentifyImages,
+  closeUpFocus?: string,
+): ChatCompletionMessageParam[] {
   const { wholeBike, closeUps } = identifyImagesSchema.parse(images);
   const ordered = [wholeBike, ...closeUps];
-  const descriptions: PromptImageDescription[] = ordered.map((_, i) => ({
-    index: i + 1,
-    kind: i === 0 ? "wholeBike" : "closeUp",
-  }));
+  const descriptions: PromptImageDescription[] = ordered.map((_, i) =>
+    closeUpFocus && i === 0
+      ? { index: 1, kind: "closeUp" as const, focus: closeUpFocus }
+      : { index: i + 1, kind: i === 0 ? ("wholeBike" as const) : ("closeUp" as const) },
+  );
   const content: ChatCompletionContentPart[] = [
     { type: "text", text: buildIdentifyUserText(descriptions) },
     ...ordered.map((image): ChatCompletionContentPart => ({
@@ -149,7 +158,7 @@ export async function identifyComponents(
   const model = options.model ?? getServerEnv().NEBIUS_VISION_MODEL;
   const client = options.client ?? getTokenFactoryClient();
   const now = options.now ?? Date.now;
-  const messages = buildIdentifyMessages(images);
+  const messages = buildIdentifyMessages(images, options.closeUpFocus);
 
   const start = now();
   let usage: TokenUsage = { promptTokens: 0, completionTokens: 0, totalTokens: 0 };

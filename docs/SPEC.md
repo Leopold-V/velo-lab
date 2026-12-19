@@ -60,20 +60,31 @@ change in weight and price, with compatibility warnings and links to the best cu
 ### 6.1 Onboarding: photograph the bike
 
 1. User opens the app → "Add my bike".
-2. Uploads a drive-side photo of the whole bike (required) and optional close-ups (cassette,
-   crankset, rear derailleur, brakes, wheel hub).
+2. Uploads a drive-side photo of the whole bike (required — chain side facing the camera,
+   that is where the markings are) and optional labelled close-ups (wheels, drivetrain,
+   cockpit, other), 6 photos in total across the whole loop. Each photo is identified
+   separately and merged: most confident reading per slot, marker positions only from the
+   whole-bike photo, provenance kept. Only the main photo is kept for the garage.
 3. App strips EXIF metadata (including GPS) client-side before upload.
 4. VLM returns one identification per slot (see §8). App matches each to the catalog.
 5. Review screen: each slot shows the match, its confidence, and a "Change" button.
    - High confidence: pre-selected.
-   - Low confidence or no catalog match: app asks for a close-up of that part, or lets the user
-     pick from a filtered list.
+   - Low confidence, ambiguous/no catalog match, or a missing key part (wheelset, rear
+     derailleur, cassette, crankset): app asks for a targeted close-up of that part with
+     framing advice, re-identifies it and merges — or the user ignores it. Never blocking.
+   - Every part can also be entered by hand: catalog search (brand/model/code) picks the
+     real sourced part, or free-text brand + model when absent from the catalog — a manual
+     part with unknown weight (— g, excluded from totals, "manual entry" badge). Absent
+     slots can be added by hand too.
 6. User confirms → bike is saved to the garage.
 
 ### 6.2 Garage view
 
 - The rider's own drive-side photo on the bike stage, with a numbered marker on each identified
-  part (marker positions come from the identification step; see §16 for how precise they can be).
+  part. Marker positions come from the identification step as fractions of the photo
+  (centre of each part), so they follow the real framing; the stage keeps the photo's aspect
+  ratio (no crop) and the rider can drag any marker to correct it, corrections are saved
+  with the garage. Precision of the model positions is to validate with the real key (§16).
   A real photo is a deliberate choice: cyclists are attached to how their bike looks, and a generic
   drawing would feel fake. Markers are keyboard-focusable buttons; the part list below mirrors them.
 - Visual design follows the Velo Lab design system ("Minimal workshop"), mirrored in

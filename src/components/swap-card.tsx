@@ -1,7 +1,8 @@
 "use client";
 
 import type { SwapCheck } from "@/domain/compatibility/types";
-import { formatEur, formatEurDelta, formatGramDelta } from "@/domain/format";
+import { formatEur, formatEurDelta, formatEurPerGram, formatGramDelta } from "@/domain/format";
+import { useI18n } from "@/lib/i18n";
 import type { Component } from "@/domain/schemas";
 import type { SwapDelta } from "@/domain/totals";
 import { FitBadge } from "./fit-badge";
@@ -16,10 +17,13 @@ interface SwapCardProps {
 
 /** Catalog alternative card (mockup): brand/model left, weight delta + price right, fit badge. */
 export function SwapCard({ component, delta, check, selected, onSelect }: SwapCardProps) {
+  const { locale, t } = useI18n();
   const unfit = check.status === "incompatible";
   const codes = check.results.filter((r) => r.status !== "ok").map((r) => r.code);
   const perGram =
-    delta.eurPerGramSaved !== null ? `€${delta.eurPerGramSaved.toFixed(2)} per gram saved` : null;
+    delta.eurPerGramSaved !== null
+      ? t("swap.perGramSaved", { price: formatEurPerGram(delta.eurPerGramSaved, locale) })
+      : null;
   return (
     <li>
       <button
@@ -49,13 +53,15 @@ export function SwapCard({ component, delta, check, selected, onSelect }: SwapCa
                   : "block font-mono font-semibold text-ink-muted"
               }
             >
-              {delta.weightDeltaGrams === null ? "— g" : formatGramDelta(delta.weightDeltaGrams)}
+              {delta.weightDeltaGrams === null
+                ? "— g"
+                : formatGramDelta(delta.weightDeltaGrams, locale)}
             </span>
             <span className="block font-mono text-sm text-ink">
               {delta.priceDeltaEur !== null
-                ? formatEurDelta(delta.priceDeltaEur)
+                ? formatEurDelta(delta.priceDeltaEur, locale)
                 : delta.swapCostEur !== null
-                  ? formatEur(delta.swapCostEur)
+                  ? formatEur(delta.swapCostEur, locale)
                   : "— €"}
             </span>
           </span>

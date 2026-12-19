@@ -1,6 +1,7 @@
 "use client";
 
 import { formatEur, formatKg } from "@/domain/format";
+import { useI18n } from "@/lib/i18n";
 
 interface TotalsBarProps {
   currentGrams: number;
@@ -51,39 +52,35 @@ export function TotalsBar({
   valueIsPartial,
   hasSelection,
 }: TotalsBarProps) {
+  const { locale, t } = useI18n();
   const previewing = previewGrams !== null;
   const valueSuffix = valueIsPartial ? "+" : "";
   return (
     <div className="sticky bottom-0 z-20 shrink-0 bg-invert-surface text-on-invert lg:static">
       <div className="flex h-16 w-full items-center gap-6 px-4 sm:gap-10 sm:px-10">
-        <Stat label="Total weight">
-          {formatKg(currentGrams)}
-          {previewing ? <Arrow>{formatKg(previewGrams)}</Arrow> : null}
+        <Stat label={t("totals.weight")}>
+          {formatKg(currentGrams, locale)}
+          {previewing ? <Arrow>{formatKg(previewGrams, locale)}</Arrow> : null}
         </Stat>
-        <Stat label="Swap cost" className={previewing ? "" : "hidden sm:block"}>
-          {previewing ? (swapCostEur !== null ? formatEur(swapCostEur) : "—") : "—"}
+        <Stat label={t("totals.swapCost")} className={previewing ? "" : "hidden sm:block"}>
+          {previewing ? (swapCostEur !== null ? formatEur(swapCostEur, locale) : "—") : "—"}
         </Stat>
-        <Stat label="Bike value">
-          {formatEur(valueEur)}
+        <Stat label={t("totals.bikeValue")}>
+          {formatEur(valueEur, locale)}
           {valueSuffix}
           {previewing && previewValueEur !== null ? (
             <Arrow>
-              {formatEur(previewValueEur)}
+              {formatEur(previewValueEur, locale)}
               {valueSuffix}
             </Arrow>
           ) : null}
         </Stat>
         <p className="ml-auto text-right text-sm text-on-invert-muted">
-          {previewing ? (
-            "Preview · not saved"
-          ) : hasSelection ? (
-            "Pick an alternative"
-          ) : (
-            <>
-              Tap a part
-              <span className="block sm:inline"> to compare</span>
-            </>
-          )}
+          {previewing
+            ? t("totals.preview")
+            : hasSelection
+              ? t("totals.pickAlternative")
+              : t("totals.tapPart")}
         </p>
       </div>
     </div>

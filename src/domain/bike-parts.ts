@@ -8,7 +8,10 @@ import { isComponentOf } from "@/domain/schemas";
  * - "absent": not on the bike at all (e.g. no front derailleur on a 1x).
  */
 export type ResolvedPart<S extends Slot = Slot> =
-  { kind: "component"; component: ComponentOf<S> } | { kind: "unknown" } | { kind: "absent" };
+  | { kind: "component"; component: ComponentOf<S> }
+  | { kind: "manual"; brand: string; model: string }
+  | { kind: "unknown" }
+  | { kind: "absent" };
 
 export function findComponent(catalog: Catalog, id: string): Component | undefined {
   return catalog.find((component) => component.id === id);
@@ -21,6 +24,7 @@ export function resolvePart<S extends Slot>(
 ): ResolvedPart<S> {
   const part = bike.parts[slot];
   if (part === undefined) return { kind: "absent" };
+  if ("manual" in part) return { kind: "manual", brand: part.brand, model: part.model };
   if ("unknown" in part) return { kind: "unknown" };
   const component = findComponent(catalog, part.componentId);
   if (component === undefined || !isComponentOf(component, slot)) return { kind: "unknown" };
