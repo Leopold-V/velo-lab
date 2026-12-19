@@ -1,0 +1,306 @@
+[
+  {
+    "id": "fizik-vento-argo-r5-140",
+    "slot": "saddle",
+    "brand": "Fizik",
+    "model": "Vento Argo R5 140 mm",
+    "weightGrams": 225,
+    "msrpEur": 109.0,
+    "specs": {},
+    "sources": [
+      {
+        "url": "https://www.fizik.com/eu_en/vento-argo-r5.html",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (225 g for 140 mm), price (EUR 109.00)"
+      }
+    ]
+  },
+  {
+    "id": "fizik-vento-antares-r3-140",
+    "slot": "saddle",
+    "brand": "Fizik",
+    "model": "Vento Antares R3 140 mm",
+    "weightGrams": 195,
+    "specs": {},
+    "sources": [
+      {
+        "url": "https://fizik.com/uk_en/vento-antares-r3.html",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (195 g for 140 mm)"
+      },
+      {
+        "url": "https://www.cyclingnews.com/news/fizik-launches-updated-antares-saddle-range-with-revised-geometry-for-road-racing",
+        "retrievedAt": "2026-12-19",
+        "note": "weight cross-check (Fizik claim 195 g for 140 mm, 2023 launch)"
+      }
+    ]
+  },
+  {
+    "id": "selle-italia-slr-boost-kit-carbonio-superflow-s3",
+    "slot": "saddle",
+    "brand": "Selle Italia",
+    "model": "SLR Boost Kit Carbonio Superflow S3 (130 mm)",
+    "weightGrams": 122,
+    "specs": {},
+    "sources": [
+      {
+        "url": "https://de.selleitalia.com/slr-boost-kit-carbonio-superflow/",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (S3 122 g +/-8%; carbon 7x9 mm rails); price shown only in USD, not used"
+      }
+    ]
+  },
+  {
+    "id": "prologo-dimension-143-tirox",
+    "slot": "saddle",
+    "brand": "Prologo",
+    "model": "Dimension 143 Tirox rail (143 mm)",
+    "weightGrams": 204,
+    "specs": {},
+    "sources": [
+      {
+        "url": "https://prologo.it/en/products/dimension-143",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (Tirox rail 204 g)"
+      }
+    ]
+  },
+  {
+    "id": "ritchey-wcs-streem-42",
+    "slot": "handlebar",
+    "brand": "Ritchey",
+    "model": "WCS Streem 42 cm",
+    "weightGrams": 310,
+    "specs": {},
+    "sources": [
+      {
+        "url": "https://ritcheylogic.com/bike/handlebars/wcs-streem-handlebar",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (310 g for 42 cm; widths given as hood/drop, e.g. 38/42)"
+      }
+    ]
+  },
+  {
+    "id": "ritchey-comp-streem-42",
+    "slot": "handlebar",
+    "brand": "Ritchey",
+    "model": "Comp Streem 42 cm",
+    "weightGrams": 330,
+    "specs": {},
+    "sources": [
+      {
+        "url": "https://ritcheylogic.com/bike/handlebars/comp-streem-handlebar",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (330 g for 42 cm; widths given as hood/drop)"
+      }
+    ]
+  },
+  {
+    "id": "zipp-service-course-sl-70-42",
+    "slot": "handlebar",
+    "brand": "Zipp",
+    "model": "Service Course SL-70 42 cm",
+    "modelCode": "HB-DBSC-SL70-B2",
+    "weightGrams": 250,
+    "specs": {},
+    "sources": [
+      {
+        "url": "https://www.sram.com/en/zipp/models/hb-dbsc-sl70-b2",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (250 g, based on 42 cm bar); MSRP only in USD, not used"
+      }
+    ]
+  },
+  {
+    "id": "deda-elementi-zero100-rhm-42",
+    "slot": "handlebar",
+    "brand": "Deda Elementi",
+    "model": "Zero100 RHM 42 cm",
+    "weightGrams": 248,
+    "specs": {},
+    "sources": [
+      {
+        "url": "https://dedaelementi.com/zero100-rhm-handlebar",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (248 g for 42 cm); listed price excludes VAT, not used"
+      }
+    ]
+  },
+  {
+    "id": "fsa-energy-compact-alloy",
+    "slot": "handlebar",
+    "brand": "FSA",
+    "model": "Energy Compact alloy (size of claimed weight not stated)",
+    "weightGrams": 269,
+    "msrpEur": 111.0,
+    "specs": {},
+    "sources": [
+      {
+        "url": "https://shop.fullspeedahead.com/en/handlebars/road/energy-compact-alloy-handlebar",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (269 g, width not stated; sizes 40/42/44 cm), price (EUR 111.00 incl. 22% VAT)"
+      }
+    ]
+  },
+  {
+    "id": "ritchey-wcs-c220-84d-100",
+    "slot": "stem",
+    "brand": "Ritchey",
+    "model": "WCS C220 84D 100 mm",
+    "weightGrams": 132,
+    "specs": {},
+    "sources": [
+      {
+        "url": "https://ritcheylogic.com/bike/stems/wcs-c220-84d-stem",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (132 g for 100 mm, 1-1/8 in steerer)"
+      }
+    ]
+  },
+  {
+    "id": "zipp-service-course-sl-stem-100",
+    "slot": "stem",
+    "brand": "Zipp",
+    "model": "Service Course SL stem 100 mm +/-6 deg",
+    "modelCode": "ST-SC-SL-B2",
+    "weightGrams": 135,
+    "specs": {},
+    "sources": [
+      {
+        "url": "https://www.sram.com/en/zipp/models/st-sc-sl-b2",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (135 g, based on +/-6 deg 100 mm); MSRP only in USD, not used"
+      }
+    ]
+  },
+  {
+    "id": "deda-elementi-zero100-team-stem-110",
+    "slot": "stem",
+    "brand": "Deda Elementi",
+    "model": "Zero100 Team stem 110 mm",
+    "weightGrams": 126,
+    "specs": {},
+    "sources": [
+      {
+        "url": "https://dedaelementi.com/zero100-team-stem",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (126 g for 110 mm); listed price excludes VAT, not used"
+      }
+    ]
+  },
+  {
+    "id": "ritchey-wcs-1-bolt-seatpost-27-2-350",
+    "slot": "seatpost",
+    "brand": "Ritchey",
+    "model": "WCS 1-Bolt seatpost 27.2 x 350 mm, 20 mm offset",
+    "weightGrams": 230,
+    "specs": {},
+    "sources": [
+      {
+        "url": "https://ritcheylogic.com/bike/seatposts/wcs-1-bolt-seatpost",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (230 g for 27.2 x 350 mm)"
+      }
+    ]
+  },
+  {
+    "id": "zipp-service-course-sl-seatpost-27-2-0",
+    "slot": "seatpost",
+    "brand": "Zipp",
+    "model": "Service Course SL seatpost 27.2 mm, 0 mm offset",
+    "modelCode": "SP-SC-SL-C2",
+    "weightGrams": 233,
+    "specs": {},
+    "sources": [
+      {
+        "url": "https://www.sram.com/en/zipp/models/sp-sc-sl-c2",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (233 g, based on 27.2 0 offset model); MSRP only in USD, not used"
+      }
+    ]
+  },
+  {
+    "id": "shimano-pd-r7000",
+    "slot": "pedals",
+    "brand": "Shimano",
+    "model": "105 PD-R7000 SPD-SL pedals (pair)",
+    "modelCode": "PD-R7000",
+    "weightGrams": 265,
+    "specs": {},
+    "sources": [
+      {
+        "url": "https://www.canyon.com/en-gb/gear/bike-parts/contact-points/pedals-and-cleats/shimano-105-pd-r7000-pedals/10001031.html",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (265 g pair, retailer listing; Shimano's product pages did not load)"
+      }
+    ]
+  },
+  {
+    "id": "shimano-pd-r8000",
+    "slot": "pedals",
+    "brand": "Shimano",
+    "model": "Ultegra PD-R8000 SPD-SL pedals (pair)",
+    "modelCode": "PD-R8000",
+    "weightGrams": 248,
+    "specs": {},
+    "sources": [
+      {
+        "url": "https://ridecanada.shimano.com/collections/all/products/pd-r8000",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (248 g per pair)"
+      },
+      {
+        "url": "https://bike.shimano.com/en-NZ/technologies/component/pedal/pd-r8000.html",
+        "retrievedAt": "2026-12-19",
+        "note": "weight cross-check (248 g)"
+      }
+    ]
+  },
+  {
+    "id": "shimano-pd-r9100",
+    "slot": "pedals",
+    "brand": "Shimano",
+    "model": "Dura-Ace PD-R9100 SPD-SL pedals (pair, standard axle)",
+    "modelCode": "PD-R9100",
+    "weightGrams": 228,
+    "specs": {},
+    "sources": [
+      {
+        "url": "https://ridecanada.shimano.com/collections/all/products/pd-r9100",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (228 g a pair)"
+      }
+    ]
+  },
+  {
+    "id": "look-keo-blade",
+    "slot": "pedals",
+    "brand": "Look",
+    "model": "Keo Blade (current successor of the Keo Blade Carbon, pair)",
+    "weightGrams": 230,
+    "specs": {},
+    "sources": [
+      {
+        "url": "https://www.lookcycle.com/en/products/keo-blade",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (115 g per pedal, 230 g per pair); EUR 149.00 shown but the variant (Q-factor 53/56 mm) it applies to is unclear, not used"
+      }
+    ]
+  },
+  {
+    "id": "time-xpro-10",
+    "slot": "pedals",
+    "brand": "Time",
+    "model": "XPRO 10 (pair)",
+    "modelCode": "PD-XPRO-10-B1",
+    "weightGrams": 226,
+    "specs": {},
+    "sources": [
+      {
+        "url": "https://www.sram.com/en/time-sport/models/pd-xpro-10-b1",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (113 g per pedal x2 = pair); MSRP only in USD, not used"
+      }
+    ]
+  }
+]
