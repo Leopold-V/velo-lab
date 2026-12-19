@@ -52,7 +52,14 @@ export const tiresSpecsSchema = z.object({
 export const cassetteSpecsSchema = z
   .object({
     speeds: speedsSchema,
+    /** The freehub body the cassette is made for. */
     mount: cassetteMountSchema,
+    /**
+     * Other freehub bodies the maker says it also fits. E.g. current Shimano 12-speed road
+     * cassettes (CS-R9200, CS-R8101, CS-R7101, CS-HG710-12) are made for the HG road body and also
+     * fit the 12-speed-only HG L2 body; 11-speed cassettes don't.
+     */
+    alsoFits: z.array(cassetteMountSchema).optional(),
     smallestCog: cogSchema,
     largestCog: cogSchema,
   })

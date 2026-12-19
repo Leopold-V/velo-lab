@@ -36,5 +36,7 @@ Each file is a JSON array of components matching `componentSchema` (`src/domain/
   manufacturer's own page whenever possible; a retailer page is acceptable for a price.
 - **Ids:** lowercase slug starting with the brand: `shimano-cs-r8100-11-30`, `zipp-303-s`.
   One entry per sold variant that changes weight or compatibility (cassette ranges, tire widths).
+- **Freehubs:** a wheelset's `freehubBodies` is the body standard it ships with; a cassette's
+  `mount` is the body it is made for and `alsoFits` lists other bodies its maker says it fits.
 - **Unsure?** Leave optional spec fields out (compatibility rules then answer "unknown") and never
   invent a value.

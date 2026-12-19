@@ -177,18 +177,18 @@ interface FrameConstraints {
 `src/domain/schemas/component.ts`). Required fields define the part; optional fields may be missing
 from the source.
 
-| Slot            | Specs                                                                                                                                                                                                                                                   |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| wheelset        | `brakeType`, `rotorMount?` (disc only), `frontAxle`, `rearAxle`, `freehubBodies` (cassette mounts the supplied freehub accepts), `alternativeFreehubBodies?`, `rimInternalWidthMm?`, `recommendedTireWidthMm?` {min,max}, `hookless?`, `tubelessReady?` |
-| tires           | `widthMm` (nominal), `tubelessReady?`                                                                                                                                                                                                                   |
-| cassette        | `speeds`, `mount` (e.g. `shimano-hg-11`, `shimano-hg-l2-12`, `sram-xdr`, `campagnolo-n3w`), `smallestCog`, `largestCog`                                                                                                                                 |
-| chain           | `speeds`                                                                                                                                                                                                                                                |
-| crankset        | `speeds?`, `chainrings?`, `crankLengthMm?`                                                                                                                                                                                                              |
-| rearDerailleur  | `speeds`, `shiftingSystem` (e.g. `shimano-di2-12`, `sram-axs-12`), `maxCog?`                                                                                                                                                                            |
-| frontDerailleur | `speeds?`, `shiftingSystem`                                                                                                                                                                                                                             |
-| shifters        | `speeds`, `shiftingSystem`, `integratedBrakes?` (brake specs when the entry is a complete shift-brake system: levers + calipers weighed and priced as one, e.g. SRAM HRD; the bike's brakes slot is then "included")                                    |
-| brakes          | `brakeType`, `rotorMount?` (disc only: the rotors specified with the brake set; rotors have no slot of their own)                                                                                                                                       |
-| others          | none yet (handlebar, stem, seatpost, saddle, pedals)                                                                                                                                                                                                    |
+| Slot            | Specs                                                                                                                                                                                                                                                           |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| wheelset        | `brakeType`, `rotorMount?` (disc only), `frontAxle`, `rearAxle`, `freehubBodies` (the freehub body standard(s) the supplied freehub is), `alternativeFreehubBodies?`, `rimInternalWidthMm?`, `recommendedTireWidthMm?` {min,max}, `hookless?`, `tubelessReady?` |
+| tires           | `widthMm` (nominal), `tubelessReady?`                                                                                                                                                                                                                           |
+| cassette        | `speeds`, `mount` (body it is made for: `shimano-hg-11`, `sram-xdr`, `campagnolo-n3w`…), `alsoFits?` (other bodies the maker says it fits), `smallestCog`, `largestCog`                                                                                         |
+| chain           | `speeds`                                                                                                                                                                                                                                                        |
+| crankset        | `speeds?`, `chainrings?`, `crankLengthMm?`                                                                                                                                                                                                                      |
+| rearDerailleur  | `speeds`, `shiftingSystem` (e.g. `shimano-di2-12`, `sram-axs-12`), `maxCog?`                                                                                                                                                                                    |
+| frontDerailleur | `speeds?`, `shiftingSystem`                                                                                                                                                                                                                                     |
+| shifters        | `speeds`, `shiftingSystem`, `integratedBrakes?` (brake specs when the entry is a complete shift-brake system: levers + calipers weighed and priced as one, e.g. SRAM HRD; the bike's brakes slot is then "included")                                            |
+| brakes          | `brakeType`, `rotorMount?` (disc only: the rotors specified with the brake set; rotors have no slot of their own)                                                                                                                                               |
+| others          | none yet (handlebar, stem, seatpost, saddle, pedals)                                                                                                                                                                                                            |
 
 **Shift-brake systems.** Some makers (SRAM HRD) sell and weigh both levers and both calipers as one
 system, with no separate weights. Such an entry lives in the `shifters` slot with
@@ -261,17 +261,17 @@ Each rule returns `ok | warning | incompatible | unknown` plus a machine-readabl
 (e.g. `speeds-mismatch`) and, when relevant, machine-readable extra parts
 (e.g. `freehub-body:sram-xdr`). `unknown` means data is missing: a rule never guesses.
 
-| Rule              | Applies to                                           | Check                                                                                                                             |
-| ----------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Drivetrain speeds | cassette, chain, shifters, rear derailleur, crankset | All drivetrain parts share the same number of speeds                                                                              |
-| Freehub body      | cassette ↔ wheelset                                  | Cassette mount (HG 11s, HG L2 12s, XDR, N3W…) is supported by the wheel's freehub (or an available alternative freehub → warning) |
-| Shifting system   | shifters ↔ derailleurs                               | Same brand/protocol (e.g. Shimano Di2 12s, SRAM AXS)                                                                              |
-| Brake type        | wheelset, brakes ↔ frame                             | Rim vs disc matches the frame                                                                                                     |
-| Rotor mount       | wheelset ↔ rotors                                    | Centerlock vs 6-bolt (warning: adapter needed)                                                                                    |
-| Axle standard     | wheelset ↔ frame                                     | QR vs 12 mm thru-axle, spacing                                                                                                    |
-| Tire clearance    | tires ↔ frame                                        | Tire width ≤ frame max clearance                                                                                                  |
-| Tire ↔ rim        | tires ↔ wheelset                                     | Tire width within the rim's recommended range                                                                                     |
-| Cassette capacity | cassette ↔ rear derailleur                           | Largest cog ≤ derailleur max cog                                                                                                  |
+| Rule              | Applies to                                           | Check                                                                                                                       |
+| ----------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Drivetrain speeds | cassette, chain, shifters, rear derailleur, crankset | All drivetrain parts share the same number of speeds                                                                        |
+| Freehub body      | cassette ↔ wheelset                                  | The cassette's mount or one of its `alsoFits` bodies is the wheel's freehub (or an available alternative freehub → warning) |
+| Shifting system   | shifters ↔ derailleurs                               | Same brand/protocol (e.g. Shimano Di2 12s, SRAM AXS)                                                                        |
+| Brake type        | wheelset, brakes ↔ frame                             | Rim vs disc matches the frame                                                                                               |
+| Rotor mount       | wheelset ↔ rotors                                    | Centerlock vs 6-bolt (warning: adapter needed)                                                                              |
+| Axle standard     | wheelset ↔ frame                                     | QR vs 12 mm thru-axle, spacing                                                                                              |
+| Tire clearance    | tires ↔ frame                                        | Tire width ≤ frame max clearance                                                                                            |
+| Tire ↔ rim        | tires ↔ wheelset                                     | Tire width within the rim's recommended range                                                                               |
+| Cassette capacity | cassette ↔ rear derailleur                           | Largest cog ≤ derailleur max cog                                                                                            |
 
 A swap result (`checkSwap`) aggregates all rules touching the changed slot
 (incompatible > warning > unknown > ok), lists every rule result and any extra parts needed. Rules
@@ -279,8 +279,13 @@ whose other slot is absent from the bike are skipped; an unidentified other slot
 
 Details of the MVP rules:
 
-- **Freehub body:** cross-compatibility comes from data: a wheelset lists every cassette mount its
-  freehub accepts; a mount only available with another freehub body → warning + extra part.
+- **Freehub body:** cross-compatibility comes from data: a wheelset lists its freehub body
+  standard(s); a cassette lists the body it is made for (`mount`) plus any other body the maker says
+  it fits (`alsoFits`); a fit only available with another freehub body → warning + extra part.
+  Shimano road: the standard HG road body (`shimano-hg-11`) takes 11- and 12-speed road cassettes;
+  the 12-speed-only HG L2 body (`shimano-hg-l2-12`, e.g. Dura-Ace WH-R9270) takes only the current
+  12-speed road cassettes (CS-R9200, CS-R8101, CS-R7101, CS-HG710-12, which carry
+  `alsoFits: ["shimano-hg-l2-12"]`), not 11-speed ones.
 - **Brake type:** also checked between wheelset and brakes (useful when the frame's type is unknown).
 - **Rotor mount:** 6-bolt rotors on a centerlock hub → warning (adapter); centerlock rotors on a
   6-bolt hub → warning (6-bolt rotors needed). Not applicable unless both are disc.
