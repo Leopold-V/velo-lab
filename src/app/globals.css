@@ -1,26 +1,137 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Velo Lab design tokens.
+ * Source of truth: the Velo Lab design system (see .claude/skills/velo-lab-ui/SKILL.md).
+ * Keep names and values in sync with it. Components use the Tailwind utilities
+ * generated below (bg-surface, text-ink-muted, font-mono, rounded-lg…), never raw hex values.
+ */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+:root,
+[data-theme="light"] {
+  --ground: #f4f3f0;
+  --surface: #ffffff;
+  --surface-sunken: #e9e7e2;
+  --surface-disabled: #fafaf8;
+  --line: #dedcd6;
+  --ink: #16181a;
+  --ink-muted: #5f6368;
+  --ink-body: #3f4448;
+  --signal: #e8590c;
+  --signal-ink: #c2410c;
+  --signal-tint: #fff7f2;
+  --signal-halo: #e8590c2e;
+  --positive: #15803d;
+  --warning: #a15c07;
+  --negative: #b42318;
+  --invert-surface: #16181a;
+  --on-invert: #ffffff;
+  --on-invert-muted: #b8bcc0;
+  --on-invert-signal: #fdba8c;
+  --focus: #e8590c;
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme="light"]) {
+    --ground: #121416;
+    --surface: #1b1e21;
+    --surface-sunken: #22262a;
+    --surface-disabled: #181a1d;
+    --line: #33383d;
+    --ink: #f2f1ee;
+    --ink-muted: #a7acb1;
+    --ink-body: #cfd2d5;
+    --signal: #f26b1f;
+    --signal-ink: #ff8a4c;
+    --signal-tint: #2a1c14;
+    --signal-halo: #f26b1f40;
+    --positive: #4ade80;
+    --warning: #f5b14a;
+    --negative: #f87171;
+    --invert-surface: #0b0c0d;
+    --on-invert: #f2f1ee;
+    --on-invert-muted: #a7acb1;
+    --on-invert-signal: #fdba8c;
+    --focus: #f26b1f;
+    color-scheme: dark;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
+[data-theme="dark"] {
+  --ground: #121416;
+  --surface: #1b1e21;
+  --surface-sunken: #22262a;
+  --surface-disabled: #181a1d;
+  --line: #33383d;
+  --ink: #f2f1ee;
+  --ink-muted: #a7acb1;
+  --ink-body: #cfd2d5;
+  --signal: #f26b1f;
+  --signal-ink: #ff8a4c;
+  --signal-tint: #2a1c14;
+  --signal-halo: #f26b1f40;
+  --positive: #4ade80;
+  --warning: #f5b14a;
+  --negative: #f87171;
+  --invert-surface: #0b0c0d;
+  --on-invert: #f2f1ee;
+  --on-invert-muted: #a7acb1;
+  --on-invert-signal: #fdba8c;
+  --focus: #f26b1f;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-disabled: var(--surface-disabled);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-body: var(--ink-body);
+  --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
+  --color-signal-tint: var(--signal-tint);
+  --color-positive: var(--positive);
+  --color-warning: var(--warning);
+  --color-negative: var(--negative);
+  --color-invert-surface: var(--invert-surface);
+  --color-on-invert: var(--on-invert);
+  --color-on-invert-muted: var(--on-invert-muted);
+  --color-on-invert-signal: var(--on-invert-signal);
+  --color-focus: var(--focus);
+
+  --font-display: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing: Tailwind's default 4px scale matches the design system (space-4 = p-4 = 16px). */
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-pill: 999px;
+
+  --shadow-marker: 0 0 0 6px var(--signal-halo);
+}
+
+@layer base {
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* Every number in the UI uses tabular figures so columns line up. */
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
 }
