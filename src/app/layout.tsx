@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  // Light "minimal workshop" is the spec'd theme; dark tokens stay opt-in via data-theme.
   return (
-    {/* Light "minimal workshop" is the spec'd theme; dark tokens stay opt-in via data-theme. */}
-      <html lang="en" data-theme="light" className="h-full antialiased">
+    <html lang="en" data-theme="light" className="h-full antialiased">
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
