@@ -1,0 +1,42 @@
+{
+  "cases": [
+    {
+      "id": "my-bike-garage",
+      "wholeBike": "my-bike-garage.jpg",
+      "closeUps": ["my-bike-cassette.jpg", "my-bike-crank.jpg"],
+      "truth": {
+        "cassette": {
+          "brand": "Shimano",
+          "model": "105 R7100",
+          "modelCode": "CS-R7101",
+          "speeds": 12
+        },
+        "chain": { "brand": "Shimano", "model": "CN-M7100", "modelCode": "CN-M7100", "speeds": 12 },
+        "crankset": {
+          "brand": "Shimano",
+          "model": "105 R7100",
+          "modelCode": "FC-R7100",
+          "alsoAccept": ["105 12-speed"],
+          "speeds": 12
+        },
+        "rearDerailleur": {
+          "brand": "Shimano",
+          "model": "105 R7100",
+          "modelCode": "RD-R7100",
+          "speeds": 12
+        },
+        "wheelset": { "brand": "Shimano", "model": "WH-RS171" },
+        "tires": { "brand": "Continental", "model": "Grand Prix 5000" },
+        "saddle": { "brand": "Fizik", "model": null }
+      }
+    },
+    {
+      "id": "my-bike-street",
+      "wholeBike": "my-bike-street.jpg",
+      "truth": {
+        "crankset": { "brand": "Shimano", "model": "105 R7100", "modelCode": "FC-R7100" },
+        "tires": { "brand": "Continental", "model": "Grand Prix 5000" }
+      }
+    }
+  ]
+}
