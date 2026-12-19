@@ -9,7 +9,7 @@ import { DEMO_BIKE } from "@/domain/demo-bike";
 import { explainSwap } from "@/domain/explanations";
 import type { PartPosition } from "@/domain/identification";
 import { resolveMarkerPosition } from "@/domain/marker-positions";
-import type { Bike, Catalog, Slot } from "@/domain/schemas";
+import { rotorMountSchema, type Bike, type Catalog, type Slot } from "@/domain/schemas";
 import { computeBikeTotals, computeSwapDelta } from "@/domain/totals";
 import { BikeStage, type StageMarker } from "./bike-stage";
 import { PartRow } from "./part-row";
@@ -151,6 +151,15 @@ export function Garage({ catalog }: GarageProps) {
     setSheetOpen(true);
   }
 
+  function setRotorMount(value: string) {
+    const parsed = rotorMountSchema.safeParse(value);
+    const next: Bike = { ...bike, rotorMount: parsed.success ? parsed.data : undefined };
+    setBike(next);
+    if (isSavedBike) {
+      saveGarage({ ...savedGarage, bike: next, savedAt: new Date().toISOString() });
+    }
+  }
+
   function closePanel() {
     setActiveSlot(null);
     setPreviewId(null);
@@ -227,16 +236,10 @@ export function Garage({ catalog }: GarageProps) {
               </h1>
             </div>
             <ul className="flex flex-wrap gap-2" aria-label={t("stage.bike")}>
-              {[
-                ...(isSavedBike
-                  ? [t("garage.chipPhoto"), t("garage.chipSaved")]
-                  : [t("garage.chipDisc"), t("garage.chipSpeeds"), t("garage.chipAxle")]),
-                ...(bike.rotorMount === "centerlock"
-                  ? [t("garage.chipRotorsCenterlock")]
-                  : bike.rotorMount === "6-bolt"
-                    ? [t("garage.chipRotors6Bolt")]
-                    : []),
-              ].map((chip) => (
+              {(isSavedBike
+                ? [t("garage.chipPhoto"), t("garage.chipSaved")]
+                : [t("garage.chipDisc"), t("garage.chipSpeeds"), t("garage.chipAxle")]
+              ).map((chip) => (
                 <li
                   key={chip}
                   className="rounded-md border border-line bg-surface px-2.5 py-1.5 text-[13px] text-ink-body"
@@ -244,6 +247,24 @@ export function Garage({ catalog }: GarageProps) {
                   {chip}
                 </li>
               ))}
+              <li>
+                {/* Rotors have no slot: the rider can set or correct them here (SPEC §7). */}
+                <label className="relative flex items-center rounded-md border border-line bg-surface text-[13px] text-ink-body focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus">
+                  <span className="sr-only">{t("review.rotorsTitle")}</span>
+                  <select
+                    value={bike.rotorMount ?? ""}
+                    onChange={(event) => setRotorMount(event.target.value)}
+                    className="h-full appearance-none bg-transparent py-1.5 pl-2.5 pr-7 outline-none"
+                  >
+                    <option value="centerlock">{t("garage.chipRotorsCenterlock")}</option>
+                    <option value="6-bolt">{t("garage.chipRotors6Bolt")}</option>
+                    <option value="">{t("garage.chipRotorsUnknown")}</option>
+                  </select>
+                  <span aria-hidden="true" className="pointer-events-none absolute right-2.5">
+                    ▾
+                  </span>
+                </label>
+              </li>
             </ul>
           </div>
 

@@ -42,15 +42,22 @@ interface FitBadgeProps {
   codes: string[];
   /** Optional trailing note, e.g. "€2.62 per gram saved" (mockup). */
   suffix?: string | null;
+  /**
+   * False when no compatibility rule applies to the part (saddle, stem…): an "ok" then means
+   * "nothing was checked", so the badge says so instead of claiming it fits.
+   */
+  checked?: boolean;
 }
 
 /** Compatibility status: icon + words + colour, from the domain rules only. */
-export function FitBadge({ status, codes, suffix }: FitBadgeProps) {
+export function FitBadge({ status, codes, suffix, checked = true }: FitBadgeProps) {
   const { t } = useI18n();
   const reasonKey = codes.map((code) => REASON_KEYS[code]).find((key) => key !== undefined);
   const reason = reasonKey ? t(reasonKey) : undefined;
   const config = {
-    ok: { icon: "✓", text: t("fit.ok"), className: "text-positive" },
+    ok: checked
+      ? { icon: "✓", text: t("fit.ok"), className: "text-positive" }
+      : { icon: "–", text: t("fit.notChecked"), className: "text-ink-muted" },
     warning: {
       icon: "⚠",
       text: reason ? t("fit.warning", { reason }) : t("fit.warningPlain"),

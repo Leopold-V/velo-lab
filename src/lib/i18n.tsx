@@ -207,6 +207,7 @@ const en = {
   "std.rotorMount.centerlock": "Center Lock",
   "std.rotorMount.6-bolt": "6-bolt",
   "fit.ok": "Fits your bike",
+  "fit.notChecked": "Not checked for this kind of part",
   "fit.warning": "Fits, but {reason}",
   "fit.warningPlain": "Fits with a caveat",
   "fit.unknown": "Not confirmed · {reason}",
@@ -290,6 +291,7 @@ const en = {
   "review.likely": "Likely",
   "garage.chipRotorsCenterlock": "Center Lock rotors",
   "garage.chipRotors6Bolt": "6-bolt rotors",
+  "garage.chipRotorsUnknown": "Rotors: not set",
   "review.rotorsTitle": "Rotor mount",
   "review.rotorsHint":
     "Look at the centre of a brake rotor: a splined lockring means Center Lock, six bolts mean 6-bolt. It decides which wheels fit your rotors.",
@@ -617,6 +619,7 @@ const fr: Record<MessageKey, string> = {
   "std.rotorMount.centerlock": "Center Lock",
   "std.rotorMount.6-bolt": "6 trous",
   "fit.ok": "Compatible avec votre vélo",
+  "fit.notChecked": "Non vérifié pour ce type de pièce",
   "fit.warning": "Compatible, mais {reason}",
   "fit.warningPlain": "Compatible avec une réserve",
   "fit.unknown": "Non confirmé · {reason}",
@@ -710,6 +713,7 @@ const fr: Record<MessageKey, string> = {
   "review.likely": "Probable",
   "garage.chipRotorsCenterlock": "Disques Center Lock",
   "garage.chipRotors6Bolt": "Disques 6 trous",
+  "garage.chipRotorsUnknown": "Disques : non renseignés",
   "review.rotorsTitle": "Fixation des disques",
   "review.rotorsHint":
     "Regardez le centre d'un disque de frein : un écrou cannelé, c'est Center Lock ; six vis, c'est 6 trous. Cela décide quelles roues acceptent vos disques.",

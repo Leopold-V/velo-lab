@@ -15,6 +15,7 @@ import { explainSwap, rankedReasonCodes } from "@/domain/explanations";
 import { formatEur, formatEurPerGram, formatGrams } from "@/domain/format";
 import type { Catalog, Component } from "@/domain/schemas";
 import { renderExplanationItem } from "@/lib/explanation-text";
+import { formatSpecValue } from "@/lib/spec-text";
 import { useI18n, type MessageKey } from "@/lib/i18n";
 import { loadSavedGarage } from "@/lib/storage";
 import { FitBadge } from "./fit-badge";
@@ -27,12 +28,6 @@ function specLabel(key: string, t: (key: MessageKey) => string): string {
   const messageKey = `spec.${key}` as MessageKey;
   const label = t(messageKey);
   return label === messageKey ? key : label;
-}
-
-function specValue(value: string, t: (key: MessageKey) => string): string {
-  if (value === "true") return t("spec.yes");
-  if (value === "false") return t("spec.no");
-  return value;
 }
 
 export function ComparePage({ catalog }: { catalog: Catalog }) {
@@ -193,7 +188,11 @@ export function ComparePage({ catalog }: { catalog: Catalog }) {
                     }).items[0];
                     return (
                       <td key={row.component.id}>
-                        <FitBadge status={check.status} codes={codes} />
+                        <FitBadge
+                          status={check.status}
+                          codes={codes}
+                          checked={check.results.length > 0}
+                        />
                         {lead ? (
                           <p className="mt-1 text-[13px] leading-snug text-ink-body">
                             {renderExplanationItem(lead, t, locale)}
@@ -208,15 +207,16 @@ export function ComparePage({ catalog }: { catalog: Catalog }) {
                     <th scope="row" className="text-left text-sm font-medium text-ink-muted">
                       {specLabel(key, t)}
                     </th>
-                    {parts.map((part) => {
-                      const entry = specEntries(part).find((candidate) => candidate.key === key);
-                      const unit = key.endsWith("Mm") ? " mm" : "";
-                      return (
-                        <td key={part.id} className="font-mono text-ink">
-                          {entry ? `${specValue(entry.value, t)}${unit}` : "—"}
-                        </td>
-                      );
-                    })}
+                    {parts.map((part) => (
+                      <td key={part.id} className="text-sm text-ink">
+                        {formatSpecValue(
+                          key,
+                          (part.specs as Record<string, unknown>)[key],
+                          t,
+                          locale,
+                        )}
+                      </td>
+                    ))}
                   </tr>
                 ))}
                 <tr>
