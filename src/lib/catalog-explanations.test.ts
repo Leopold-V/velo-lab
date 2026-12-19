@@ -29,23 +29,30 @@ const withParts = (parts: Partial<Bike["parts"]>): Bike => ({
   parts: { ...DEMO_BIKE.parts, ...parts },
 });
 
+// The demo bike has a SRAM HRD shift-brake system, whose brakes take precedence over the brakes
+// slot (SPEC §7). Brake swaps are checked on the same bike with separate, unidentified levers.
+const separateLevers = withParts({ shifters: { unknown: true } });
+
 describe("swap checks on the real catalog", () => {
-  it("every disc brake swap on the demo bike (Center Lock Zipp 303 S) has a known rotor mount", () => {
+  it("every disc brake swap on the demo bike with separate levers (Center Lock Zipp 303 S) has a known rotor mount", () => {
     const discBrakes = candidates("brakes").filter(
       (c) => c.slot === "brakes" && c.specs.brakeType === "disc",
     );
     expect(discBrakes.length).toBeGreaterThan(0);
     for (const brake of discBrakes) {
-      const rotor = checkSwap(DEMO_BIKE, catalog, "brakes", brake).results.find(
+      const rotor = checkSwap(separateLevers, catalog, "brakes", brake).results.find(
         (r) => r.rule === "rotor-mount",
       );
       expect(rotor?.code, brake.id).toBe("rotor-mount-match");
     }
-    expect(unknownCodes(DEMO_BIKE, "brakes")).toEqual({});
+    expect(unknownCodes(separateLevers, "brakes")).toEqual({});
   });
 
   it("with Shimano brakes, a wheel swap's rotor mount is unknown only when the wheel lacks one", () => {
-    const bike = withParts({ brakes: { componentId: "shimano-br-r8170" } });
+    const bike = withParts({
+      shifters: { unknown: true },
+      brakes: { componentId: "shimano-br-r8170" },
+    });
     for (const wheel of candidates("wheelset")) {
       if (wheel.slot !== "wheelset" || wheel.specs.brakeType !== "disc") continue;
       const rotor = checkSwap(bike, catalog, "wheelset", wheel).results.find(
