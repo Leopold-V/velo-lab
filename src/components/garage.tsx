@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { resolvePart, swapPart } from "@/domain/bike-parts";
 import { checkSwap } from "@/domain/compatibility/check-swap";
 import { DEMO_BIKE } from "@/domain/demo-bike";
@@ -77,6 +77,10 @@ export function Garage({ catalog }: GarageProps) {
   const [activeSlot, setActiveSlot] = useState<Slot | null>("wheelset");
   const [previewId, setPreviewId] = useState<string | null>(null);
   const [sort, setSort] = useState<SortMode>("perGram");
+  // Below lg the swap panel is a bottom sheet (mockup MobileSwap) that only opens when the rider
+  // picks a part; from lg up it is the always-visible right column and this flag is ignored.
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const sheetTitleRef = useRef<HTMLHeadingElement>(null);
 
   const totals = useMemo(() => computeBikeTotals(bike, catalog), [bike, catalog]);
   const previewBike = previewId && activeSlot ? swapPart(bike, activeSlot, previewId) : null;
@@ -144,7 +148,32 @@ export function Garage({ catalog }: GarageProps) {
   function selectSlot(slot: Slot) {
     setActiveSlot(slot);
     setPreviewId(null);
+    setSheetOpen(true);
   }
+
+  function closePanel() {
+    setActiveSlot(null);
+    setPreviewId(null);
+    setSheetOpen(false);
+  }
+
+  // Mobile sheet: Escape closes it, focus moves into it, and the page behind doesn't scroll.
+  useEffect(() => {
+    if (!sheetOpen) return;
+    const isSheet = !window.matchMedia("(min-width: 1024px)").matches;
+    if (!isSheet) return;
+    sheetTitleRef.current?.focus();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closePanel();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [sheetOpen]);
 
   return (
     <div className="flex min-h-dvh flex-col lg:h-dvh lg:overflow-hidden">
@@ -316,27 +345,47 @@ export function Garage({ catalog }: GarageProps) {
         </div>
 
         {/* Swap panel */}
+        {activeSlot && sheetOpen ? (
+          // Mobile only: dimmed garage behind the bottom sheet; tapping it closes the sheet.
+          <div
+            aria-hidden="true"
+            onClick={closePanel}
+            className="fixed inset-x-0 bottom-16 top-0 z-30 bg-ink/45 lg:hidden"
+          />
+        ) : null}
         {activeSlot ? (
           <aside
             aria-label={t("swap.alternatives")}
-            className="flex min-h-0 flex-col border-t border-line bg-surface px-4 py-6 sm:px-8 lg:border-l lg:border-t-0 lg:py-4"
+            role="dialog"
+            aria-modal={sheetOpen ? true : undefined}
+            className={`${
+              sheetOpen
+                ? "fixed inset-x-0 bottom-16 top-24 z-40 flex flex-col rounded-t-xl px-4 pb-4 pt-2 sm:px-8"
+                : "hidden"
+            } min-h-0 bg-surface lg:static lg:z-auto lg:flex lg:flex-col lg:rounded-none lg:border-l lg:border-line lg:px-8 lg:py-4`}
           >
-            <div className="flex items-start justify-between gap-3">
+            {/* Sheet handle (mobile only, decorative) */}
+            <div
+              aria-hidden="true"
+              className="mx-auto mb-2 h-1 w-10 shrink-0 rounded-pill bg-line lg:hidden"
+            />
+            <div className="flex shrink-0 items-start justify-between gap-3">
               <div>
                 <p className={EYEBROW}>
                   {t("swap.eyebrow")} · {String(activeMarker?.index ?? 1).padStart(2, "0")}
                 </p>
-                <h2 className="mt-0.5 font-display text-2xl font-bold leading-none tracking-tight lg:text-3xl">
+                <h2
+                  ref={sheetTitleRef}
+                  tabIndex={-1}
+                  className="mt-0.5 font-display text-2xl font-bold leading-none tracking-tight outline-none lg:text-3xl"
+                >
                   {t(SLOT_LABEL_KEYS[activeSlot])}
                 </h2>
               </div>
               <button
                 type="button"
                 aria-label={t("swap.close")}
-                onClick={() => {
-                  setActiveSlot(null);
-                  setPreviewId(null);
-                }}
+                onClick={closePanel}
                 className="flex h-11 w-11 items-center justify-center rounded-md border border-line text-lg text-ink"
               >
                 ×
@@ -365,7 +414,7 @@ export function Garage({ catalog }: GarageProps) {
               ))}
             </div>
 
-            <div className="mt-3 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pr-1">
+            <div className="mt-3 min-h-0 flex-1 overflow-y-auto lg:pr-1">
               <ul className="flex flex-col gap-2.5">
                 {alternatives.map(({ component, delta, check }) => (
                   <SwapCard
@@ -402,8 +451,9 @@ export function Garage({ catalog }: GarageProps) {
                 onClick={() => {
                   if (previewBike) setBike(previewBike);
                   setPreviewId(null);
+                  setSheetOpen(false);
                 }}
-                className="h-12 flex-1 rounded-md bg-ink px-4 font-semibold text-surface disabled:opacity-40"
+                className="h-12 flex-[1.3] whitespace-nowrap rounded-md bg-ink px-3 font-semibold text-surface disabled:opacity-40"
               >
                 {t("swap.preview")}
               </button>
