@@ -52,8 +52,9 @@ Exact URLs and what each backs are in each entry's `sources[].note`.
 - Fulcrum "HG" mapped to `shimano-hg-11`; Fulcrum's 25–69 mm "tyre width" on disc wheels left
   out (ETRTO compatibility, not a recommendation). Fulcrum rotor mount ("AFS") not stated as
   Center Lock, so left out. Racing 4 rear "QR" mapped to qr-130 (spacing not stated).
-- Ultegra C50 internal width given as 21 and 22 mm on the same page, so left out.
-- RS171 tubeless not stated (page says "Clincher", "requires rim tape"): field left out.
+- Ultegra C50 internal width: ride.shimano.com says 21 and 22 mm; Shimano's own spec tables
+  (productinfo.shimano.com, front and rear) say 21 mm → filled 2026-12-19 with 21.
+- RS171 tubeless: Shimano's spec table gives tire type "Clincher" only → `tubelessReady: false` (2026-12-19).
 
 ## Shimano 12-speed road cassettes on HG 11-speed freehubs
 
@@ -68,3 +69,41 @@ Exact URLs and what each backs are in each entry's `sources[].note`.
   bodies are listed as 11-speed HG road only (`shimano-hg-11`). If Shimano confirms 12s road
   cassettes fit any standard HG 11s road body, the freehub rule should handle that in code or
   these entries need `shimano-hg-l2-12` added.
+
+## Compatibility gaps filled 2026-12-19
+
+Why: missing optional fields make swap checks answer "unknown" ("le catalogue ne précise pas…").
+
+| id                      | field → value                                       | source                                                                              |
+| ----------------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| shimano-wh-rs171        | hookless false, tubelessReady false                 | productinfo.shimano.com (WH-RS171-CL-R12-700C: "622 x 19C", tire type "Clincher")   |
+| shimano-wh-rs370-tl     | hookless false                                      | productinfo.shimano.com (WH-RS370-TL-F12: "622 x 19C")                              |
+| shimano-wh-r8170-c36-tl | recommendedTireWidthMm 25–32                        | productinfo.shimano.com (WH-R8170-C36-TL-R: "Recommended size 25-622 - 32-622")     |
+| shimano-wh-r8170-c50-tl | rimInternalWidthMm 21, recommendedTireWidthMm 25–32 | productinfo.shimano.com (C50-TL-F and -R)                                           |
+| shimano-wh-r9270-c50-tl | hookless false                                      | productinfo.shimano.com (WH-R9270-C50-TL-R: "622 x 21C")                            |
+| roval-alpinist-clx-ii   | recommendedTireWidthMm 24–38                        | specialized.com ("Tire Size: 24mm - 38mm"), support.specialized.com                 |
+| fulcrum-wind-42         | hookless false                                      | cyclingnews.com launch article ("hooked bead profile"), mantel.com ("Not Hookless") |
+| fulcrum-racing-4        | hookless false, tubelessReady false                 | fulcrumwheels.com ("ETRTO 17C", tyre type "Clincher")                               |
+
+Reading Shimano/Fulcrum ETRTO sizes: "19C", "21C", "23TC", "17C" = crochet (hooked) bead; hookless
+rims are "TSS". Cross-check: BikeRadar on the WH-R9370 (listed "23TC"): Shimano "stuck with
+traditional hooked or 'tubeless crochet' rims".
+
+**Could not confirm (left unset):**
+
+- zipp-303-s, zipp-303-firecrest — tire range: sram.com gives no recommended range (303 S:
+  "optimized for … a 28mm tire but capable of handling gravel tires up to 50mm"; Firecrest: none);
+  Zipp's hookless minimums live in an embedded chart that does not load.
+- dt-swiss-arc-1400-dicut-55 — tire range: only marketing text "ideally supports wide tires (28 to
+  30 mm)", while the ERC page with the same 22 mm rim says "up to 32 mm"; no spec range.
+- dt-swiss-erc-1400-dicut-45 — tire range: only "tires of up to 32 mm width", no minimum.
+- mavic-cosmic-sl-45-disc — tire range: mavic.com says "starting at 28 mm"; retailer (Condor) lists
+  min 28 / max 64 mm, which is a compatibility extreme, not a recommendation.
+- fulcrum-wind-42, fulcrum-soniq-al — tire range: fulcrumwheels.com gives "from 25 mm to 69 mm"
+  (compatibility extremes). Fulcrum's 28–30 mm road recommendation appears only in press coverage.
+- fulcrum-wind-42, fulcrum-soniq-al — rotorMount: Fulcrum lists "AFS™" (Axial Fixing System) and
+  never calls it Center Lock; Galfer sells adapters "not compatible with Fulcrum AFS System", so
+  AFS ≠ Center Lock is not settled. Retailers' "Centerlock" labels not used.
+- fulcrum-soniq-al — hookless: only a retailer field (mantel.com "Not Hookless"), maker silent.
+- Discrepancy noted, not changed: WH-RS370-TL recommended tires are "28-40C" on bike.shimano.com
+  (catalog value) but "28-622 - 45-622" in Shimano's productinfo table.

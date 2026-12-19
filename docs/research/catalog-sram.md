@@ -43,3 +43,11 @@ mount `"sram-xdr"` (confirmed on sram.com).
 5. Derailleur weights: Force/Rival are without battery (spec sheet); unstated for Red (262 / 145 g).
 6. The Rival cassette is XG-1250 (CS-XG-1250-D1, older D1 generation), used by the Rival E1 group.
 7. `modelCode` missing where no code was seen: Rival RD, Force FD, Force chain.
+
+## Rotor mount of the HRD shift-brake systems (checked 2026-12-19)
+
+`integratedBrakes.rotorMount` stays **unset** on `sram-force-axs-e1-hrd-shift-brake-system` and
+`sram-rival-axs-e1-hrd-shift-brake-system`. sram.com (ED-FRC-E1, ED-RIV-E1) gives only "Rotor type
+recommended: Paceline", and Paceline exists in both mounts: RT-PLN-A1 is 6-bolt, RT-PLN-A2 is
+Center Lock (sram.com model pages). The systems are sold and weighed without rotors (spec sheet),
+and retailers sell them both bare and bundled with Center Lock Paceline X rotors: no default mount.

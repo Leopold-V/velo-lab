@@ -86,19 +86,24 @@ describe("rendered swap explanations on a real Shimano 12-speed bike", () => {
     );
   });
 
-  it("Roval Rapide CLX II: the mockup's carry-over sentence, and an honest unknown", () => {
+  it("Roval Rapide CLX II: the mockup's full carry-over sentence (cassette and rotors)", () => {
+    // Shimano calipers specify Center Lock rotors (catalog rotorMount), so nothing is unknown.
     const fr = sentences(shimanoBike, "wheelset", "roval-rapide-clx-ii", "fr");
-    expect(fr.status).toBe("unknown");
-    // The catalog omits the rotor mount of the Shimano calipers: said, not guessed.
+    expect(fr.status).toBe("ok");
     expect(fr.items[0]).toBe(
-      "Le catalogue ne précise pas tout ce qu'il faut pour vérifier le montage des disques.",
-    );
-    expect(fr.items[1]).toBe(
-      "Mêmes axes que votre vélo (axe traversant 12 × 142 mm à l'arrière) et corps de roue libre Shimano HG : votre cassette se remonte telle quelle.",
+      "Mêmes axes que votre vélo (axe traversant 12 × 142 mm à l'arrière) et corps de roue libre Shimano HG : votre cassette et vos disques se remontent tels quels.",
     );
     const en = sentences(shimanoBike, "wheelset", "roval-rapide-clx-ii", "en");
-    expect(en.items[1]).toBe(
-      "Same axles as your bike (12 × 142 mm thru-axle at the rear) and a Shimano HG freehub, so your cassette carries over.",
+    expect(en.items[0]).toBe(
+      "Same axles as your bike (12 × 142 mm thru-axle at the rear) and a Shimano HG freehub, so your cassette and rotors carry over.",
+    );
+  });
+
+  it("Fulcrum Wind 42: rotor mount not in the catalog is said, not guessed", () => {
+    const fr = sentences(shimanoBike, "wheelset", "fulcrum-wind-42", "fr");
+    expect(fr.status).toBe("unknown");
+    expect(fr.items).toContain(
+      "Le catalogue ne précise pas tout ce qu'il faut pour vérifier le montage des disques et la plage de pneus conseillée pour la jante.",
     );
   });
 
