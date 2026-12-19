@@ -32,8 +32,14 @@
         "url": "https://www.cyclingnews.com/news/fizik-launches-updated-antares-saddle-range-with-revised-geometry-for-road-racing",
         "retrievedAt": "2026-12-19",
         "note": "weight cross-check (Fizik claim 195 g for 140 mm, 2023 launch)"
+      },
+      {
+        "url": "https://www.fizik.com/en-it/products/saddles-vento-antares-r3-black-vantar3fa1",
+        "retrievedAt": "2026-12-19",
+        "note": "price (manufacturer EUR price, 140 mm)"
       }
-    ]
+    ],
+    "msrpEur": 149
   },
   {
     "id": "selle-italia-slr-boost-kit-carbonio-superflow-s3",
@@ -47,8 +53,14 @@
         "url": "https://de.selleitalia.com/slr-boost-kit-carbonio-superflow/",
         "retrievedAt": "2026-12-19",
         "note": "weight (S3 122 g +/-8%; carbon 7x9 mm rails); price shown only in USD, not used"
+      },
+      {
+        "url": "https://www.bikesportadventure.com/gb/saddles/30782-selle-italia-bicycle-saddle-slr-boost-kit-carbon-superflow-black.html",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP in EUR as listed by retailer, S3; manufacturer site showed same was-price)"
       }
-    ]
+    ],
+    "msrpEur": 314.9
   },
   {
     "id": "prologo-dimension-143-tirox",
@@ -62,8 +74,14 @@
         "url": "https://prologo.it/en/products/dimension-143",
         "retrievedAt": "2026-12-19",
         "note": "weight (Tirox rail 204 g)"
+      },
+      {
+        "url": "https://www.bike-mailorder.com/en/products/prologo-sattel-dimension-tirox-245x143mm-tirox-schwarz",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP/UVP in EUR as listed by bike-mailorder.com)"
       }
-    ]
+    ],
+    "msrpEur": 139
   },
   {
     "id": "ritchey-wcs-streem-42",
@@ -77,8 +95,14 @@
         "url": "https://ritcheylogic.com/bike/handlebars/wcs-streem-handlebar",
         "retrievedAt": "2026-12-19",
         "note": "weight (310 g for 42 cm; widths given as hood/drop, e.g. 38/42)"
+      },
+      {
+        "url": "https://bikerumor.com/ritchey-reshapes-its-streem-drop-handlebar-and-drops-the-price-too/",
+        "retrievedAt": "2026-12-19",
+        "note": "price (manufacturer EUR MSRP at launch as reported by BikeRumor)"
       }
-    ]
+    ],
+    "msrpEur": 109.9
   },
   {
     "id": "ritchey-comp-streem-42",
@@ -92,8 +116,14 @@
         "url": "https://ritcheylogic.com/bike/handlebars/comp-streem-handlebar",
         "retrievedAt": "2026-12-19",
         "note": "weight (330 g for 42 cm; widths given as hood/drop)"
+      },
+      {
+        "url": "https://bikerumor.com/ritchey-reshapes-its-streem-drop-handlebar-and-drops-the-price-too/",
+        "retrievedAt": "2026-12-19",
+        "note": "price (manufacturer EUR MSRP at launch as reported by BikeRumor)"
       }
-    ]
+    ],
+    "msrpEur": 59.9
   },
   {
     "id": "zipp-service-course-sl-70-42",
@@ -108,8 +138,14 @@
         "url": "https://www.sram.com/en/zipp/models/hb-dbsc-sl70-b2",
         "retrievedAt": "2026-12-19",
         "note": "weight (250 g, based on 42 cm bar); MSRP only in USD, not used"
+      },
+      {
+        "url": "https://www.bike-discount.de/en/zipp/handlebar/service-course-sl",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP in EUR as listed by bike-discount.de, incl. 42 cm)"
       }
-    ]
+    ],
+    "msrpEur": 136
   },
   {
     "id": "deda-elementi-zero100-rhm-42",
@@ -154,8 +190,14 @@
         "url": "https://ritcheylogic.com/bike/stems/wcs-c220-84d-stem",
         "retrievedAt": "2026-12-19",
         "note": "weight (132 g for 100 mm, 1-1/8 in steerer)"
+      },
+      {
+        "url": "https://www.bike-discount.de/en/ritchey/mtb-trekking/stems",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP in EUR as listed by bike-discount.de, 6 deg/84D incl. 100 mm)"
       }
-    ]
+    ],
+    "msrpEur": 112.9
   },
   {
     "id": "zipp-service-course-sl-stem-100",
@@ -170,8 +212,14 @@
         "url": "https://www.sram.com/en/zipp/models/st-sc-sl-b2",
         "retrievedAt": "2026-12-19",
         "note": "weight (135 g, based on +/-6 deg 100 mm); MSRP only in USD, not used"
+      },
+      {
+        "url": "https://www.bike-discount.de/en/zipp/stems",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP in EUR as listed by bike-discount.de, 6 deg incl. 100 mm)"
       }
-    ]
+    ],
+    "msrpEur": 127
   },
   {
     "id": "deda-elementi-zero100-team-stem-110",
@@ -200,8 +248,14 @@
         "url": "https://ritcheylogic.com/bike/seatposts/wcs-1-bolt-seatpost",
         "retrievedAt": "2026-12-19",
         "note": "weight (230 g for 27.2 x 350 mm)"
+      },
+      {
+        "url": "https://www.bike-discount.de/en/ritchey-wcs-1-bolt-seatpost-1?action=notify&number=20052449-40124348&nocache=1",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP in EUR as listed by bike-discount.de, same RRP all offsets)"
       }
-    ]
+    ],
+    "msrpEur": 104
   },
   {
     "id": "zipp-service-course-sl-seatpost-27-2-0",
@@ -216,8 +270,14 @@
         "url": "https://www.sram.com/en/zipp/models/sp-sc-sl-c2",
         "retrievedAt": "2026-12-19",
         "note": "weight (233 g, based on 27.2 0 offset model); MSRP only in USD, not used"
+      },
+      {
+        "url": "https://www.bike-discount.de/en/zipp/seatposts/service-course",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP in EUR as listed by bike-discount.de, incl. 27.2 mm 0 offset)"
       }
-    ]
+    ],
+    "msrpEur": 194
   },
   {
     "id": "shimano-pd-r7000",
@@ -232,8 +292,14 @@
         "url": "https://www.canyon.com/en-gb/gear/bike-parts/contact-points/pedals-and-cleats/shimano-105-pd-r7000-pedals/10001031.html",
         "retrievedAt": "2026-12-19",
         "note": "weight (265 g pair, retailer listing; Shimano's product pages did not load)"
+      },
+      {
+        "url": "https://www.rosebikes.com/en/bike-parts/pedals/clipless?sf=1",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP in EUR as listed by rosebikes.com, pair)"
       }
-    ]
+    ],
+    "msrpEur": 154.95
   },
   {
     "id": "shimano-pd-r8000",
@@ -253,8 +319,14 @@
         "url": "https://bike.shimano.com/en-NZ/technologies/component/pedal/pd-r8000.html",
         "retrievedAt": "2026-12-19",
         "note": "weight cross-check (248 g)"
+      },
+      {
+        "url": "https://www.rosebikes.com/en/bike-parts/pedals/clipless?sf=1",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP in EUR as listed by rosebikes.com, pair)"
       }
-    ]
+    ],
+    "msrpEur": 164.95
   },
   {
     "id": "shimano-pd-r9100",
@@ -269,8 +341,14 @@
         "url": "https://ridecanada.shimano.com/collections/all/products/pd-r9100",
         "retrievedAt": "2026-12-19",
         "note": "weight (228 g a pair)"
+      },
+      {
+        "url": "https://r2-bike.com/SHIMANO-Pedale-Dura-Ace-PD-R9100-SPD-SL",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP/UVP in EUR as listed by r2-bike.com, pair standard axle)"
       }
-    ]
+    ],
+    "msrpEur": 254.95
   },
   {
     "id": "look-keo-blade",
@@ -284,8 +362,14 @@
         "url": "https://www.lookcycle.com/en/products/keo-blade",
         "retrievedAt": "2026-12-19",
         "note": "weight (115 g per pedal, 230 g per pair); EUR 149.00 shown but the variant (Q-factor 53/56 mm) it applies to is unclear, not used"
+      },
+      {
+        "url": "https://www.lookcycle.com/en/pages/keo-blade",
+        "retrievedAt": "2026-12-19",
+        "note": "price (manufacturer EUR price, pair)"
       }
-    ]
+    ],
+    "msrpEur": 149
   },
   {
     "id": "time-xpro-10",
@@ -300,7 +384,13 @@
         "url": "https://www.sram.com/en/time-sport/models/pd-xpro-10-b1",
         "retrievedAt": "2026-12-19",
         "note": "weight (113 g per pedal x2 = pair); MSRP only in USD, not used"
+      },
+      {
+        "url": "https://www.rosebikes.de/de/p/time-xpro-10-pedale-160408?product_shape=schwarz",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP/UVP in EUR as listed by rosebikes.de, pair standard Q-factor)"
       }
-    ]
+    ],
+    "msrpEur": 165
   }
 ]

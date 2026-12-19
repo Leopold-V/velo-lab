@@ -72,8 +72,14 @@
         "url": "https://www.bike24.com/p2288743.html",
         "retrievedAt": "2026-12-19",
         "note": "weight (manufacturer's specs per retailer: front approx. 890 g, rear approx. 1090 g), specs: 12x100/12x142, freehub 'HG L (Shimano 11/12s Road)', inner width 19.1 mm"
+      },
+      {
+        "url": "https://www.paul-lange.de/de_DE/products/laufradsatz-shimano-wh-rs370",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP/UVP in EUR as listed by Paul Lange, Shimano DE distributor, pair HG)"
       }
-    ]
+    ],
+    "msrpEur": 304.95
   },
   {
     "id": "shimano-wh-r8170-c36-tl",
@@ -102,8 +108,14 @@
         "url": "https://bike.shimano.com/en-EU/product/component/ultegra-r8100/WH-R8170-C36-TL-F.html",
         "retrievedAt": "2026-12-19",
         "note": "specs: 21 mm internal width, 36 mm rim height"
+      },
+      {
+        "url": "https://www.paul-lange.de/shop/de/shimano/hardgoods/laufraeder/road/tubeless/laufradsatz-shimano-ultegra-wh-r8170.html?&sbeg=EWHR8170C36LRED",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP/UVP in EUR as listed by Paul Lange, pair C36 HG)"
       }
-    ]
+    ],
+    "msrpEur": 1399
   },
   {
     "id": "shimano-wh-r8170-c50-tl",
@@ -126,8 +138,14 @@
         "url": "https://ride.shimano.com/products/wh-r8170-c50-tl",
         "retrievedAt": "2026-12-19",
         "note": "weight (front 698 g + rear 872 g), specs: 12 mm E-THRU, HG freehub 'compatible with both 11- and 12-speed road cassettes', Center Lock, hooked, tubeless ready (internal width given as both 21 and 22 mm, so left out); price in USD only"
+      },
+      {
+        "url": "https://www.paul-lange.de/shop/de/shimano/hardgoods/laufraeder/road/tubeless/laufradsatz-shimano-ultegra-wh-r8170.html?&sbeg=EWHR8170C36LRED",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP/UVP in EUR as listed by Paul Lange, pair C50 HG, same RRP as C36)"
       }
-    ]
+    ],
+    "msrpEur": 1399
   },
   {
     "id": "shimano-wh-r9270-c50-tl",
@@ -159,8 +177,14 @@
         "url": "https://www.bike24.com/p2509109.html",
         "retrievedAt": "2026-12-19",
         "note": "weight (manufacturer's specs per retailer: approx. 1461 g set, 674 g front, 787 g rear), specs: 12x100/12x142, HG L2 12-speed freehub, Centerlock, tires 25-32 mm"
+      },
+      {
+        "url": "https://r2-bike.com/SHIMANO-Dura-Ace-Laufradsatz-28-WH-R9270-C50-Center-Lock-Tubeless-Steckachse",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP/UVP in EUR as listed by r2-bike.com, pair HG L2)"
       }
-    ]
+    ],
+    "msrpEur": 2199
   },
   {
     "id": "zipp-303-s",
@@ -185,8 +209,14 @@
         "url": "https://www.sram.com/en/zipp/models/wh-303-stld-a1",
         "retrievedAt": "2026-12-19",
         "note": "weight (1530 g lightest config: 12 mm thru-axles, XDR body, no tape or valve), specs: hookless, tubeless tires only, 23 mm internal, Center Lock, XDR or SRAM/Shimano HG road driver; price in USD only"
+      },
+      {
+        "url": "https://www.delta-bike.de/en/zipp-303-s-disc-wheelset-xdr/p-127151/",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP in EUR as listed by delta-bike.de, pair XDR = front 581 + rear 637)"
       }
-    ]
+    ],
+    "msrpEur": 1218
   },
   {
     "id": "zipp-303-firecrest",
@@ -211,8 +241,14 @@
         "url": "https://sram.com/en/zipp/models/wh-303-ftld-a1",
         "retrievedAt": "2026-12-19",
         "note": "weight (1408 g lightest config: 12 mm thru-axles, XDR body, no tape or valve), specs: hookless, tubeless tires only, 25 mm internal, Center Lock, XDR or SRAM/Shimano road driver, Campagnolo sold separately; price in USD only"
+      },
+      {
+        "url": "https://www.delta-bike.de/en/zipp-303-firecrest-disc-wheelset-xdr/p-127159/",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP in EUR as listed by delta-bike.de, pair XDR = front 970 + rear 1024)"
       }
-    ]
+    ],
+    "msrpEur": 1994
   },
   {
     "id": "hunt-44-46-aerodynamicist-carbon-disc",
@@ -240,8 +276,14 @@
         "url": "https://www.huntbikewheels.com/products/hunt-44_46-aerodynamicist-carbon-disc-wheelset",
         "retrievedAt": "2026-12-19",
         "note": "weight (1346 g, wheelset only without tape, valves or lock rings), specs: hooked 22 mm internal, tubeless-ready, recommended tires 25-35 mm (25-50 mm also safe), centre-lock, freehubs Shimano/SRAM HG, SRAM XD/XDR, Campagnolo N3W, Shimano Microspline; price in GBP only"
+      },
+      {
+        "url": "https://granfondo-cycling.com/hunt-aerodynamicist-44-46-carbon-wheelset-2025-review/",
+        "retrievedAt": "2026-12-19",
+        "note": "price (manufacturer EUR price for Shimano HG pair as reported by Gran Fondo; no Hunt EU page lists EUR)"
       }
-    ]
+    ],
+    "msrpEur": 1439
   },
   {
     "id": "dt-swiss-arc-1400-dicut-55",
@@ -265,8 +307,14 @@
         "url": "https://dtswiss.com/en/wheels/wheels-road/aero/arc-1400-dicut-db",
         "retrievedAt": "2026-12-19",
         "note": "weight (front 723 g + rear 836 g, no tire), specs: 22 mm internal, hooked tubeless TC, 12 mm thru axle 100/142, Center Lock, 'Shim. RD. 11SP Light' body mounted, SRAM XDR Road kit included; MSRP only given as 'from €2 049' per set for the range, so left out"
+      },
+      {
+        "url": "https://www.bike-discount.de/en/dt-swiss-arc-1400-dicut-55-28-disc-cl-shimano-hg-carbon-wheelset",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP in EUR as listed by bike-discount.de, pair Shimano HG fitted + XDR kit)"
       }
-    ]
+    ],
+    "msrpEur": 2149.8
   },
   {
     "id": "dt-swiss-erc-1400-dicut-45",
@@ -290,8 +338,14 @@
         "url": "https://dtswiss.com/en/wheels/wheels-road/endurance/erc-1400-dicut",
         "retrievedAt": "2026-12-19",
         "note": "weight (front 705 g + rear 823 g, no tire), specs: 22 mm internal, hooked tubeless TC, 12 mm thru axle, Center Lock, Shimano 11-speed body mounted, SRAM XDR kit included; MSRP only given as 'from €2 049' per set for the range, so left out"
+      },
+      {
+        "url": "https://www.mantel.com/en/dt-swiss-erc-1400-dicut-45-db-road-bike-wheels",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP in EUR as listed by mantel.com, pair Shimano HG)"
       }
-    ]
+    ],
+    "msrpEur": 2049.8
   },
   {
     "id": "fulcrum-wind-42",
@@ -444,8 +498,14 @@
         "url": "https://www.specialized.com/lv/en/roval-alpinist-clx-ii/p/205389",
         "retrievedAt": "2026-12-19",
         "note": "weight (wheelset 1265 g incl. 15 g tubeless tape and valve: front 571 g, rear 694 g), specs: 21 mm internal, hooked, tubeless, 100x12 / 142x12, 'Shim. RD. 11SP HG freehub', Center Lock; price 'starting at €1,100' not clearly for the pair, so left out"
+      },
+      {
+        "url": "https://www.biker-boarder.de/specialized/3019518.html",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP/UVP in EUR as listed by biker-boarder.de, pair = rear HG 1499 + front 1099 sold separately)"
       }
-    ]
+    ],
+    "msrpEur": 2598
   },
   {
     "id": "roval-rapide-clx-ii",
@@ -472,7 +532,13 @@
         "url": "https://specialized.com/gb/en/rapide-clx-ii/p/205440",
         "retrievedAt": "2026-12-19",
         "note": "weight (wheelset 1520 g incl. 15 g tubeless tape and valve: front 710 g, rear 810 g), specs: 21 mm internal, hooked, tubeless, tire size 24-38 mm, 100x12 / 142x12, 11SP HG freehub, Center Lock"
+      },
+      {
+        "url": "https://www.biker-boarder.de/specialized/3019522.html",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP/UVP in EUR as listed by biker-boarder.de, pair = rear HG 1550 + front 1150 sold separately)"
       }
-    ]
+    ],
+    "msrpEur": 2700
   }
 ]

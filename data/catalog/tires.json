@@ -163,8 +163,14 @@
         "url": "https://www.pirelli.com/tires/en-us/bike/tires/catalogue/p-zero-race-tlr/28-622",
         "retrievedAt": "2026-12-19",
         "note": "weight (single tire 315 g, standard version, x2), specs (SpeedCORE tubeless-ready)"
+      },
+      {
+        "url": "https://www.rosebikes.com/p/pirelli-p-zero-race-tlr-road-tyre-2728831?size=6920&product_shape=58",
+        "retrievedAt": "2026-12-19",
+        "note": "price (retailer-quoted RRP EUR 81.90 single tire x2, pair price)"
       }
-    ]
+    ],
+    "msrpEur": 163.8
   },
   {
     "id": "vittoria-corsa-pro-tlr-28",
@@ -181,8 +187,14 @@
         "url": "https://int.vittoria.com/products/corsa-pro-tubeless-ready",
         "retrievedAt": "2026-12-19",
         "note": "weight (single tire 280 g for 28-622, x2), specs (tubeless ready); the EUR 100.45 shown is a sale price, not used"
+      },
+      {
+        "url": "https://www.rosebikes.com/en/p/vittoria-corsa-pro-tlr-graphene-20-folding-road-tyre-tubeless-2729060?size=6067033&product_shape=10517",
+        "retrievedAt": "2026-12-19",
+        "note": "price (retailer-quoted RRP EUR 95.95 single tire x2, pair price)"
       }
-    ]
+    ],
+    "msrpEur": 191.9
   },
   {
     "id": "schwalbe-pro-one-tle-28",
@@ -224,8 +236,14 @@
         "url": "https://www.michelin.co.uk/bicycle/tyres/michelin-power-cup-tlr-competition-line",
         "retrievedAt": "2026-12-19",
         "note": "specs (Tubeless Ready version of the Power Cup)"
+      },
+      {
+        "url": "https://www.bike-discount.de/en/michelin-power-cup-tlr-competition-line-folding-tyre",
+        "retrievedAt": "2026-12-19",
+        "note": "price (retailer-quoted RRP EUR 79.95 single tire x2, pair price, black version)"
       }
-    ]
+    ],
+    "msrpEur": 159.9
   },
   {
     "id": "schwalbe-one-28",
