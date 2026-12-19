@@ -15,6 +15,8 @@ app comes from here, and every entry says where it came from (docs/SPEC.md §5: 
 Each file is a JSON array of components matching `componentSchema` (`src/domain/schemas/component.ts`).
 `src/lib/catalog.test.ts` validates every file in CI.
 
+How to research and add parts step by step: `.claude/skills/catalog-research/SKILL.md`.
+
 ## Conventions
 
 - **What one entry weighs and costs = what the slot holds on the bike:**

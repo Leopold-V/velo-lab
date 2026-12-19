@@ -37,6 +37,7 @@ spec in the same PR (or ask first).
   domain/lib, return output.
 - `src/components/` — React UI components.
 - `data/` — catalog and price offers as JSON. Every component needs at least one source URL.
+  To add or update parts, follow the `catalog-research` skill (`.claude/skills/catalog-research/SKILL.md`).
 
 ## Non-negotiable rules
 
