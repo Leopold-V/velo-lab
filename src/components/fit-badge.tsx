@@ -35,10 +35,12 @@ interface FitBadgeProps {
   status: CompatibilityStatus;
   /** Machine-readable codes of the non-ok rules, worst first. */
   codes: string[];
+  /** Optional trailing note, e.g. "€2.62 per gram saved" (mockup). */
+  suffix?: string | null;
 }
 
 /** Compatibility status: icon + words + colour, from the domain rules only. */
-export function FitBadge({ status, codes }: FitBadgeProps) {
+export function FitBadge({ status, codes, suffix }: FitBadgeProps) {
   const reason = codes.map((code) => REASON_LABELS[code]).find((label) => label !== undefined);
   const config = {
     ok: { icon: "✓", text: "Fits your bike", className: "text-positive" },
@@ -66,6 +68,7 @@ export function FitBadge({ status, codes }: FitBadgeProps) {
         {config.icon}
       </span>
       {config.text}
+      {suffix ? <span>· {suffix}</span> : null}
     </span>
   );
 }
