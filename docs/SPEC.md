@@ -152,7 +152,35 @@ interface Bike {
   constraints: FrameConstraints; // brake type, axle standards, max tire width
   parts: Partial<Record<Slot, { componentId: string } | { unknown: true; label?: string }>>;
 }
+
+// Every field optional: riders often don't know them; rules then answer "unknown".
+interface FrameConstraints {
+  brakeType?: "rim" | "disc";
+  frontAxle?: AxleStandard; // e.g. "qr-100", "thru-12x100"
+  rearAxle?: AxleStandard; // e.g. "qr-130", "thru-12x142"
+  maxTireWidthMm?: number;
+}
 ```
+
+**Component specs** (`ComponentSpecs`, a zod discriminated union on `slot`; full definitions in
+`src/domain/schemas/component.ts`). Required fields define the part; optional fields may be missing
+from the source.
+
+| Slot            | Specs                                                                                                                                                                                                                                                   |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| wheelset        | `brakeType`, `rotorMount?` (disc only), `frontAxle`, `rearAxle`, `freehubBodies` (cassette mounts the supplied freehub accepts), `alternativeFreehubBodies?`, `rimInternalWidthMm?`, `recommendedTireWidthMm?` {min,max}, `hookless?`, `tubelessReady?` |
+| tires           | `widthMm` (nominal), `tubelessReady?`                                                                                                                                                                                                                   |
+| cassette        | `speeds`, `mount` (e.g. `shimano-hg-11`, `shimano-hg-l2-12`, `sram-xdr`, `campagnolo-n3w`), `smallestCog`, `largestCog`                                                                                                                                 |
+| chain           | `speeds`                                                                                                                                                                                                                                                |
+| crankset        | `speeds?`, `chainrings?`, `crankLengthMm?`                                                                                                                                                                                                              |
+| rearDerailleur  | `speeds`, `shiftingSystem` (e.g. `shimano-di2-12`, `sram-axs-12`), `maxCog?`                                                                                                                                                                            |
+| frontDerailleur | `speeds?`, `shiftingSystem`                                                                                                                                                                                                                             |
+| shifters        | `speeds`, `shiftingSystem`                                                                                                                                                                                                                              |
+| brakes          | `brakeType`, `rotorMount?` (disc only: the rotors specified with the brake set; rotors have no slot of their own)                                                                                                                                       |
+| others          | none yet (handlebar, stem, seatpost, saddle, pedals)                                                                                                                                                                                                    |
+
+A slot absent from `Bike.parts` is not on the bike (e.g. no front derailleur on a 1x); a part
+`{ unknown: true }` is on the bike but unidentified.
 
 **Storage (MVP):**
 
@@ -210,7 +238,9 @@ interface Identification {
 ## 9. Compatibility rules (MVP)
 
 Implemented as pure functions in `src/domain/compatibility`, each with unit tests.
-Each rule returns `ok | warning | incompatible` plus a machine-readable reason code.
+Each rule returns `ok | warning | incompatible | unknown` plus a machine-readable reason code
+(e.g. `speeds-mismatch`) and, when relevant, machine-readable extra parts
+(e.g. `freehub-body:sram-xdr`). `unknown` means data is missing: a rule never guesses.
 
 | Rule              | Applies to                                           | Check                                                                                                                             |
 | ----------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
@@ -224,7 +254,21 @@ Each rule returns `ok | warning | incompatible` plus a machine-readable reason c
 | Tire ↔ rim        | tires ↔ wheelset                                     | Tire width within the rim's recommended range                                                                                     |
 | Cassette capacity | cassette ↔ rear derailleur                           | Largest cog ≤ derailleur max cog                                                                                                  |
 
-A swap result aggregates all rules touching the changed slot and lists any extra parts needed.
+A swap result (`checkSwap`) aggregates all rules touching the changed slot
+(incompatible > warning > unknown > ok), lists every rule result and any extra parts needed. Rules
+whose other slot is absent from the bike are skipped; an unidentified other slot gives `unknown`.
+
+Details of the MVP rules:
+
+- **Freehub body:** cross-compatibility comes from data: a wheelset lists every cassette mount its
+  freehub accepts; a mount only available with another freehub body → warning + extra part.
+- **Brake type:** also checked between wheelset and brakes (useful when the frame's type is unknown).
+- **Rotor mount:** 6-bolt rotors on a centerlock hub → warning (adapter); centerlock rotors on a
+  6-bolt hub → warning (6-bolt rotors needed). Not applicable unless both are disc.
+- **Tire ↔ rim:** hookless rim needs a tubeless-ready tire, and a tire below a hookless rim's
+  minimum width is incompatible; otherwise outside the recommended range → warning.
+- **Axle standard / tire clearance / cassette capacity / speeds / shifting:** any mismatch →
+  incompatible (no conversion kits in the MVP).
 
 ## 10. Prices
 
