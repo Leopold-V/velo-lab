@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { rotorObservationSchema } from "./identification";
 
 import { partPositionSchema } from "./identification";
 import { mergedIdentificationSchema } from "./merge-identifications";
@@ -43,6 +44,8 @@ export const pendingIdentificationSchema = z.object({
   /** True when /api/identify answered in demo mode (no Nebius key): results are simulated. */
   demo: z.boolean(),
   identifications: z.array(mergedIdentificationSchema),
+  /** What the photos showed about the disc rotors (merged), if anything. */
+  rotorMount: rotorObservationSchema.optional(),
   /** Photos already spent in the onboarding loop (whole + close-ups), for the cap. */
   photoCount: z.number().int().min(0).optional(),
   photoDataUrl: jpegDataUrlSchema.optional(),

@@ -1,6 +1,11 @@
 import { z } from "zod";
 import { slotSchema } from "./slot";
-import { axleStandardSchema, brakeTypeSchema, millimetresSchema } from "./standards";
+import {
+  axleStandardSchema,
+  brakeTypeSchema,
+  millimetresSchema,
+  rotorMountSchema,
+} from "./standards";
 
 /**
  * What the frame (and fork) allows. Every field is optional: riders often don't know them, and
@@ -43,6 +48,12 @@ export const bikeSchema = z.object({
   /** Entered by the user; never estimated. */
   frameWeightGrams: z.number().positive().finite().optional(),
   constraints: frameConstraintsSchema,
+  /**
+   * The disc rotors actually on the bike (rotors have no slot): identified from the photo or set
+   * by the rider. Rotors stay on the bike when wheels or calipers are swapped, so the rotor-mount
+   * rule compares new hubs with these; without it, the brakes' specified rotors are used.
+   */
+  rotorMount: rotorMountSchema.optional(),
   parts: z.partialRecord(slotSchema, bikePartSchema),
 });
 

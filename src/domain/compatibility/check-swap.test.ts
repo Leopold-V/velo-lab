@@ -10,6 +10,7 @@ import {
   fakeCatalog,
   fakeRearDerailleur12Axs,
   fakeSaddleLight,
+  fakeShiftBrakeSystem,
   fakeShiftBrakeSystemRim,
   fakeShifters12,
   fakeTires25Tube,
@@ -154,6 +155,38 @@ describe("checkSwap", () => {
   it("ranks warning above unknown", () => {
     const bike: Bike = { ...fakeBike, parts: { ...fakeBike.parts, chain: { unknown: true } } };
     expect(checkSwap(bike, fakeCatalog, "cassette", fakeCassette12Xdr).status).toBe("warning");
+  });
+
+  describe("rotors recorded on the bike", () => {
+    it("compares a new wheel's hub with the bike's own rotors, not the brakes' specified rotors", () => {
+      // fakeBike's brakes are specified with Center Lock rotors; the rider actually runs 6-bolt.
+      const bike = { ...fakeBike, rotorMount: "6-bolt" as const };
+      const rotor = checkSwap(bike, fakeCatalog, "wheelset", fakeWheelsetDisc).results.find(
+        (r) => r.rule === "rotor-mount",
+      );
+      expect(rotor).toMatchObject({ status: "warning", code: "rotor-mount-adapter-needed" });
+    });
+
+    it("knows the rotors of a shift-brake system bike when the rider recorded them", () => {
+      const bike = { ...fakeBikeWithSystem, rotorMount: "centerlock" as const };
+      const system = {
+        ...fakeShiftBrakeSystem,
+        specs: { ...fakeShiftBrakeSystem.specs, integratedBrakes: { brakeType: "disc" as const } },
+      };
+      const catalog = fakeCatalog.map((c) => (c.id === system.id ? system : c));
+      const rotor = checkSwap(bike, catalog, "wheelset", fakeWheelsetDisc).results.find(
+        (r) => r.rule === "rotor-mount",
+      );
+      expect(rotor?.status).toBe("ok");
+    });
+
+    it("keeps the bike's rotors when only the calipers change", () => {
+      const bike = { ...fakeBike, rotorMount: "centerlock" as const };
+      const rotor = checkSwap(bike, fakeCatalog, "brakes", fakeBrakesDisc6Bolt).results.find(
+        (r) => r.rule === "rotor-mount",
+      );
+      expect(rotor?.status).toBe("ok");
+    });
   });
 
   describe("integrated shift-brake systems", () => {

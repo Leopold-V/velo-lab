@@ -226,11 +226,17 @@ export function Garage({ catalog }: GarageProps) {
                   : t("nav.dailyDriver")}
               </h1>
             </div>
-            <ul className="flex gap-2" aria-label={t("stage.bike")}>
-              {(isSavedBike
-                ? [t("garage.chipPhoto"), t("garage.chipSaved")]
-                : [t("garage.chipDisc"), t("garage.chipSpeeds"), t("garage.chipAxle")]
-              ).map((chip) => (
+            <ul className="flex flex-wrap gap-2" aria-label={t("stage.bike")}>
+              {[
+                ...(isSavedBike
+                  ? [t("garage.chipPhoto"), t("garage.chipSaved")]
+                  : [t("garage.chipDisc"), t("garage.chipSpeeds"), t("garage.chipAxle")]),
+                ...(bike.rotorMount === "centerlock"
+                  ? [t("garage.chipRotorsCenterlock")]
+                  : bike.rotorMount === "6-bolt"
+                    ? [t("garage.chipRotors6Bolt")]
+                    : []),
+              ].map((chip) => (
                 <li
                   key={chip}
                   className="rounded-md border border-line bg-surface px-2.5 py-1.5 text-[13px] text-ink-body"

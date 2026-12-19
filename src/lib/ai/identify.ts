@@ -7,7 +7,11 @@ import type {
   ChatCompletionMessageParam,
 } from "openai/resources/chat/completions";
 import { z } from "zod";
-import { type Identification, identificationResponseSchema } from "@/domain/identification";
+import {
+  type Identification,
+  identificationResponseSchema,
+  type RotorObservation,
+} from "@/domain/identification";
 import { getTokenFactoryClient } from "@/lib/ai/client";
 import {
   IDENTIFY_SYSTEM_PROMPT,
@@ -80,7 +84,12 @@ interface IdentifyResultBase {
 }
 
 export type IdentifyResult =
-  | (IdentifyResultBase & { ok: true; identifications: Identification[] })
+  | (IdentifyResultBase & {
+      ok: true;
+      identifications: Identification[];
+      /** What the photo shows about the disc rotors (no slot of their own). */
+      rotorMount?: RotorObservation;
+    })
   | (IdentifyResultBase & { ok: false; identifications: []; error: string });
 
 const MAX_ATTEMPTS = 2;
@@ -115,7 +124,9 @@ export function buildIdentifyMessages(
   ];
 }
 
-type ParseOutcome = { ok: true; value: Identification[] } | { ok: false; error: string };
+type ParseOutcome =
+  | { ok: true; value: Identification[]; rotorMount?: RotorObservation }
+  | { ok: false; error: string };
 
 /** Strip Markdown code fences some models add despite instructions. */
 function stripCodeFences(text: string): string {
@@ -133,7 +144,7 @@ export function parseIdentifyAnswer(content: string | null | undefined): ParseOu
   }
   const result = identificationResponseSchema.safeParse(json);
   if (!result.success) return { ok: false, error: z.prettifyError(result.error) };
-  return { ok: true, value: result.data.identifications };
+  return { ok: true, value: result.data.identifications, rotorMount: result.data.rotorMount };
 }
 
 function addUsage(total: TokenUsage, completion: ChatCompletion): TokenUsage {
@@ -183,6 +194,7 @@ export async function identifyComponents(
       return {
         ok: true,
         identifications: outcome.value,
+        rotorMount: outcome.rotorMount,
         model,
         attempts: attempt,
         latencyMs: now() - start,

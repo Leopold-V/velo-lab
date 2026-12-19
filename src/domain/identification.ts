@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { slotSchema } from "@/domain/schemas/slot";
+import { rotorMountSchema } from "@/domain/schemas/standards";
 
 /** Slots come from the shared domain schema (docs/SPEC.md §7). Re-exported for existing importers. */
 export { SLOTS, slotSchema, type Slot } from "@/domain/schemas/slot";
@@ -47,6 +48,18 @@ export const identificationSchema = z.object({
 export type Identification = z.infer<typeof identificationSchema>;
 
 /**
+ * What the photos show about the disc rotors, which have no slot of their own: Center Lock
+ * (splined lockring at the hub centre) or 6-bolt (six bolts around the hub). `mount` is null when
+ * the rotors can't be seen or there are none (rim brakes). Stored on the bike as `rotorMount`.
+ */
+export const rotorObservationSchema = z.object({
+  mount: rotorMountSchema.nullable(),
+  confidence: confidenceSchema,
+  evidence: z.string(),
+});
+export type RotorObservation = z.infer<typeof rotorObservationSchema>;
+
+/**
  * The model's full response: one identification per visible slot.
  * We ask for `{ "identifications": [...] }` because JSON mode only guarantees a top-level
  * object; a bare array is also accepted and wrapped.
@@ -54,7 +67,10 @@ export type Identification = z.infer<typeof identificationSchema>;
 export const identificationResponseSchema = z
   .preprocess(
     (value) => (Array.isArray(value) ? { identifications: value } : value),
-    z.object({ identifications: z.array(identificationSchema) }),
+    z.object({
+      identifications: z.array(identificationSchema),
+      rotorMount: rotorObservationSchema.optional(),
+    }),
   )
   .refine(
     ({ identifications }) =>

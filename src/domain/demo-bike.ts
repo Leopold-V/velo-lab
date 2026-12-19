@@ -14,6 +14,7 @@ export const DEMO_BIKE: Bike = {
     rearAxle: "thru-12x142",
     maxTireWidthMm: 32,
   },
+  rotorMount: "centerlock",
   parts: {
     wheelset: { componentId: "zipp-303-s" },
     tires: { componentId: "continental-grand-prix-5000-s-tr-28" },

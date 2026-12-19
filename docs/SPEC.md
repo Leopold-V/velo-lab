@@ -161,6 +161,7 @@ interface Bike {
   name: string;
   frameWeightGrams?: number; // optional, entered by user
   constraints: FrameConstraints; // brake type, axle standards, max tire width
+  rotorMount?: "centerlock" | "6-bolt"; // the disc rotors on the bike (no slot): from the photo, confirmed by the rider
   parts: Partial<Record<Slot, { componentId: string } | { unknown: true; label?: string }>>;
 }
 
@@ -236,6 +237,12 @@ interface Identification {
 
 - The response is `{ "identifications": Identification[] }`, one entry per visible slot (wrapped
   in an object because JSON mode only guarantees a top-level object; a bare array is also accepted).
+- The response may also carry `rotorMount: { mount: "centerlock" | "6-bolt" | null, confidence,
+evidence }`: what the photos show about the disc rotors, which have no slot (splined lockring =
+  Center Lock, six bolts = 6-bolt). Observations of several photos are merged (most confident known
+  mount wins; equally confident disagreement → null). The review screen pre-fills a "Fixation des
+  disques" choice with it (Center Lock / 6 trous / Je ne sais pas); the rider's answer is saved as
+  `Bike.rotorMount`.
 - Invalid JSON → one retry with the validation error fed back; then treat slot as unknown.
 - **Catalog matching:** deterministic fuzzy match on brand + modelCode + model
   (`src/domain/matching`). The VLM never picks catalog IDs directly.
@@ -269,17 +276,17 @@ Each rule returns `ok | warning | incompatible | unknown` plus a machine-readabl
 (e.g. `speeds-mismatch`) and, when relevant, machine-readable extra parts
 (e.g. `freehub-body:sram-xdr`). `unknown` means data is missing: a rule never guesses.
 
-| Rule              | Applies to                                           | Check                                                                                                                       |
-| ----------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Drivetrain speeds | cassette, chain, shifters, rear derailleur, crankset | All drivetrain parts share the same number of speeds                                                                        |
-| Freehub body      | cassette ↔ wheelset                                  | The cassette's mount or one of its `alsoFits` bodies is the wheel's freehub (or an available alternative freehub → warning) |
-| Shifting system   | shifters ↔ derailleurs                               | Same brand/protocol (e.g. Shimano Di2 12s, SRAM AXS)                                                                        |
-| Brake type        | wheelset, brakes ↔ frame                             | Rim vs disc matches the frame                                                                                               |
-| Rotor mount       | wheelset ↔ rotors                                    | Centerlock vs 6-bolt (warning: adapter needed)                                                                              |
-| Axle standard     | wheelset ↔ frame                                     | QR vs 12 mm thru-axle, spacing                                                                                              |
-| Tire clearance    | tires ↔ frame                                        | Tire width ≤ frame max clearance                                                                                            |
-| Tire ↔ rim        | tires ↔ wheelset                                     | Tire width within the rim's recommended range                                                                               |
-| Cassette capacity | cassette ↔ rear derailleur                           | Largest cog ≤ derailleur max cog                                                                                            |
+| Rule              | Applies to                                           | Check                                                                                                                                                                                                                             |
+| ----------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Drivetrain speeds | cassette, chain, shifters, rear derailleur, crankset | All drivetrain parts share the same number of speeds                                                                                                                                                                              |
+| Freehub body      | cassette ↔ wheelset                                  | The cassette's mount or one of its `alsoFits` bodies is the wheel's freehub (or an available alternative freehub → warning)                                                                                                       |
+| Shifting system   | shifters ↔ derailleurs                               | Same brand/protocol (e.g. Shimano Di2 12s, SRAM AXS)                                                                                                                                                                              |
+| Brake type        | wheelset, brakes ↔ frame                             | Rim vs disc matches the frame                                                                                                                                                                                                     |
+| Rotor mount       | wheelset ↔ rotors                                    | Hub vs rotors: the bike's own `rotorMount` when recorded (rotors stay when wheels or calipers change), else the brakes' specified rotors. Center Lock hub + 6-bolt rotors → adapter; 6-bolt hub + Center Lock rotors → new rotors |
+| Axle standard     | wheelset ↔ frame                                     | QR vs 12 mm thru-axle, spacing                                                                                                                                                                                                    |
+| Tire clearance    | tires ↔ frame                                        | Tire width ≤ frame max clearance                                                                                                                                                                                                  |
+| Tire ↔ rim        | tires ↔ wheelset                                     | Tire width within the rim's recommended range                                                                                                                                                                                     |
+| Cassette capacity | cassette ↔ rear derailleur                           | Largest cog ≤ derailleur max cog                                                                                                                                                                                                  |
 
 A swap result (`checkSwap`) aggregates all rules touching the changed slot
 (incompatible > warning > unknown > ok), lists every rule result and any extra parts needed. Rules

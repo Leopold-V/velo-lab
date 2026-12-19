@@ -22,6 +22,8 @@ interface SwapContext {
   part<S extends Slot>(slot: S): ComponentOf<S> | undefined;
   /** Brake specs after the swap: a shift-brake system's own brakes, else the brakes slot's. */
   brakes(): BrakesSpecs | undefined;
+  /** The rotors the hubs must fit: the bike's recorded rotors, else the brakes' specified ones. */
+  rotors(): Pick<BrakesSpecs, "brakeType" | "rotorMount"> | undefined;
   frame: Bike["constraints"];
 }
 
@@ -105,7 +107,7 @@ const PAIR_CHECKS: readonly PairCheck[] = [
   {
     rule: "rotor-mount",
     slots: ["wheelset", "brakes"],
-    run: (ctx) => checkRotorMount(ctx.part("wheelset")?.specs, ctx.brakes()),
+    run: (ctx) => checkRotorMount(ctx.part("wheelset")?.specs, ctx.rotors()),
   },
   {
     rule: "axle-standard",
@@ -162,6 +164,12 @@ export function checkSwap(
         return undefined;
       }
       return this.part("brakes")?.specs;
+    },
+    rotors() {
+      const brakes = this.brakes();
+      if (bike.rotorMount === undefined) return brakes;
+      // Rotors on the bike carry over when wheels or calipers change (SPEC §9).
+      return { brakeType: brakes?.brakeType ?? "disc", rotorMount: bike.rotorMount };
     },
     frame: bike.constraints,
   };

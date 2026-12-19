@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState, useSyncExternalStore } from "react";
+import type { RotorMount } from "@/domain/schemas";
 
 import { searchCatalog } from "@/domain/catalog-search";
 import { DEMO_IDENTIFICATIONS } from "@/domain/demo-identifications";
@@ -116,6 +117,10 @@ export function Review({ catalog }: { catalog: Catalog }) {
     ),
     ...overrides,
   };
+  // Disc rotors (no slot of their own): prefilled from the photo, always correctable or skippable.
+  const [rotorChoice, setRotorChoice] = useState<RotorMount | "unknown" | null>(null);
+  const detectedRotor = pending?.rotorMount;
+  const rotorValue: RotorMount | "unknown" = rotorChoice ?? detectedRotor?.mount ?? "unknown";
   const [changingSlot, setChangingSlot] = useState<Slot | null>(null);
   const [manualSlot, setManualSlot] = useState<Slot | null>(null);
   const [activeSlot, setActiveSlot] = useState<Slot | null>(null);
@@ -212,7 +217,13 @@ export function Review({ catalog }: { catalog: Catalog }) {
         parts[slot] = { componentId };
       }
     }
-    const bike: Bike = { id: "my-bike", name: "My bike", constraints: {}, parts };
+    const bike: Bike = {
+      id: "my-bike",
+      name: "My bike",
+      constraints: {},
+      ...(rotorValue === "unknown" ? {} : { rotorMount: rotorValue }),
+      parts,
+    };
     const markerPositions = Object.fromEntries(
       markers.map((marker) => [marker.slot, marker.position]),
     );
@@ -572,6 +583,47 @@ export function Review({ catalog }: { catalog: Catalog }) {
               · {t("review.manualBadge")} · <span className="font-mono">— g</span>
             </p>
           ))}
+
+        <fieldset className="mt-8 border-t border-line pt-5">
+          <legend className={EYEBROW}>{t("review.rotorsTitle")}</legend>
+          <p className="mt-2 text-sm leading-relaxed text-ink-body">{t("review.rotorsHint")}</p>
+          {detectedRotor?.mount ? (
+            <p className="mt-1 text-sm text-ink-muted">
+              {t("review.rotorsDetected", {
+                confidence:
+                  detectedRotor.confidence === "high" ? t("review.sure") : t("review.likely"),
+              })}
+            </p>
+          ) : null}
+          <div className="mt-3 flex flex-wrap gap-2">
+            {(
+              [
+                ["centerlock", "review.rotorsCenterlock"],
+                ["6-bolt", "review.rotors6Bolt"],
+                ["unknown", "review.rotorsUnknown"],
+              ] as const
+            ).map(([value, key]) => (
+              <label
+                key={value}
+                className={`flex h-11 cursor-pointer items-center gap-2 rounded-pill border px-4 text-sm ${
+                  rotorValue === value
+                    ? "border-ink bg-ink font-medium text-surface"
+                    : "border-line bg-surface text-ink"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="rotor-mount"
+                  value={value}
+                  checked={rotorValue === value}
+                  onChange={() => setRotorChoice(value)}
+                  className="sr-only"
+                />
+                {t(key)}
+              </label>
+            ))}
+          </div>
+        </fieldset>
       </main>
 
       <footer className="sticky bottom-0 border-t border-line bg-ground px-4 py-4">

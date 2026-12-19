@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 
 import type { Identification } from "./identification";
-import { closeUpRequests, mergeCloseUpRound, mergeIdentifications } from "./merge-identifications";
+import {
+  closeUpRequests,
+  mergeCloseUpRound,
+  mergeIdentifications,
+  mergeRotorObservations,
+} from "./merge-identifications";
 
 function item(partial: Partial<Identification> & Pick<Identification, "slot">): Identification {
   return {
@@ -146,5 +151,31 @@ describe("closeUpRequests", () => {
       { slot: "crankset", confidence: "high", matchStatus: "match" },
     ]);
     expect(requests).toEqual([]);
+  });
+});
+
+describe("mergeRotorObservations", () => {
+  it("keeps the most confident known mount", () => {
+    expect(
+      mergeRotorObservations([
+        { mount: null, confidence: "low", evidence: "hubs hidden" },
+        { mount: "centerlock", confidence: "medium", evidence: "lockring, photo 1" },
+        { mount: "centerlock", confidence: "high", evidence: "splined lockring, close-up" },
+      ]),
+    ).toEqual({ mount: "centerlock", confidence: "high", evidence: "splined lockring, close-up" });
+  });
+
+  it("returns undefined when nothing was observed", () => {
+    expect(mergeRotorObservations([])).toBeUndefined();
+    expect(mergeRotorObservations([undefined])).toBeUndefined();
+  });
+
+  it("does not pick a side when equally confident photos disagree", () => {
+    expect(
+      mergeRotorObservations([
+        { mount: "centerlock", confidence: "medium", evidence: "a" },
+        { mount: "6-bolt", confidence: "medium", evidence: "b" },
+      ]),
+    ).toEqual({ mount: null, confidence: "low", evidence: "Photos disagree on the rotor mount." });
   });
 });
