@@ -121,10 +121,9 @@ depends on it: eval, marker-position accuracy, `/api/explain`) is missing, pendi
   `shifters` and `brakes` slots. Demo bike keeps both slots honestly "unknown". Options: (a) put
   the combined system in `shifters` and mark `brakes` included/absent, (b) add a combined slot.
   Decide, then update schema, totals, SPEC §7 and `data/README.md`.
-- **Shimano HG L2 freehub:** 105/Ultegra/Dura-Ace 12s cassettes fit 11s HG bodies (modelled
-  `"shimano-hg-11"`), but an HG L2 body accepts Dura-Ace 12s cassettes only. Document in SPEC
-  §7/§9 that `"shimano-hg-l2-12"` means an L2 wheel, and make L2 + non-DA cassette yield
-  "unknown", not "ok" (e.g. cassettes list the mounts they fit, or DA 12s carries both mounts).
+- ~~Shimano HG L2 freehub~~ — fixed: cassettes carry `alsoFits`; 12s Shimano road cassettes fit
+  both the HG road and HG L2 bodies, 11s cassettes don't fit HG L2 (SPEC §7/§9, regression tests in
+  `src/lib/catalog-freehub.test.ts`).
 - **Swap visualisation on the photo** (SPEC §16): can an image-editing model show a swap (e.g.
   deeper carbon wheels) convincingly on the rider's real photo? Fallback: real photos of a similar
   stock model. Unexplored.

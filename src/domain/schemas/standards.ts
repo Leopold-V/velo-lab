@@ -33,7 +33,7 @@ export type AxleStandard = z.infer<typeof axleStandardSchema>;
 export const cassetteMountSchema = z.enum([
   "shimano-hg-10", // Shimano/SRAM HG 8–10 speed road
   "shimano-hg-11", // Shimano/SRAM HG 11 speed road
-  "shimano-hg-l2-12", // Shimano HG L2 12 speed road
+  "shimano-hg-l2-12", // Shimano HG L2: 12-speed-only road body (e.g. Dura-Ace WH-R9270); no 11-speed cassettes
   "sram-xdr",
   "campagnolo-fw", // classic Campagnolo freehub (9–12 speed)
   "campagnolo-n3w",
