@@ -625,7 +625,8 @@
       "speeds": 12,
       "mount": "shimano-hg-11",
       "smallestCog": 11,
-      "largestCog": 30
+      "largestCog": 30,
+      "alsoFits": ["shimano-hg-l2-12"]
     },
     "sources": [
       {
@@ -657,7 +658,8 @@
       "speeds": 12,
       "mount": "shimano-hg-11",
       "smallestCog": 11,
-      "largestCog": 34
+      "largestCog": 34,
+      "alsoFits": ["shimano-hg-l2-12"]
     },
     "sources": [
       {
@@ -689,7 +691,8 @@
       "speeds": 12,
       "mount": "shimano-hg-11",
       "smallestCog": 11,
-      "largestCog": 30
+      "largestCog": 30,
+      "alsoFits": ["shimano-hg-l2-12"]
     },
     "sources": [
       {
@@ -721,7 +724,8 @@
       "speeds": 12,
       "mount": "shimano-hg-11",
       "smallestCog": 11,
-      "largestCog": 34
+      "largestCog": 34,
+      "alsoFits": ["shimano-hg-l2-12"]
     },
     "sources": [
       {
@@ -753,7 +757,8 @@
       "speeds": 12,
       "mount": "shimano-hg-11",
       "smallestCog": 11,
-      "largestCog": 34
+      "largestCog": 34,
+      "alsoFits": ["shimano-hg-l2-12"]
     },
     "sources": [
       {
@@ -785,7 +790,8 @@
       "speeds": 12,
       "mount": "shimano-hg-11",
       "smallestCog": 11,
-      "largestCog": 36
+      "largestCog": 36,
+      "alsoFits": ["shimano-hg-l2-12"]
     },
     "sources": [
       {

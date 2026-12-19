@@ -12,7 +12,7 @@
       "rotorMount": "centerlock",
       "frontAxle": "thru-12x100",
       "rearAxle": "thru-12x142",
-      "freehubBodies": ["shimano-hg-11", "shimano-hg-l2-12"],
+      "freehubBodies": ["shimano-hg-11"],
       "rimInternalWidthMm": 19,
       "recommendedTireWidthMm": {
         "minMm": 28,
@@ -54,7 +54,7 @@
       "rotorMount": "centerlock",
       "frontAxle": "thru-12x100",
       "rearAxle": "thru-12x142",
-      "freehubBodies": ["shimano-hg-11", "shimano-hg-l2-12"],
+      "freehubBodies": ["shimano-hg-11"],
       "rimInternalWidthMm": 19,
       "recommendedTireWidthMm": {
         "minMm": 28,
@@ -93,7 +93,7 @@
       "rotorMount": "centerlock",
       "frontAxle": "thru-12x100",
       "rearAxle": "thru-12x142",
-      "freehubBodies": ["shimano-hg-11", "shimano-hg-l2-12"],
+      "freehubBodies": ["shimano-hg-11"],
       "rimInternalWidthMm": 21,
       "hookless": false,
       "tubelessReady": true
@@ -129,7 +129,7 @@
       "rotorMount": "centerlock",
       "frontAxle": "thru-12x100",
       "rearAxle": "thru-12x142",
-      "freehubBodies": ["shimano-hg-11", "shimano-hg-l2-12"],
+      "freehubBodies": ["shimano-hg-11"],
       "hookless": false,
       "tubelessReady": true
     },

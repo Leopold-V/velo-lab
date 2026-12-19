@@ -47,7 +47,10 @@
   FREEHUB bodies".
 - Shimano's freehub guide: Dura-Ace 12s cassettes are backwards compatible with HG freehubs that
   accept 11/12s; the HG L2 freehub body accepts Dura-Ace 12s cassettes only.
-- **Modelled:** all 12s road cassettes use mount `"shimano-hg-11"` (the L2 listing is quoted in each
-  source note). A wheel with an HG-L2 body should list `["shimano-hg-l2-12"]` and accepts DA 12s only;
-  an L2 wheel with an Ultegra/105 12s cassette should be treated as "unknown".
+- **Modelled (updated by PR "fix: Shimano HG L2 freehub compatibility"):** 12s road cassettes keep
+  `mount: "shimano-hg-11"` and add `alsoFits: ["shimano-hg-l2-12"]`; 11s cassettes fit the HG road
+  body only. Shimano wheels with an HG L road body (WH-RS171, WH-RS370, WH-R8170 C36/C50) list
+  `["shimano-hg-11"]`; Dura-Ace WH-R9270 (HG L2, "compatible only with Shimano road 12-speed
+  cassette sprockets") lists `["shimano-hg-l2-12"]`. The freehub guide's "Dura-Ace only" wording
+  predates the R8101/R7101 revisions, whose own pages state they fit the new 12-speed body.
 - No spacer listed for 12s road cassettes; 11s CS-HG800/HG700 need a 1.85 mm spacer on HG L freehubs.
