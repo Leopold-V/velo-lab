@@ -1,1 +1,478 @@
-[]
+[
+  {
+    "id": "shimano-wh-rs171",
+    "slot": "wheelset",
+    "brand": "Shimano",
+    "model": "WH-RS171 Disc (12x100 / 12x142, Center Lock, HG road)",
+    "modelCode": "WH-RS171-CL",
+    "weightGrams": 1995,
+    "msrpEur": 232.9,
+    "specs": {
+      "brakeType": "disc",
+      "rotorMount": "centerlock",
+      "frontAxle": "thru-12x100",
+      "rearAxle": "thru-12x142",
+      "freehubBodies": ["shimano-hg-11", "shimano-hg-l2-12"],
+      "rimInternalWidthMm": 19,
+      "recommendedTireWidthMm": {
+        "minMm": 28,
+        "maxMm": 42
+      }
+    },
+    "sources": [
+      {
+        "url": "https://bike.shimano.com/en-NZ/product/component/shimano/WH-RS171-CL-R12-700C.html",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (rear 1098 g average), specs: 12x142 E-THRU, Center Lock, spline 'HG spline L (ROAD 12/11-speed)', 19 mm internal, tires 28-622 to 42-622"
+      },
+      {
+        "url": "https://www.bike24.com/p2365563.html",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (front 897 g, manufacturer's specs per retailer), specs: 12x100, Center Lock; Shimano front page did not load"
+      },
+      {
+        "url": "https://merlincycles.com/shimano-wh-rs171-clincher-road-disc-wheelset-186780.html",
+        "retrievedAt": "2026-12-19",
+        "note": "weight cross-check: approx. 1995 g per pair"
+      },
+      {
+        "url": "https://www.rosebikes.com/en/p/shimano-wh-rs171-28-roadcross-wheels-disc-12x10012x142-2710007",
+        "retrievedAt": "2026-12-19",
+        "note": "price: RRP €232.90 shown by retailer"
+      }
+    ]
+  },
+  {
+    "id": "shimano-wh-rs370-tl",
+    "slot": "wheelset",
+    "brand": "Shimano",
+    "model": "WH-RS370-TL Disc (12x100 / 12x142, Center Lock, HG road)",
+    "modelCode": "WH-RS370-TL",
+    "weightGrams": 1980,
+    "specs": {
+      "brakeType": "disc",
+      "rotorMount": "centerlock",
+      "frontAxle": "thru-12x100",
+      "rearAxle": "thru-12x142",
+      "freehubBodies": ["shimano-hg-11", "shimano-hg-l2-12"],
+      "rimInternalWidthMm": 19,
+      "recommendedTireWidthMm": {
+        "minMm": 28,
+        "maxMm": 40
+      },
+      "tubelessReady": true
+    },
+    "sources": [
+      {
+        "url": "https://bike.shimano.com/en-NA/products/components/pdp.P-WH-RS370-TL-F12.html",
+        "retrievedAt": "2026-12-19",
+        "note": "specs: 19C rim for 28-40C tires, tubeless rim, 12 mm E-THRU, Center Lock"
+      },
+      {
+        "url": "https://www.bike24.com/p2288743.html",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (manufacturer's specs per retailer: front approx. 890 g, rear approx. 1090 g), specs: 12x100/12x142, freehub 'HG L (Shimano 11/12s Road)', inner width 19.1 mm"
+      }
+    ]
+  },
+  {
+    "id": "shimano-wh-r8170-c36-tl",
+    "slot": "wheelset",
+    "brand": "Shimano",
+    "model": "Ultegra WH-R8170-C36-TL (12x100 / 12x142, Center Lock, HG)",
+    "modelCode": "WH-R8170-C36-TL",
+    "weightGrams": 1488,
+    "specs": {
+      "brakeType": "disc",
+      "rotorMount": "centerlock",
+      "frontAxle": "thru-12x100",
+      "rearAxle": "thru-12x142",
+      "freehubBodies": ["shimano-hg-11", "shimano-hg-l2-12"],
+      "rimInternalWidthMm": 21,
+      "hookless": false,
+      "tubelessReady": true
+    },
+    "sources": [
+      {
+        "url": "https://ride.shimano.com/products/wh-r8170-c36-tl",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (front 657 g + rear 831 g), specs: 12 mm E-THRU, HG freehub 'compatible with both 11- and 12-speed road cassettes', Center Lock, 21 mm internal, hooked, tubeless ready; price in USD only"
+      },
+      {
+        "url": "https://bike.shimano.com/en-EU/product/component/ultegra-r8100/WH-R8170-C36-TL-F.html",
+        "retrievedAt": "2026-12-19",
+        "note": "specs: 21 mm internal width, 36 mm rim height"
+      }
+    ]
+  },
+  {
+    "id": "shimano-wh-r8170-c50-tl",
+    "slot": "wheelset",
+    "brand": "Shimano",
+    "model": "Ultegra WH-R8170-C50-TL (12x100 / 12x142, Center Lock, HG)",
+    "modelCode": "WH-R8170-C50-TL",
+    "weightGrams": 1570,
+    "specs": {
+      "brakeType": "disc",
+      "rotorMount": "centerlock",
+      "frontAxle": "thru-12x100",
+      "rearAxle": "thru-12x142",
+      "freehubBodies": ["shimano-hg-11", "shimano-hg-l2-12"],
+      "hookless": false,
+      "tubelessReady": true
+    },
+    "sources": [
+      {
+        "url": "https://ride.shimano.com/products/wh-r8170-c50-tl",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (front 698 g + rear 872 g), specs: 12 mm E-THRU, HG freehub 'compatible with both 11- and 12-speed road cassettes', Center Lock, hooked, tubeless ready (internal width given as both 21 and 22 mm, so left out); price in USD only"
+      }
+    ]
+  },
+  {
+    "id": "shimano-wh-r9270-c50-tl",
+    "slot": "wheelset",
+    "brand": "Shimano",
+    "model": "Dura-Ace WH-R9270-C50-TL (12x100 / 12x142, Center Lock, HG L2 12-speed)",
+    "modelCode": "WH-R9270-C50-TL",
+    "weightGrams": 1461,
+    "specs": {
+      "brakeType": "disc",
+      "rotorMount": "centerlock",
+      "frontAxle": "thru-12x100",
+      "rearAxle": "thru-12x142",
+      "freehubBodies": ["shimano-hg-l2-12"],
+      "rimInternalWidthMm": 21,
+      "recommendedTireWidthMm": {
+        "minMm": 25,
+        "maxMm": 32
+      },
+      "tubelessReady": true
+    },
+    "sources": [
+      {
+        "url": "https://bike.shimano.com/en-NA/products/components/pdp.P-WH-R9270-C50-TL-R.html",
+        "retrievedAt": "2026-12-19",
+        "note": "specs: 'Compatible only with Shimano road 12-speed cassette sprockets', 21 mm internal width"
+      },
+      {
+        "url": "https://www.bike24.com/p2509109.html",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (manufacturer's specs per retailer: approx. 1461 g set, 674 g front, 787 g rear), specs: 12x100/12x142, HG L2 12-speed freehub, Centerlock, tires 25-32 mm"
+      }
+    ]
+  },
+  {
+    "id": "zipp-303-s",
+    "slot": "wheelset",
+    "brand": "Zipp",
+    "model": "303 S Tubeless Disc (12x100 / 12x142, XDR driver)",
+    "modelCode": "WH-303-STLD-A1",
+    "weightGrams": 1530,
+    "specs": {
+      "brakeType": "disc",
+      "rotorMount": "centerlock",
+      "frontAxle": "thru-12x100",
+      "rearAxle": "thru-12x142",
+      "freehubBodies": ["sram-xdr"],
+      "alternativeFreehubBodies": ["shimano-hg-11"],
+      "rimInternalWidthMm": 23,
+      "hookless": true,
+      "tubelessReady": true
+    },
+    "sources": [
+      {
+        "url": "https://www.sram.com/en/zipp/models/wh-303-stld-a1",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (1530 g lightest config: 12 mm thru-axles, XDR body, no tape or valve), specs: hookless, tubeless tires only, 23 mm internal, Center Lock, XDR or SRAM/Shimano HG road driver; price in USD only"
+      }
+    ]
+  },
+  {
+    "id": "zipp-303-firecrest",
+    "slot": "wheelset",
+    "brand": "Zipp",
+    "model": "303 Firecrest Tubeless Disc (12x100 / 12x142, XDR driver)",
+    "modelCode": "WH-303-FTLD-A1",
+    "weightGrams": 1408,
+    "specs": {
+      "brakeType": "disc",
+      "rotorMount": "centerlock",
+      "frontAxle": "thru-12x100",
+      "rearAxle": "thru-12x142",
+      "freehubBodies": ["sram-xdr"],
+      "alternativeFreehubBodies": ["shimano-hg-11", "campagnolo-fw"],
+      "rimInternalWidthMm": 25,
+      "hookless": true,
+      "tubelessReady": true
+    },
+    "sources": [
+      {
+        "url": "https://sram.com/en/zipp/models/wh-303-ftld-a1",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (1408 g lightest config: 12 mm thru-axles, XDR body, no tape or valve), specs: hookless, tubeless tires only, 25 mm internal, Center Lock, XDR or SRAM/Shimano road driver, Campagnolo sold separately; price in USD only"
+      }
+    ]
+  },
+  {
+    "id": "hunt-44-46-aerodynamicist-carbon-disc",
+    "slot": "wheelset",
+    "brand": "HUNT",
+    "model": "44_46 Aerodynamicist Carbon Disc (12x100 / 12x142, HG freehub)",
+    "weightGrams": 1346,
+    "specs": {
+      "brakeType": "disc",
+      "rotorMount": "centerlock",
+      "frontAxle": "thru-12x100",
+      "rearAxle": "thru-12x142",
+      "freehubBodies": ["shimano-hg-11"],
+      "alternativeFreehubBodies": ["sram-xdr", "campagnolo-n3w"],
+      "rimInternalWidthMm": 22,
+      "recommendedTireWidthMm": {
+        "minMm": 25,
+        "maxMm": 35
+      },
+      "hookless": false,
+      "tubelessReady": true
+    },
+    "sources": [
+      {
+        "url": "https://www.huntbikewheels.com/products/hunt-44_46-aerodynamicist-carbon-disc-wheelset",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (1346 g, wheelset only without tape, valves or lock rings), specs: hooked 22 mm internal, tubeless-ready, recommended tires 25-35 mm (25-50 mm also safe), centre-lock, freehubs Shimano/SRAM HG, SRAM XD/XDR, Campagnolo N3W, Shimano Microspline; price in GBP only"
+      }
+    ]
+  },
+  {
+    "id": "dt-swiss-arc-1400-dicut-55",
+    "slot": "wheelset",
+    "brand": "DT Swiss",
+    "model": "ARC 1400 DICUT 55 Disc (12x100 / 12x142, Shimano road 11-speed body)",
+    "weightGrams": 1559,
+    "specs": {
+      "brakeType": "disc",
+      "rotorMount": "centerlock",
+      "frontAxle": "thru-12x100",
+      "rearAxle": "thru-12x142",
+      "freehubBodies": ["shimano-hg-11"],
+      "alternativeFreehubBodies": ["sram-xdr"],
+      "rimInternalWidthMm": 22,
+      "hookless": false,
+      "tubelessReady": true
+    },
+    "sources": [
+      {
+        "url": "https://dtswiss.com/en/wheels/wheels-road/aero/arc-1400-dicut-db",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (front 723 g + rear 836 g, no tire), specs: 22 mm internal, hooked tubeless TC, 12 mm thru axle 100/142, Center Lock, 'Shim. RD. 11SP Light' body mounted, SRAM XDR Road kit included; MSRP only given as 'from €2 049' per set for the range, so left out"
+      }
+    ]
+  },
+  {
+    "id": "dt-swiss-erc-1400-dicut-45",
+    "slot": "wheelset",
+    "brand": "DT Swiss",
+    "model": "ERC 1400 DICUT 45 Disc (12x100 / 12x142, Shimano road 11-speed body)",
+    "weightGrams": 1528,
+    "specs": {
+      "brakeType": "disc",
+      "rotorMount": "centerlock",
+      "frontAxle": "thru-12x100",
+      "rearAxle": "thru-12x142",
+      "freehubBodies": ["shimano-hg-11"],
+      "alternativeFreehubBodies": ["sram-xdr"],
+      "rimInternalWidthMm": 22,
+      "hookless": false,
+      "tubelessReady": true
+    },
+    "sources": [
+      {
+        "url": "https://dtswiss.com/en/wheels/wheels-road/endurance/erc-1400-dicut",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (front 705 g + rear 823 g, no tire), specs: 22 mm internal, hooked tubeless TC, 12 mm thru axle, Center Lock, Shimano 11-speed body mounted, SRAM XDR kit included; MSRP only given as 'from €2 049' per set for the range, so left out"
+      }
+    ]
+  },
+  {
+    "id": "fulcrum-wind-42",
+    "slot": "wheelset",
+    "brand": "Fulcrum",
+    "model": "Wind 42 Disc (12x100 / 12x142, HG freehub)",
+    "weightGrams": 1510,
+    "msrpEur": 1415,
+    "specs": {
+      "brakeType": "disc",
+      "frontAxle": "thru-12x100",
+      "rearAxle": "thru-12x142",
+      "freehubBodies": ["shimano-hg-11"],
+      "alternativeFreehubBodies": ["sram-xdr", "campagnolo-n3w"],
+      "rimInternalWidthMm": 23,
+      "tubelessReady": true
+    },
+    "sources": [
+      {
+        "url": "https://www.fulcrumwheels.com/en/wheels/road-bike-wheels/wind-42",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (1510 g), specs: HH12-100 / HH12-142, freehub HG / XDR / N3W, 23 mm internal, 2-Way Fit tubeless; price €1,415.00 (HG version)"
+      }
+    ]
+  },
+  {
+    "id": "fulcrum-soniq-al",
+    "slot": "wheelset",
+    "brand": "Fulcrum",
+    "model": "Soniq AL Disc (12x100 / 12x142, HG freehub)",
+    "weightGrams": 1895,
+    "msrpEur": 399,
+    "specs": {
+      "brakeType": "disc",
+      "frontAxle": "thru-12x100",
+      "rearAxle": "thru-12x142",
+      "freehubBodies": ["shimano-hg-11"],
+      "alternativeFreehubBodies": ["sram-xdr", "campagnolo-n3w"],
+      "rimInternalWidthMm": 23,
+      "tubelessReady": true
+    },
+    "sources": [
+      {
+        "url": "https://www.fulcrumwheels.com/en/wheels/road-bike-wheels/soniq-al",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (1895 g), specs: HH12-100 / HH12-142, freehub N3W / HG / MS12 / XDR, 23 mm internal, 2-Way Fit Ready, tubeless tape pre-installed; price €399.00"
+      }
+    ]
+  },
+  {
+    "id": "fulcrum-racing-4",
+    "slot": "wheelset",
+    "brand": "Fulcrum",
+    "model": "Racing 4 rim brake (QR, HG freehub)",
+    "weightGrams": 1725,
+    "msrpEur": 439,
+    "specs": {
+      "brakeType": "rim",
+      "frontAxle": "qr-100",
+      "rearAxle": "qr-130",
+      "freehubBodies": ["shimano-hg-11"],
+      "alternativeFreehubBodies": ["campagnolo-fw"],
+      "rimInternalWidthMm": 17,
+      "recommendedTireWidthMm": {
+        "minMm": 23,
+        "maxMm": 47
+      }
+    },
+    "sources": [
+      {
+        "url": "https://www.fulcrumwheels.com/en/wheels/road-bike-wheels/racing-4",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (1725 g), specs: caliper brake, QR front and rear, freehub HG or Campy, ETRTO 17C clincher, tyre width 23-47 mm; price €439.00 (HG)"
+      }
+    ]
+  },
+  {
+    "id": "mavic-cosmic-sl-45-disc",
+    "slot": "wheelset",
+    "brand": "Mavic",
+    "model": "Cosmic SL 45 Disc 23mm (12x100 / 12x142, Shimano HG road)",
+    "weightGrams": 1575,
+    "msrpEur": 1299,
+    "specs": {
+      "brakeType": "disc",
+      "rotorMount": "centerlock",
+      "frontAxle": "thru-12x100",
+      "rearAxle": "thru-12x142",
+      "freehubBodies": ["shimano-hg-11"],
+      "alternativeFreehubBodies": ["sram-xdr"],
+      "rimInternalWidthMm": 23,
+      "hookless": false,
+      "tubelessReady": true
+    },
+    "sources": [
+      {
+        "url": "https://www.mavic.com/en-int/p/cosmic-sl-45-disc-23mm-rr2610",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (pair 1575 g: front 730 g, rear 845 g), specs: 23 mm internal, hooked, UST tubeless ready, 12x100 / 12x142, freewheel Shimano HG road or SRAM XDR, Center Lock only; price €1,299.00"
+      }
+    ]
+  },
+  {
+    "id": "mavic-ksyrium-sl",
+    "slot": "wheelset",
+    "brand": "Mavic",
+    "model": "Ksyrium SL rim brake (QR, Shimano HG road)",
+    "weightGrams": 1480,
+    "msrpEur": 699,
+    "specs": {
+      "brakeType": "rim",
+      "frontAxle": "qr-100",
+      "rearAxle": "qr-130",
+      "freehubBodies": ["shimano-hg-11"],
+      "alternativeFreehubBodies": ["sram-xdr", "campagnolo-fw"],
+      "rimInternalWidthMm": 19,
+      "recommendedTireWidthMm": {
+        "minMm": 23,
+        "maxMm": 62
+      },
+      "hookless": false,
+      "tubelessReady": true
+    },
+    "sources": [
+      {
+        "url": "https://www.mavic.com/en-int/p/ksyrium-sl-rr1223",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (pair 1480 g: front 645 g, rear 835 g), specs: rim brake, 9x100 / 9x130 quick release, Shimano HG road freewheel convertible to Campagnolo or SRAM XD-Road, 19 mm internal, hooked, UST tubeless ready, tyres 23-62 mm; price €699.00"
+      }
+    ]
+  },
+  {
+    "id": "roval-alpinist-clx-ii",
+    "slot": "wheelset",
+    "brand": "Roval",
+    "model": "Alpinist CLX II (12x100 / 12x142, HG 11-speed freehub)",
+    "weightGrams": 1265,
+    "specs": {
+      "brakeType": "disc",
+      "rotorMount": "centerlock",
+      "frontAxle": "thru-12x100",
+      "rearAxle": "thru-12x142",
+      "freehubBodies": ["shimano-hg-11"],
+      "rimInternalWidthMm": 21,
+      "hookless": false,
+      "tubelessReady": true
+    },
+    "sources": [
+      {
+        "url": "https://www.specialized.com/lv/en/roval-alpinist-clx-ii/p/205389",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (wheelset 1265 g incl. 15 g tubeless tape and valve: front 571 g, rear 694 g), specs: 21 mm internal, hooked, tubeless, 100x12 / 142x12, 'Shim. RD. 11SP HG freehub', Center Lock; price 'starting at €1,100' not clearly for the pair, so left out"
+      }
+    ]
+  },
+  {
+    "id": "roval-rapide-clx-ii",
+    "slot": "wheelset",
+    "brand": "Roval",
+    "model": "Rapide CLX II (12x100 / 12x142, HG 11-speed freehub)",
+    "weightGrams": 1520,
+    "specs": {
+      "brakeType": "disc",
+      "rotorMount": "centerlock",
+      "frontAxle": "thru-12x100",
+      "rearAxle": "thru-12x142",
+      "freehubBodies": ["shimano-hg-11"],
+      "rimInternalWidthMm": 21,
+      "recommendedTireWidthMm": {
+        "minMm": 24,
+        "maxMm": 38
+      },
+      "hookless": false,
+      "tubelessReady": true
+    },
+    "sources": [
+      {
+        "url": "https://specialized.com/gb/en/rapide-clx-ii/p/205440",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (wheelset 1520 g incl. 15 g tubeless tape and valve: front 710 g, rear 810 g), specs: 21 mm internal, hooked, tubeless, tire size 24-38 mm, 100x12 / 142x12, 11SP HG freehub, Center Lock"
+      }
+    ]
+  }
+]
