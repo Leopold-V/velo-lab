@@ -126,13 +126,11 @@ depends on it: eval, marker-position accuracy, `/api/explain`) is missing, pendi
 - **Rotors on the bike (owner's choice, 2026-12-19):** `Bike.rotorMount` (Center Lock / 6-bolt),
   read from the photo by the VLM (`rotorMount` in the identify response), confirmed on the review
   screen, shown as a garage chip; the rotor-mount rule uses it before the brakes' specified rotors.
-  Demo bike: Center Lock. Not yet editable from the garage (only at review).
+  Demo bike: Center Lock. Editable from the garage too (rotor chip is a select, saved with the bike).
 - **Catalog gaps that weaken explanations:** several Shimano brakes have no `rotorMount` and several
   wheels no `recommendedTireWidthMm`, so swaps often say "le catalogue ne précise pas…". Fill them
   from the cited sources (never guess) to unlock the full "cassette et disques se remontent" line.
-- **UI follow-ups found in review:** `/compare` spec rows show raw slugs (`thru-12x100`,
-  `centerlock`) — reuse the `std.*` i18n labels from #22; parts with no rules (saddle, stem…) show a
-  ✓ "Compatible" badge although nothing is checked; desktop swap CTA "Aperçu sur mon vélo" wraps to
+- **UI follow-ups found in review:** (done in `fix/ui-review-followups`: readable spec labels on /compare, neutral "Non vérifié" badge for parts without rules); desktop swap CTA "Aperçu sur mon vélo" wraps to
   two lines (fixed with the mobile sheet: primary button 1.3× wider, no wrap); (mobile bottom sheet done in `feat/mobile-swap-sheet`); the home stage without a photo still shows the placeholder drawing.
 - **Copy:** the UI uses "vous" everywhere (#22 kept it); switching to "tu" would be a full pass.
 - **Swap visualisation on the photo** (SPEC §16): can an image-editing model show a swap (e.g.

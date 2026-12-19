@@ -57,7 +57,7 @@ const PART_KEYS: Record<PartRef, MessageKey> = {
   pedals: "partRef.pedals",
 };
 
-const AXLE_KEYS: Record<AxleStandard, MessageKey> = {
+export const AXLE_KEYS: Record<AxleStandard, MessageKey> = {
   "qr-100": "std.axle.qr-100",
   "qr-130": "std.axle.qr-130",
   "qr-135": "std.axle.qr-135",
@@ -66,7 +66,7 @@ const AXLE_KEYS: Record<AxleStandard, MessageKey> = {
   "thru-12x142": "std.axle.thru-12x142",
 };
 
-const MOUNT_KEYS: Record<CassetteMount, MessageKey> = {
+export const MOUNT_KEYS: Record<CassetteMount, MessageKey> = {
   "shimano-hg-10": "std.mount.shimano-hg-10",
   "shimano-hg-11": "std.mount.shimano-hg-11",
   "shimano-hg-l2-12": "std.mount.shimano-hg-l2-12",
@@ -75,7 +75,7 @@ const MOUNT_KEYS: Record<CassetteMount, MessageKey> = {
   "campagnolo-n3w": "std.mount.campagnolo-n3w",
 };
 
-const SHIFTING_KEYS: Record<ShiftingSystem, MessageKey> = {
+export const SHIFTING_KEYS: Record<ShiftingSystem, MessageKey> = {
   "shimano-mech-10": "std.shifting.shimano-mech-10",
   "shimano-mech-11": "std.shifting.shimano-mech-11",
   "shimano-mech-12": "std.shifting.shimano-mech-12",
@@ -91,12 +91,12 @@ const SHIFTING_KEYS: Record<ShiftingSystem, MessageKey> = {
   "campagnolo-wireless-12": "std.shifting.campagnolo-wireless-12",
 };
 
-const BRAKE_TYPE_KEYS: Record<BrakeType, MessageKey> = {
+export const BRAKE_TYPE_KEYS: Record<BrakeType, MessageKey> = {
   disc: "std.brakeType.disc",
   rim: "std.brakeType.rim",
 };
 
-const ROTOR_MOUNT_KEYS: Record<RotorMount, MessageKey> = {
+export const ROTOR_MOUNT_KEYS: Record<RotorMount, MessageKey> = {
   centerlock: "std.rotorMount.centerlock",
   "6-bolt": "std.rotorMount.6-bolt",
 };

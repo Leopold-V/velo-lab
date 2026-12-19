@@ -201,7 +201,11 @@ export function CatalogPage({ catalog }: { catalog: CatalogData }) {
                         {component.brand} · {t(SLOT_LABEL_KEYS[component.slot])}
                       </p>
                       <p className="font-semibold text-ink">{component.model}</p>
-                      <FitBadge status={check.status} codes={codes} />
+                      <FitBadge
+                        status={check.status}
+                        codes={codes}
+                        checked={check.results.length > 0}
+                      />
                     </div>
                     <p className="font-mono text-ink">
                       {formatGrams(component.weightGrams, locale)}

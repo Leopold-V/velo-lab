@@ -68,7 +68,12 @@ export function SwapCard({ component, delta, check, selected, onSelect }: SwapCa
           </span>
         </span>
         <span className="mt-2 block">
-          <FitBadge status={check.status} codes={codes} suffix={perGram} />
+          <FitBadge
+            status={check.status}
+            codes={codes}
+            checked={check.results.length > 0}
+            suffix={perGram}
+          />
         </span>
       </button>
     </li>
