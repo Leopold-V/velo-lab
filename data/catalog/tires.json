@@ -1,1 +1,250 @@
-[]
+[
+  {
+    "id": "continental-grand-prix-5000-s-tr-25",
+    "slot": "tires",
+    "brand": "Continental",
+    "model": "Grand Prix 5000 S TR 700x25C",
+    "weightGrams": 500,
+    "msrpEur": 187.9,
+    "specs": {
+      "widthMm": 25,
+      "tubelessReady": true
+    },
+    "sources": [
+      {
+        "url": "https://www.cyclingnews.com/amp/news/new-continental-grand-prix-5000-s-tr-is-faster-hookless-compatible-and-already-won-paris-roubaix/",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (Continental claimed single tire 250 g for 25 mm, x2); Continental's own product page lists no sizes/weights in its readable text"
+      },
+      {
+        "url": "https://www.rosebikes.com/en/p/continental-grand-prix-5000-s-tr-road-tyre-folding-tyre-tubeless-ready-2705451",
+        "retrievedAt": "2026-12-19",
+        "note": "price (retailer-quoted RRP EUR 93.95 single tire x2, one RRP for all sizes), specs (tubeless ready: yes; approx. 250 g for 25 mm)"
+      }
+    ]
+  },
+  {
+    "id": "continental-grand-prix-5000-s-tr-28",
+    "slot": "tires",
+    "brand": "Continental",
+    "model": "Grand Prix 5000 S TR 700x28C",
+    "weightGrams": 560,
+    "msrpEur": 187.9,
+    "specs": {
+      "widthMm": 28,
+      "tubelessReady": true
+    },
+    "sources": [
+      {
+        "url": "https://www.cyclingnews.com/amp/news/new-continental-grand-prix-5000-s-tr-is-faster-hookless-compatible-and-already-won-paris-roubaix/",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (Continental claimed single tire 280 g for 28 mm, x2)"
+      },
+      {
+        "url": "https://www.bike24.com/p2530150.html",
+        "retrievedAt": "2026-12-19",
+        "note": "weight cross-check (28-622 fact sheet: 280 g single tire), specs (tubeless ready)"
+      },
+      {
+        "url": "https://www.rosebikes.com/en/p/continental-grand-prix-5000-s-tr-road-tyre-folding-tyre-tubeless-ready-2705451",
+        "retrievedAt": "2026-12-19",
+        "note": "price (retailer-quoted RRP EUR 93.95 single tire x2; Rose lists approx. 275 g for 28 mm)"
+      }
+    ]
+  },
+  {
+    "id": "continental-grand-prix-5000-s-tr-30",
+    "slot": "tires",
+    "brand": "Continental",
+    "model": "Grand Prix 5000 S TR 700x30C",
+    "weightGrams": 600,
+    "msrpEur": 187.9,
+    "specs": {
+      "widthMm": 30,
+      "tubelessReady": true
+    },
+    "sources": [
+      {
+        "url": "https://www.cyclingnews.com/amp/news/new-continental-grand-prix-5000-s-tr-is-faster-hookless-compatible-and-already-won-paris-roubaix/",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (Continental claimed single tire 300 g for 30 mm, x2)"
+      },
+      {
+        "url": "https://www.rosebikes.com/en/p/continental-grand-prix-5000-s-tr-road-tyre-folding-tyre-tubeless-ready-2705451",
+        "retrievedAt": "2026-12-19",
+        "note": "price (retailer-quoted RRP EUR 93.95 single tire x2), specs (tubeless ready; Rose lists approx. 295 g for 30 mm)"
+      }
+    ]
+  },
+  {
+    "id": "continental-grand-prix-5000-s-tr-32",
+    "slot": "tires",
+    "brand": "Continental",
+    "model": "Grand Prix 5000 S TR 700x32C",
+    "weightGrams": 640,
+    "msrpEur": 187.9,
+    "specs": {
+      "widthMm": 32,
+      "tubelessReady": true
+    },
+    "sources": [
+      {
+        "url": "https://www.cyclingnews.com/amp/news/new-continental-grand-prix-5000-s-tr-is-faster-hookless-compatible-and-already-won-paris-roubaix/",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (Continental claimed single tire 320 g for 32 mm, x2)"
+      },
+      {
+        "url": "https://www.rosebikes.com/en/p/continental-grand-prix-5000-s-tr-road-tyre-folding-tyre-tubeless-ready-2705451",
+        "retrievedAt": "2026-12-19",
+        "note": "price (retailer-quoted RRP EUR 93.95 single tire x2), specs (tubeless ready; approx. 320 g for 32 mm)"
+      }
+    ]
+  },
+  {
+    "id": "continental-grand-prix-5000-25",
+    "slot": "tires",
+    "brand": "Continental",
+    "model": "Grand Prix 5000 clincher 700x25C",
+    "weightGrams": 430,
+    "msrpEur": 161.9,
+    "specs": {
+      "widthMm": 25,
+      "tubelessReady": false
+    },
+    "sources": [
+      {
+        "url": "https://www.bikeradar.com/features/continental-has-finally-developed-a-tubeless-road-tyre-gp-5000-first-look",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (Continental claimed single tire 215 g for 25 mm, x2)"
+      },
+      {
+        "url": "https://www.rosebikes.com/en/p/continental-grand-prix-5000-road-tyre-folding-tyre-tube-type-2676170",
+        "retrievedAt": "2026-12-19",
+        "note": "price (retailer-quoted RRP EUR 80.95 single tire x2, one RRP for all sizes), specs (tube type, not tubeless ready; approx. 215 g for 25 mm)"
+      }
+    ]
+  },
+  {
+    "id": "continental-grand-prix-5000-28",
+    "slot": "tires",
+    "brand": "Continental",
+    "model": "Grand Prix 5000 clincher 700x28C",
+    "weightGrams": 470,
+    "msrpEur": 161.9,
+    "specs": {
+      "widthMm": 28,
+      "tubelessReady": false
+    },
+    "sources": [
+      {
+        "url": "https://www.rosebikes.com/en/p/continental-grand-prix-5000-road-tyre-folding-tyre-tube-type-2676170",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (retailer listing of the claimed weight, approx. 235 g single tire x2; Continental's site could not be read), price (retailer-quoted RRP EUR 80.95 single tire x2), specs (tube type)"
+      },
+      {
+        "url": "https://road.cc/content/tech-news/251454-continental-grand-prix-5000-tyre-tubeless-option-launched",
+        "retrievedAt": "2026-12-19",
+        "note": "weight range cross-check (Continental claims 200 g for 23 mm up to 290 g for 32 mm, matching the Rose listing)"
+      }
+    ]
+  },
+  {
+    "id": "pirelli-p-zero-race-tlr-28",
+    "slot": "tires",
+    "brand": "Pirelli",
+    "model": "P Zero Race TLR 28-622",
+    "weightGrams": 630,
+    "specs": {
+      "widthMm": 28,
+      "tubelessReady": true
+    },
+    "sources": [
+      {
+        "url": "https://www.pirelli.com/tires/en-us/bike/tires/catalogue/p-zero-race-tlr/28-622",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (single tire 315 g, standard version, x2), specs (SpeedCORE tubeless-ready)"
+      }
+    ]
+  },
+  {
+    "id": "vittoria-corsa-pro-tlr-28",
+    "slot": "tires",
+    "brand": "Vittoria",
+    "model": "Corsa Pro TLR 700x28c",
+    "weightGrams": 560,
+    "specs": {
+      "widthMm": 28,
+      "tubelessReady": true
+    },
+    "sources": [
+      {
+        "url": "https://int.vittoria.com/products/corsa-pro-tubeless-ready",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (single tire 280 g for 28-622, x2), specs (tubeless ready); the EUR 100.45 shown is a sale price, not used"
+      }
+    ]
+  },
+  {
+    "id": "schwalbe-pro-one-tle-28",
+    "slot": "tires",
+    "brand": "Schwalbe",
+    "model": "Pro One Tubeless (TLE) 28-622",
+    "modelCode": "11653975",
+    "weightGrams": 590,
+    "msrpEur": 157.8,
+    "specs": {
+      "widthMm": 28,
+      "tubelessReady": true
+    },
+    "sources": [
+      {
+        "url": "https://www.schwalbe.com/en/Schwalbe-Pro-One-Tubeless-11653975",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (single tire 295 g x2), price (RRP EUR 78.90 single tire x2), specs (TLE, ADDIX Race)"
+      }
+    ]
+  },
+  {
+    "id": "michelin-power-cup-tlr-28",
+    "slot": "tires",
+    "brand": "Michelin",
+    "model": "Power Cup TLR Competition Line 700x28 (black)",
+    "weightGrams": 530,
+    "specs": {
+      "widthMm": 28,
+      "tubelessReady": true
+    },
+    "sources": [
+      {
+        "url": "https://www.bike24.com/p2581544.html",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (retailer page quoting the manufacturer's specification: approx. 265 g black / 285 g classic for 28 mm; 265 g single tire x2), specs (tubeless ready); michelin.co.uk lists no weights"
+      },
+      {
+        "url": "https://www.michelin.co.uk/bicycle/tyres/michelin-power-cup-tlr-competition-line",
+        "retrievedAt": "2026-12-19",
+        "note": "specs (Tubeless Ready version of the Power Cup)"
+      }
+    ]
+  },
+  {
+    "id": "schwalbe-one-28",
+    "slot": "tires",
+    "brand": "Schwalbe",
+    "model": "One 28-622 (tube type, common OEM fitment)",
+    "modelCode": "11654214",
+    "weightGrams": 530,
+    "msrpEur": 91.8,
+    "specs": {
+      "widthMm": 28,
+      "tubelessReady": false
+    },
+    "sources": [
+      {
+        "url": "https://www.schwalbe.com/en/Schwalbe-One-11654214",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (single tire 265 g x2), price (RRP EUR 45.90 single tire x2), specs (tube type, cannot be used tubeless)"
+      }
+    ]
+  }
+]
