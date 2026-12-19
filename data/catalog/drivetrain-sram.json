@@ -1,1 +1,452 @@
-[]
+[
+  {
+    "id": "sram-red-axs-e1-rd",
+    "slot": "rearDerailleur",
+    "brand": "SRAM",
+    "model": "RED AXS Rear Derailleur (E1)",
+    "modelCode": "RD-RED-E-E1",
+    "weightGrams": 262,
+    "msrpEur": 785,
+    "specs": {
+      "speeds": 12,
+      "shiftingSystem": "sram-axs-12",
+      "maxCog": 36
+    },
+    "sources": [
+      {
+        "url": "https://www.sram.com/en/sram/models/RD-RED-E-E1",
+        "retrievedAt": "2026-12-19",
+        "note": "specs (12-speed, max tooth 36, 10-28 to 10-36 cassettes); no weight on this page"
+      },
+      {
+        "url": "https://www.bike24.com/p2834283.html",
+        "retrievedAt": "2026-12-19",
+        "note": "weight: manufacturer claimed weight as listed by bike24 (battery inclusion not stated)"
+      },
+      {
+        "url": "https://www.bike-discount.de/en/sram-red-axs-e1-12-speed-rear-derailleur",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (262 g, manufacturer information) and price (RRP in EUR as listed by bike-discount.de)"
+      }
+    ]
+  },
+  {
+    "id": "sram-red-axs-e1-fd",
+    "slot": "frontDerailleur",
+    "brand": "SRAM",
+    "model": "RED AXS Front Derailleur (E1, braze-on)",
+    "modelCode": "FD-RED-E-E1",
+    "weightGrams": 145,
+    "msrpEur": 505,
+    "specs": {
+      "speeds": 12,
+      "shiftingSystem": "sram-axs-12"
+    },
+    "sources": [
+      {
+        "url": "https://www.sram.com/en/sram/models/FD-RED-E-E1",
+        "retrievedAt": "2026-12-19",
+        "note": "specs (12-speed, braze-on, AXS); no weight on this page"
+      },
+      {
+        "url": "https://www.bike24.com/p2834282.html",
+        "retrievedAt": "2026-12-19",
+        "note": "weight: manufacturer claimed weight as listed by bike24"
+      },
+      {
+        "url": "https://www.bike-discount.de/en/sram-red-axs-e1-2x12-speed-braze-on-front-derailleur",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP in EUR as listed by bike-discount.de)"
+      }
+    ]
+  },
+  {
+    "id": "sram-red-e1-crankset-48-35-172-5",
+    "slot": "crankset",
+    "brand": "SRAM",
+    "model": "RED Crankset (E1) 2x 48/35T, 172.5 mm, DUB",
+    "modelCode": "FC-RED-E1",
+    "weightGrams": 545,
+    "specs": {
+      "speeds": 12,
+      "chainrings": [48, 35],
+      "crankLengthMm": 172.5
+    },
+    "sources": [
+      {
+        "url": "https://www.sram.com/en/sram/models/fc-red-e1",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (545 g, based on 172.5 mm with 48/35), specs"
+      }
+    ]
+  },
+  {
+    "id": "sram-red-e1-chain",
+    "slot": "chain",
+    "brand": "SRAM",
+    "model": "RED Flattop Chain (E1), 114 links",
+    "modelCode": "CN-RED-E1",
+    "weightGrams": 249,
+    "msrpEur": 100,
+    "specs": {
+      "speeds": 12
+    },
+    "sources": [
+      {
+        "url": "https://www.sram.com/en/sram/models/cn-red-e1",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (249 g, based on 114 links), specs"
+      },
+      {
+        "url": "https://www.bike-discount.de/en/sram-red-e1-flattop-12-speed-chain",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP in EUR as listed by bike-discount.de; same RRP on rosebikes.com)"
+      }
+    ]
+  },
+  {
+    "id": "sram-red-xg-1290-e1-10-28",
+    "slot": "cassette",
+    "brand": "SRAM",
+    "model": "RED XG-1290 Cassette (E1) 10-28T",
+    "modelCode": "CS-XG-1290-E1",
+    "weightGrams": 180,
+    "specs": {
+      "speeds": 12,
+      "mount": "sram-xdr",
+      "smallestCog": 10,
+      "largestCog": 28
+    },
+    "sources": [
+      {
+        "url": "https://sram.com/en/service/models/cs-xg-1290-e1",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (180 g, based on 10-28), specs (12-speed, XDR)"
+      }
+    ]
+  },
+  {
+    "id": "sram-force-axs-e1-rd",
+    "slot": "rearDerailleur",
+    "brand": "SRAM",
+    "model": "Force AXS Rear Derailleur (E1)",
+    "modelCode": "RD-FRC-E-E1",
+    "weightGrams": 284,
+    "specs": {
+      "speeds": 12,
+      "shiftingSystem": "sram-axs-12",
+      "maxCog": 36
+    },
+    "sources": [
+      {
+        "url": "https://www.sram.com/en/service/models/rd-frc-e-e1",
+        "retrievedAt": "2026-12-19",
+        "note": "specs (12-speed, max tooth 36); no weight on this page"
+      },
+      {
+        "url": "https://www.bike24.com/p2936099.html",
+        "retrievedAt": "2026-12-19",
+        "note": "weight: manufacturer claimed weight as listed by bike24"
+      },
+      {
+        "url": "https://slowtwitch.com/wp-content/uploads/2025/06/Weight-Specs.pdf",
+        "retrievedAt": "2026-12-19",
+        "note": "manufacturer claimed weight from SRAM's Force/Rival E1 weight spec sheet (SRAM press material hosted by slowtwitch.com) (rear derailleur without battery)"
+      }
+    ]
+  },
+  {
+    "id": "sram-force-axs-e1-fd",
+    "slot": "frontDerailleur",
+    "brand": "SRAM",
+    "model": "Force AXS Front Derailleur (E1, braze-on)",
+    "weightGrams": 156,
+    "specs": {
+      "speeds": 12,
+      "shiftingSystem": "sram-axs-12"
+    },
+    "sources": [
+      {
+        "url": "https://www.bike24.com/p2936086.html",
+        "retrievedAt": "2026-12-19",
+        "note": "weight: manufacturer claimed weight as listed by bike24; specs (2x12, braze-on)"
+      },
+      {
+        "url": "https://slowtwitch.com/wp-content/uploads/2025/06/Weight-Specs.pdf",
+        "retrievedAt": "2026-12-19",
+        "note": "manufacturer claimed weight from SRAM's Force/Rival E1 weight spec sheet (SRAM press material hosted by slowtwitch.com) (braze-on, no battery)"
+      }
+    ]
+  },
+  {
+    "id": "sram-force-e1-crankset-48-35-172-5",
+    "slot": "crankset",
+    "brand": "SRAM",
+    "model": "Force Crankset (E1) 2x 48/35T, 172.5 mm, DUB",
+    "modelCode": "FC-FRC-E1",
+    "weightGrams": 622,
+    "specs": {
+      "speeds": 12,
+      "chainrings": [48, 35],
+      "crankLengthMm": 172.5
+    },
+    "sources": [
+      {
+        "url": "https://www.sram.com/en/sram/models/fc-frc-e1",
+        "retrievedAt": "2026-12-19",
+        "note": "specs (12-speed, chainring and crank length options); no weight on this page"
+      },
+      {
+        "url": "https://slowtwitch.com/wp-content/uploads/2025/06/Weight-Specs.pdf",
+        "retrievedAt": "2026-12-19",
+        "note": "manufacturer claimed weight from SRAM's Force/Rival E1 weight spec sheet (SRAM press material hosted by slowtwitch.com) (48/35T, 172.5 mm, non-power, without bottom bracket)"
+      },
+      {
+        "url": "https://www.bike24.com/p2936073.html",
+        "retrievedAt": "2026-12-19",
+        "note": "weight: same 622 g manufacturer claimed weight as listed by bike24"
+      }
+    ]
+  },
+  {
+    "id": "sram-force-e1-chain",
+    "slot": "chain",
+    "brand": "SRAM",
+    "model": "Force Flattop Chain (E1), 114 links",
+    "weightGrams": 244,
+    "msrpEur": 80,
+    "specs": {
+      "speeds": 12
+    },
+    "sources": [
+      {
+        "url": "https://www.bike-discount.de/en/sram-force-e1-flattop-12-speed-chain",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (244 g for 114 links, manufacturer information) and price (RRP in EUR as listed by bike-discount.de)"
+      },
+      {
+        "url": "https://slowtwitch.com/wp-content/uploads/2025/06/Weight-Specs.pdf",
+        "retrievedAt": "2026-12-19",
+        "note": "manufacturer claimed weight from SRAM's Force/Rival E1 weight spec sheet (SRAM press material hosted by slowtwitch.com) (114 links)"
+      }
+    ]
+  },
+  {
+    "id": "sram-force-xg-1270-e1-10-30",
+    "slot": "cassette",
+    "brand": "SRAM",
+    "model": "Force XG-1270 Cassette (E1) 10-30T",
+    "modelCode": "CS-XG-1270-E1",
+    "weightGrams": 250,
+    "specs": {
+      "speeds": 12,
+      "mount": "sram-xdr",
+      "smallestCog": 10,
+      "largestCog": 30
+    },
+    "sources": [
+      {
+        "url": "https://www.sram.com/en/sram/models/cs-xg-1270-e1",
+        "retrievedAt": "2026-12-19",
+        "note": "specs (12-speed, XDR driver body, 10-30 cog sizes); no weight on this page"
+      },
+      {
+        "url": "https://slowtwitch.com/wp-content/uploads/2025/06/Weight-Specs.pdf",
+        "retrievedAt": "2026-12-19",
+        "note": "manufacturer claimed weight from SRAM's Force/Rival E1 weight spec sheet (SRAM press material hosted by slowtwitch.com) (Force XG-1270 10-30T)"
+      }
+    ]
+  },
+  {
+    "id": "sram-force-xg-1270-e1-10-36",
+    "slot": "cassette",
+    "brand": "SRAM",
+    "model": "Force XG-1270 Cassette (E1) 10-36T",
+    "modelCode": "CS-XG-1270-E1",
+    "weightGrams": 304,
+    "specs": {
+      "speeds": 12,
+      "mount": "sram-xdr",
+      "smallestCog": 10,
+      "largestCog": 36
+    },
+    "sources": [
+      {
+        "url": "https://www.sram.com/en/sram/models/cs-xg-1270-e1",
+        "retrievedAt": "2026-12-19",
+        "note": "specs (12-speed, XDR driver body, 10-36 cog sizes); no weight on this page"
+      },
+      {
+        "url": "https://slowtwitch.com/wp-content/uploads/2025/06/Weight-Specs.pdf",
+        "retrievedAt": "2026-12-19",
+        "note": "manufacturer claimed weight from SRAM's Force/Rival E1 weight spec sheet (SRAM press material hosted by slowtwitch.com) (methodology footnote: Force 10-36 cassette 304 g)"
+      }
+    ]
+  },
+  {
+    "id": "sram-rival-axs-e1-rd",
+    "slot": "rearDerailleur",
+    "brand": "SRAM",
+    "model": "Rival AXS Rear Derailleur (E1)",
+    "weightGrams": 306,
+    "specs": {
+      "speeds": 12,
+      "shiftingSystem": "sram-axs-12",
+      "maxCog": 36
+    },
+    "sources": [
+      {
+        "url": "https://www.bike24.com/p2936104.html",
+        "retrievedAt": "2026-12-19",
+        "note": "weight: manufacturer claimed weight as listed by bike24; specs (12-speed, max 36 teeth)"
+      },
+      {
+        "url": "https://slowtwitch.com/wp-content/uploads/2025/06/Weight-Specs.pdf",
+        "retrievedAt": "2026-12-19",
+        "note": "manufacturer claimed weight from SRAM's Force/Rival E1 weight spec sheet (SRAM press material hosted by slowtwitch.com) (rear derailleur without battery)"
+      }
+    ]
+  },
+  {
+    "id": "sram-rival-axs-e1-fd",
+    "slot": "frontDerailleur",
+    "brand": "SRAM",
+    "model": "Rival AXS Front Derailleur (E1, braze-on)",
+    "modelCode": "FD-RIV-E-E1",
+    "weightGrams": 156,
+    "msrpEur": 190,
+    "specs": {
+      "speeds": 12,
+      "shiftingSystem": "sram-axs-12"
+    },
+    "sources": [
+      {
+        "url": "https://www.sram.com/en/sram/models/fd-riv-e-e1",
+        "retrievedAt": "2026-12-19",
+        "note": "specs (12-speed, AXS, braze-on/clamp); no weight on this page"
+      },
+      {
+        "url": "https://www.bike-discount.de/en/sram-rival-axs-e1-2x12-speed-braze-on-front-derailleur",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (156 g, manufacturer information) and price (RRP in EUR as listed by bike-discount.de)"
+      },
+      {
+        "url": "https://slowtwitch.com/wp-content/uploads/2025/06/Weight-Specs.pdf",
+        "retrievedAt": "2026-12-19",
+        "note": "manufacturer claimed weight from SRAM's Force/Rival E1 weight spec sheet (SRAM press material hosted by slowtwitch.com) (braze-on, no battery)"
+      }
+    ]
+  },
+  {
+    "id": "sram-rival-e1-crankset-48-35-172-5",
+    "slot": "crankset",
+    "brand": "SRAM",
+    "model": "Rival Crankset (E1) 2x 48/35T, 172.5 mm, DUB",
+    "modelCode": "FC-RIV-E1",
+    "weightGrams": 801,
+    "msrpEur": 220,
+    "specs": {
+      "speeds": 12,
+      "chainrings": [48, 35],
+      "crankLengthMm": 172.5
+    },
+    "sources": [
+      {
+        "url": "https://slowtwitch.com/wp-content/uploads/2025/06/Weight-Specs.pdf",
+        "retrievedAt": "2026-12-19",
+        "note": "manufacturer claimed weight from SRAM's Force/Rival E1 weight spec sheet (SRAM press material hosted by slowtwitch.com) (48/35T, 172.5 mm, non-power, without bottom bracket)"
+      },
+      {
+        "url": "https://www.bike24.com/p2936083.html",
+        "retrievedAt": "2026-12-19",
+        "note": "weight: same 801 g manufacturer claimed weight as listed by bike24"
+      },
+      {
+        "url": "https://www.rosebikes.com/sram-rival-dubtm-2x12-speed-crankset-48-35-teeth-159631",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP in EUR as listed by rosebikes.com for 48/35T), model code"
+      }
+    ]
+  },
+  {
+    "id": "sram-rival-e1-chain",
+    "slot": "chain",
+    "brand": "SRAM",
+    "model": "Rival Flattop Chain (E1), 114 links",
+    "modelCode": "CN-RIV-E1",
+    "weightGrams": 248,
+    "msrpEur": 40,
+    "specs": {
+      "speeds": 12
+    },
+    "sources": [
+      {
+        "url": "https://www.sram.com/sram/models/CN-RIV-E1",
+        "retrievedAt": "2026-12-19",
+        "note": "specs (12/13-speed, Flattop); no weight on this page"
+      },
+      {
+        "url": "https://www.bike-discount.de/en/sram-rival-e1-flattop-12-speed-chain",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (248 g for 114 links, manufacturer information) and price (RRP in EUR as listed by bike-discount.de)"
+      },
+      {
+        "url": "https://slowtwitch.com/wp-content/uploads/2025/06/Weight-Specs.pdf",
+        "retrievedAt": "2026-12-19",
+        "note": "manufacturer claimed weight from SRAM's Force/Rival E1 weight spec sheet (SRAM press material hosted by slowtwitch.com) (114 links)"
+      }
+    ]
+  },
+  {
+    "id": "sram-rival-xg-1250-10-30",
+    "slot": "cassette",
+    "brand": "SRAM",
+    "model": "Rival XG-1250 Cassette 10-30T",
+    "modelCode": "CS-XG-1250-D1",
+    "weightGrams": 285,
+    "specs": {
+      "speeds": 12,
+      "mount": "sram-xdr",
+      "smallestCog": 10,
+      "largestCog": 30
+    },
+    "sources": [
+      {
+        "url": "https://www.sram.com/en/sram/models/cs-xg-1250-d1",
+        "retrievedAt": "2026-12-19",
+        "note": "specs (12-speed, XDR, 10-30 and 10-36 variants); no weight on this page"
+      },
+      {
+        "url": "https://slowtwitch.com/wp-content/uploads/2025/06/Weight-Specs.pdf",
+        "retrievedAt": "2026-12-19",
+        "note": "manufacturer claimed weight from SRAM's Force/Rival E1 weight spec sheet (SRAM press material hosted by slowtwitch.com) (Rival XG-1250 10-30T, the cassette of the Rival E1 group)"
+      }
+    ]
+  },
+  {
+    "id": "sram-rival-xg-1250-10-36",
+    "slot": "cassette",
+    "brand": "SRAM",
+    "model": "Rival XG-1250 Cassette 10-36T",
+    "modelCode": "CS-XG-1250-D1",
+    "weightGrams": 342,
+    "specs": {
+      "speeds": 12,
+      "mount": "sram-xdr",
+      "smallestCog": 10,
+      "largestCog": 36
+    },
+    "sources": [
+      {
+        "url": "https://www.sram.com/en/sram/models/cs-xg-1250-d1",
+        "retrievedAt": "2026-12-19",
+        "note": "specs (12-speed, XDR, 10-30 and 10-36 variants); no weight on this page"
+      },
+      {
+        "url": "https://slowtwitch.com/wp-content/uploads/2025/06/Weight-Specs.pdf",
+        "retrievedAt": "2026-12-19",
+        "note": "manufacturer claimed weight from SRAM's Force/Rival E1 weight spec sheet (SRAM press material hosted by slowtwitch.com) (methodology footnote: Rival 10-36 cassette 342 g)"
+      }
+    ]
+  }
+]
