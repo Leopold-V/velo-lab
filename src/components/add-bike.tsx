@@ -149,6 +149,17 @@ export function AddBike() {
         <p className="font-semibold text-ink">{t("add.title")}</p>
         <LanguageToggle />
         <p className={EYEBROW}>{t("add.step")}</p>
+        <nav aria-label={t("nav.main")} className="ml-auto flex items-center gap-4 text-sm">
+          <Link href="/" className="text-ink-muted">
+            {t("nav.garage")}
+          </Link>
+          <Link href="/catalog" className="hidden text-ink-muted sm:inline">
+            {t("nav.catalog")}
+          </Link>
+          <Link href="/compare" className="hidden text-ink-muted sm:inline">
+            {t("nav.compare")}
+          </Link>
+        </nav>
       </header>
 
       <main className="flex-1 px-4 pb-6 pt-4">

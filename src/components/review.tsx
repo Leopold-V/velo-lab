@@ -21,28 +21,12 @@ import {
 } from "@/domain/merge-identifications";
 import { SLOTS, type Bike, type Catalog, type Component, type Slot } from "@/domain/schemas";
 import { clearPendingIdentification, loadPendingIdentification, saveGarage } from "@/lib/storage";
+import { SLOT_LABEL_KEYS } from "./slot-labels";
 import { PhotoError, processBikePhoto } from "@/lib/photo";
 import { LanguageToggle, useI18n, type MessageKey } from "@/lib/i18n";
 import { BikeStage, type StageMarker } from "./bike-stage";
 
 const EYEBROW = "font-mono text-xs uppercase tracking-[0.12em] text-ink-muted";
-
-const SLOT_LABEL_KEYS: Record<Slot, MessageKey> = {
-  wheelset: "slot.wheelset",
-  tires: "slot.tires",
-  cassette: "slot.cassette",
-  chain: "slot.chain",
-  crankset: "slot.crankset",
-  rearDerailleur: "slot.rearDerailleur",
-  frontDerailleur: "slot.frontDerailleur",
-  shifters: "slot.shifters",
-  brakes: "slot.brakes",
-  handlebar: "slot.handlebar",
-  stem: "slot.stem",
-  seatpost: "slot.seatpost",
-  saddle: "slot.saddle",
-  pedals: "slot.pedals",
-};
 
 interface ReviewRow {
   identification: MergedIdentification;
@@ -269,6 +253,17 @@ export function Review({ catalog }: { catalog: Catalog }) {
         <p className="font-semibold text-ink">{t("review.title")}</p>
         <LanguageToggle />
         <p className={EYEBROW}>{t("review.step")}</p>
+        <nav aria-label={t("nav.main")} className="ml-auto flex items-center gap-4 text-sm">
+          <Link href="/" className="text-ink-muted">
+            {t("nav.garage")}
+          </Link>
+          <Link href="/catalog" className="hidden text-ink-muted sm:inline">
+            {t("nav.catalog")}
+          </Link>
+          <Link href="/compare" className="hidden text-ink-muted sm:inline">
+            {t("nav.compare")}
+          </Link>
+        </nav>
       </header>
 
       <main className="flex-1 px-4 pb-6 pt-4">

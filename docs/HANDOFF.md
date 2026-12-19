@@ -1,6 +1,6 @@
 # Velo Lab — handoff
 
-> Last updated: **2026-12-19 ~17:00 Paris** (end of day 1). Update this file whenever you stop work.
+> Last updated: **2026-12-19 evening, Paris** (end of day 1). Update this file whenever you stop work.
 > Read this first, then `AGENTS.md` (rules) and `docs/SPEC.md` (product + technical spec).
 
 ## 1. The project in one paragraph
@@ -12,8 +12,11 @@ the rider photographs their bike, a vision-language model on **Nebius Token Fact
 components, and the rider can simulate swaps (wheels, groupset, tires…) and see weight, price and
 compatibility changes, with where to buy. Pitch: _"Snap your bike, then try any upgrade before you
 spend a euro."_ Stack: Next.js 16 + TypeScript + Tailwind v4, Vitest, zod, Vercel, Token Factory
-(OpenAI-compatible API), Tavily for prices (week 9). Target bonus prize: **Best Use of NVIDIA**
+(OpenAI-compatible API), Tavily for prices. Target bonus prize: **Best Use of NVIDIA**
 (needs Nemotron 3.5 Super VL as the vision model — not yet confirmed available on Token Factory).
+**Status tonight: no Nebius Builder access, credits or API key yet** (application sent, awaiting
+approval), so identification runs in an explicit, labelled **demo mode** (see §3/§5); everything
+that does not need the key is being built first.
 
 ## 2. Links
 
@@ -35,14 +38,23 @@ spend a euro."_ Stack: Next.js 16 + TypeScript + Tailwind v4, Vitest, zod, Verce
 - **Visual direction A "Minimal workshop"** (owner's choice, Canyon-like): warm light greys, one signal
   orange accent, Archivo / Inter / JetBrains Mono, numbers always monospace with units. Tokens live in
   `src/app/globals.css`; rules + anti-"AI slop" checklist in `.claude/skills/velo-lab-ui/SKILL.md`.
-  Fonts self-hosted via Fontsource.
+  Fonts self-hosted via Fontsource. Garage aligned on the owner's mockup (direction A, light theme,
+  full-screen desktop layout) in #16.
 - **No invented numbers:** every weight/price comes from `data/` with a source URL. Compatibility is
   decided by tested code (`src/domain/compatibility`), the AI only identifies and explains.
-- **Swap cost:** list price (`msrpEur`) for now; from week 9 best current offer via Tavily with
+- **Swap cost:** list price (`msrpEur`) for now; then best current offer via Tavily with
   list-price fallback, always labelled (SPEC §10).
 - **Privacy:** EXIF/GPS stripped before upload; photos never stored server-side; the garage photo stays
   in the browser. Eval photos/labels are git-ignored (repo is public).
 - **No accounts** in the MVP; garage in `localStorage`; catalog as JSON in `data/`.
+- **Demo mode without a key (#17):** with no Nebius credentials configured, `/api/identify` answers
+  `demo: true` with simulated identifications (`src/domain/demo-identifications.ts`) and the UI labels
+  it as demo — never present simulated results as a real identification. A half-configured env also
+  falls back to demo, never to a half-working real call (`src/lib/env.ts`). Once the key + model env
+  vars are set, the same route calls the real VLM.
+- **Onboarding (#17):** multi-photo upload (whole bike + targeted close-ups, never blocking), manual
+  part entry as an always-available fallback, model-placed markers the rider can drag to correct,
+  review screen before saving the garage. **French UI by default**, FR/EN toggle (`src/lib/i18n.tsx`).
 
 ## 4. What's built (merged on `main`)
 
@@ -55,105 +67,83 @@ spend a euro."_ Stack: Next.js 16 + TypeScript + Tailwind v4, Vitest, zod, Verce
 | #9      | Identification: `src/domain/identification.ts`, `src/lib/ai/identify.ts` (+ prompt in `src/lib/ai/prompts/identify.ts`), eval scoring `src/domain/eval/`, `npm run eval` (`scripts/eval-identification.ts`, guide in `eval/README.md`)                                           |
 | #10     | Domain: `src/domain/schemas/` (Slot, Component with slot-specific specs, PriceOffer, Bike, FrameConstraints, standards enums), `src/domain/compatibility/` (9 rules + `checkSwap`, statuses ok/warning/unknown/incompatible), `src/domain/totals.ts`, `src/domain/bike-parts.ts` |
 | #11     | Identification uses the shared Slot schema; swap-cost decision in SPEC §10                                                                                                                                                                                                       |
+| #12     | This handoff                                                                                                                                                                                                                                                                     |
+| #13     | Parts catalog v1: **107 parts** in `data/catalog/*.json` (Shimano/SRAM drivetrains, wheels, tires, cockpit), loader + CI data checks (schema, plausible weights, sourced prices); conventions in `data/README.md` (tires/pedals are pairs, claimed weights, euro RRP)            |
+| #14     | Garage view: photo stage with part markers, part list, totals bar, swap simulator                                                                                                                                                                                                |
+| #16     | Garage aligned on mockup direction A (light theme, full-screen), VLM→catalog matching (`src/domain/matching.ts`), review screen                                                                                                                                                  |
+| #17     | Onboarding: multi-photo upload (EXIF strip/resize in browser), `/api/identify` with explicit demo mode when no key, targeted close-ups, manual part entry, draggable markers, saved garage (`localStorage`), i18n FR by default with FR/EN toggle                                |
 
-UI: only a placeholder home page using the tokens. No real screens yet.
+So the full loop (add bike → review → garage → swap) already works end to end in demo mode;
+only the real VLM identification is missing, pending the Nebius key.
 
 ## 5. In progress right now
 
-**Parts catalog v1** — branch `feat/catalog-v1` (pushed, no PR yet):
-
-- Done on the branch: `data/README.md` (conventions: an entry = what the slot holds, **tires and
-  pedals are pairs**, claimed weights only, euro RRP only, every source has a `note`), empty
-  `data/catalog/{drivetrain-shimano,drivetrain-sram,wheels,tires,cockpit}.json`, loader
-  `src/lib/catalog.ts`, CI data checks `src/lib/catalog.test.ts` (schema, slot↔file, id prefix,
-  plausible weight ranges per slot, https sources with notes, price backed by a source).
-- Four research agents were filling the JSON files in parallel, each on its own branch based on
-  `feat/catalog-v1`, pushed to origin when done:
-  `catalog/shimano`, `catalog/sram`, `catalog/wheels`, `catalog/tires-cockpit`.
-- **Next agent, do this:**
-  1. `git fetch origin` and check which `catalog/*` branches exist and are pushed.
-  2. Merge each into `feat/catalog-v1` (they touch different files, so no conflicts expected).
-  3. Run `npm run check` — the catalog test validates every entry. Fix or drop bad entries (never
-     guess a number).
-  4. Review consistency: freehub/cassette mounts (see open question below), `shiftingSystem` values,
-     ids. Spot-check ~10 entries by opening their source URLs.
-  5. Open one PR "feat(catalog): parts catalog v1" with a table of entries and a list of uncertain
-     items for the owner to spot-check. Missing branches → re-run that category's research.
-- **Agent results so far:**
-  - `catalog/sram` ✅ pushed: 17 entries (Red / Force / Rival **E1**: rear + front derailleurs,
-    48/35 172.5 mm cranksets, chains, cassettes 10-28/10-30/10-36, all `sram-xdr`, RD `maxCog` 36).
-    Notes from the agent: most weights come from SRAM's E1 spec sheet hosted on slowtwitch.com or
-    retailers quoting the claimed weight (sram.com shows few weights); **`msrpEur` values are
-    retailer-printed RRPs** (bike-discount.de, rosebikes.com), not SRAM's own (SRAM shows USD only)
-    — this deviates from `data/README.md` ("official euro RRP"): the owner must decide keep vs remove.
-    Red 10-33 cassette left out (no claimed weight). Red chain 249 g (SRAM) vs 236 g (other retailers).
-  - `catalog/shimano` ✅ pushed: 43 entries, **all weights from Shimano's own spec tables
-    (productinfo.shimano.com, read in the cloud browser), no `msrpEur`** (Shimano EU shows no RRP).
-    Dura-Ace R9200/9250, Ultegra R8100/8150, 105 R7100/7150/7120 (12s) and 105 R7000 / Ultegra R8000
-    (11s, rim). Owner should check: disc caliper pairs = single caliper ×2 (agent's doubling); rim
-    lever pairs = left + right summed; crank weights are 170 mm (only length weighed by Shimano);
-    `rotorMount` omitted (page never says "Center Lock"); FC-R8000 and BR-R8000 left out (no longer
-    in Shimano's tables); 105/Ultegra 12s cassettes listed under their current codes CS-R7101/CS-R8101
-    (photos may show R7100/R8100 — add aliases for matching); 105 11-36 is CS-HG710-12.
-  - `catalog/wheels`, `catalog/tires-cockpit`: were still running at handoff time — check whether
-    their branches were pushed.
-- **Open modelling question — combined shifter + brake units:** SRAM (and Shimano hydraulic) sell
-  and weigh the lever + caliper as one "shift-brake system" per side; no separate weights exist, but
-  our schema has separate `shifters` and `brakes` slots. Options: (a) put the combined system in
-  `shifters` and mark `brakes` as included/absent for that bike, (b) add a combined slot. Decide,
-  then update schema, totals, SPEC §7 and `data/README.md`. SRAM combined pairs found: Force E1
-  720 g, Rival E1 746 g (spec sheet); Red E1 pair unclear (1378 g on sram.com looks wrong).
-- **Freehub finding (Shimano agent, from Shimano's pages):** 105/Ultegra/Dura-Ace 12s road cassettes
-  are "compatible with new 12-speed and road 11-speed FREEHUB body" → modelled with mount
-  `"shimano-hg-11"`. Shimano's freehub guide says an **HG L2 freehub body accepts Dura-Ace 12s
-  cassettes only**. To do: document in SPEC §7/§9 that `"shimano-hg-l2-12"` means a wheel with an L2
-  body (accepts DA 12s only) and consider modelling it as such (e.g. a cassette lists the mounts it
-  fits, or DA 12s cassettes carry both mounts); until then an L2 wheel with a non-DA cassette should
-  yield "unknown", not "ok".
-- Priority for the catalog: the **owner's own bike parts** (ask him — not provided yet) so the demo and
-  the eval work end to end.
+- **`/catalog` and `/compare` pages + real navigation** — branch `feat/catalog-compare`, being built
+  now, not yet merged. This is the current workstream; it needs no Nebius key.
+- **Blocked on the key:** real VLM identification and the eval run. The code paths exist (#9, #17)
+  but have never run against Token Factory; marker positions and matching quality are so far only
+  validated on demo data.
+- **Open modelling questions carried over from the catalog** (decide before they bite in compare/swap):
+  combined shifter + brake units (SRAM/Shimano hydraulic sell lever + caliper as one weighed system,
+  schema has separate `shifters`/`brakes` slots); Shimano HG L2 freehub (accepts Dura-Ace 12s
+  cassettes only — an L2 wheel with a non-DA cassette should yield "unknown", not "ok"; document in
+  SPEC §7/§9). Catalog caveats to spot-check: SRAM `msrpEur` are retailer-printed RRPs (SRAM shows
+  USD only); Shimano entries have no `msrpEur`, disc caliper pairs = single ×2, crank weights are
+  170 mm; add CS-R7100/CS-R8100 aliases for the current CS-R7101/CS-R8101 codes.
 
 ## 6. Waiting on the owner
 
-- **Nebius Builder credits:** applied 2026-12-19 (approval up to 2 business days). Then: create a
-  Token Factory API key, check that **Nemotron 3.5 Super VL** is in the model list, put
-  `NEBIUS_API_KEY`, `NEBIUS_VISION_MODEL`, `NEBIUS_TEXT_MODEL` in `.env.local` (local) and in Vercel
-  → Settings → Environment Variables. **Never paste the key in a chat.**
+- **Nebius Builder credits/access:** applied 2026-12-19, **not yet granted** (approval up to
+  2 business days) — no credits, no API key. As soon as access lands: create a Token Factory API
+  key, check that **Nemotron 3.5 Super VL** is in the model list, put `NEBIUS_API_KEY`,
+  `NEBIUS_VISION_MODEL`, `NEBIUS_TEXT_MODEL` in `.env.local` (local) and in Vercel → Settings →
+  Environment Variables. **Never paste the key in a chat.** Setting the env vars is all it takes to
+  leave demo mode.
 - **Eval photos:** ~20 photos of his bike (whole drive side + close-ups) and their true models in
-  `eval/labels.json` (format: `eval/labels.example.json`), then `npm run eval` (guide: `eval/README.md`).
-  iPhone HEIC must be converted to JPEG first.
-- **His bike's components** (for the catalog).
+  `eval/labels.json` (format: `eval/labels.example.json`); can be prepared now, `npm run eval`
+  (guide: `eval/README.md`) runs once the key exists. iPhone HEIC must be converted to JPEG first.
+- **His bike's components** (catalog priority + demo/eval realism) and **validation of marker
+  positions** on a real photo of his bike (demo/manual positions are unvalidated so far).
 - **GitHub settings** (Settings → General → Pull Requests): turn on "Automatically delete head
   branches"; keep only "Allow squash merging". Optional: Advanced Security → secret scanning + push
   protection, CodeQL default setup.
 - **Stale branches to delete** (already merged): `feat/domain-model`, `feat/identification-eval`,
-  `chore/identification-shared-slot`, `dependabot/npm_and_yarn/minor-and-patch-71610b7d91`.
+  `chore/identification-shared-slot`, `dependabot/npm_and_yarn/minor-and-patch-71610b7d91`, plus the
+  merged catalog/garage/onboarding branches once confirmed.
 - Dependabot PRs #1/#2 (GitHub Actions v4 → v7) were closed unmerged; fine — Dependabot will propose
   them again. If re-proposed, comment `@dependabot rebase` (the owner must post it: bot commands
   from Claude's GitHub account are neutralised).
 
-## 7. Next steps (plan from SPEC §14)
+## 7. Next steps (revised: no-key work first, SPEC §14 plan pulled forward)
 
-| Week | Dates        | Milestone                                                                                                                                                                   |
-| ---- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1    | Dec 19–27    | ✅ repo/CI/spec/design · ⏳ credits · ⏳ VLM test on ~20 photos                                                                                                             |
-| 2    | Dec 28–Jan 3 | ⏳ catalog v1 (in progress) · catalog matching (`src/domain/matching`: VLM output → catalog id)                                                                             |
-| 3–4  | Jan 4–17     | Photo onboarding: upload, EXIF strip + resize in browser (also converts HEIC), `/api/identify` route (rate-limited), review screen ("We found N parts" — see mobile mockup) |
-| 5–6  | Jan 18–31    | Garage view: photo stage + markers, part list, totals bar, `localStorage`                                                                                                   |
-| 7–8  | Feb 1–14     | Swap panel/sheet + `checkSwap` + `/api/explain` (text model explains, no new numbers)                                                                                       |
-| 9    | Feb 15–21    | Prices via Tavily (`scripts/refresh-prices.ts` → `data/prices.json`), "Where to buy", best-offer swap cost                                                                  |
-| 10   | Feb 22–28    | Polish, mobile QA, real-rider tests, maybe Playwright smoke test                                                                                                            |
-| 11   | Mar 1–7      | Eval results in README, demo video < 3 min (narrate how Nebius is used)                                                                                                     |
-| 12   | Mar 8–10     | Submit (public repo + license, demo URL, description, YouTube video, feedback answers)                                                                                      |
+Day 1 already delivered most of weeks 2–6 of the original plan (catalog, matching, onboarding,
+review, garage) in demo mode. Revised order:
 
-UI work: follow `.claude/skills/velo-lab-ui/SKILL.md` and the mobile mockups on the design canvas
-(MobileReview, MobileGarage, MobileSwap).
+| When           | Milestone                                                                                                                                                                                                          |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Now (no key)   | ⏳ `/catalog` + `/compare` pages and real navigation (`feat/catalog-compare`)                                                                                                                                      |
+| Next (no key)  | Prices via Tavily (`scripts/refresh-prices.ts` → `data/prices.json`), "Where to buy", best-offer swap cost with list-price fallback; validate marker positions on a real photo; settle the §5 modelling questions  |
+| As soon as key | Confirm Nemotron 3.5 Super VL availability, set env vars (local + Vercel), first real VLM run through `/api/identify`, then eval on ~20 labelled photos (`npm run eval`) and tune prompt/matching from the results |
+| After real VLM | Swap explanations via `/api/explain` (text model explains `checkSwap` results, no new numbers); re-check review/garage UX with real identifications                                                                |
+| Feb 22–28      | Polish, mobile QA, real-rider tests, maybe Playwright smoke test                                                                                                                                                   |
+| Mar 1–7        | Eval results in README, demo video < 3 min (narrate how Nebius is used)                                                                                                                                            |
+| Mar 8–10       | Submit (public repo + license, demo URL, description, YouTube video, feedback answers)                                                                                                                             |
+
+UI work: follow `.claude/skills/velo-lab-ui/SKILL.md` and the mockups (direction A, light theme,
+full-screen desktop; mobile screens on the design canvas).
 
 ## 8. How we work (and gotchas)
 
 - Never push to `main`; it's protected (PR + green `check` required). Branch → PR → owner
   squash-merges. Conventional Commits. Fill in the PR template.
+- **Always start from a clean branch off up-to-date `main`** (snapshot the work onto it if needed):
+  because the owner squash-merges, reusing or stacking on an already-merged branch replays its
+  commits and creates conflicts. One fresh branch per PR, branched after the previous merge lands.
 - `npm run check` before every commit; `npm run build` too for config changes.
+- **`useSyncExternalStore` needs a cached snapshot:** `getSnapshot` must return a stable identity,
+  so `src/lib/storage.ts` caches the parsed garage/pending identification by raw stored string —
+  returning a freshly parsed object each call makes React re-render forever and crashes the page.
+  Keep that pattern for any new external-store reads (storage, locale).
 - Next.js 16: read `node_modules/next/dist/docs/` before using an API (see `AGENTS.md`).
 - From a Claude cloud session: `gh` GraphQL is blocked → use REST (`gh api repos/Leopold-V/velo-lab/pulls -f ...`);
   push with `git -c push.negotiate=true push` (a "push negotiation failed" warning is harmless);

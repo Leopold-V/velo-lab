@@ -14,25 +14,10 @@ import { BikeStage, type StageMarker } from "./bike-stage";
 import { PartRow } from "./part-row";
 import { SwapCard } from "./swap-card";
 import { TotalsBar } from "./totals-bar";
-import { LanguageToggle, useI18n, type MessageKey } from "@/lib/i18n";
+import { useI18n, type MessageKey } from "@/lib/i18n";
+import { SiteHeader } from "./site-header";
+import { SLOT_LABEL_KEYS } from "./slot-labels";
 import { clearSavedGarage, loadSavedGarage, saveGarage } from "@/lib/storage";
-
-const SLOT_LABEL_KEYS: Record<Slot, MessageKey> = {
-  wheelset: "slot.wheelset",
-  tires: "slot.tires",
-  cassette: "slot.cassette",
-  chain: "slot.chain",
-  crankset: "slot.crankset",
-  rearDerailleur: "slot.rearDerailleur",
-  frontDerailleur: "slot.frontDerailleur",
-  shifters: "slot.shifters",
-  brakes: "slot.brakes",
-  handlebar: "slot.handlebar",
-  stem: "slot.stem",
-  seatpost: "slot.seatpost",
-  saddle: "slot.saddle",
-  pedals: "slot.pedals",
-};
 
 /** Five stage markers as in the mockup for the demo bike; a saved bike marks every part. */
 const DEMO_MARKER_SLOTS: Slot[] = ["wheelset", "cassette", "crankset", "saddle", "handlebar"];
@@ -151,27 +136,10 @@ export function Garage({ catalog }: GarageProps) {
 
   return (
     <div className="flex min-h-dvh flex-col lg:h-dvh lg:overflow-hidden">
-      {/* Header */}
-      <header className="flex h-14 shrink-0 items-center gap-8 border-b border-line bg-surface px-4 sm:px-10">
-        <p className="font-display text-lg font-bold tracking-[0.18em]">VELO LAB</p>
-        <nav aria-label={t("nav.main")} className="hidden items-center gap-6 text-[15px] md:flex">
-          <a
-            href="#"
-            aria-current="page"
-            className="border-b-2 border-signal pb-0.5 font-medium text-ink"
-          >
-            Garage
-          </a>
-          <a href="#" className="text-ink-muted">
-            Catalog
-          </a>
-          <a href="#" className="text-ink-muted">
-            Compare
-          </a>
-        </nav>
+      <SiteHeader active="garage">
         <Link
           href="/add"
-          className="ml-auto hidden h-11 items-center rounded-md px-3 text-sm font-medium text-ink-muted sm:flex"
+          className="hidden h-11 items-center rounded-md px-3 text-sm font-medium text-ink-muted sm:flex"
         >
           {t("nav.addBike")}
         </Link>
@@ -184,25 +152,24 @@ export function Garage({ catalog }: GarageProps) {
               setResetDone(true);
               setPreviewId(null);
             }}
-            className="hidden h-11 items-center rounded-md px-3 text-sm font-medium text-ink-muted sm:flex"
+            className="hidden h-11 items-center rounded-md px-3 text-sm font-medium text-ink-muted lg:flex"
           >
             {t("nav.resetGarage")}
           </button>
         ) : null}
-        <LanguageToggle />
         <button
           type="button"
-          className="flex h-11 items-center gap-2 rounded-md border border-line bg-ground px-3 text-sm font-medium text-ink"
+          className="hidden h-11 items-center gap-2 rounded-md border border-line bg-ground px-3 text-sm font-medium text-ink md:flex"
         >
           {isSavedBike
             ? bike.name === "My bike"
               ? t("garage.myBike")
               : bike.name
             : t("nav.dailyDriver")}
-          <span className="hidden sm:inline"> · {t("nav.road")}</span>
+          <span className="hidden lg:inline"> · {t("nav.road")}</span>
           <span aria-hidden="true">▾</span>
         </button>
-      </header>
+      </SiteHeader>
 
       <div className="grid flex-1 lg:min-h-0 lg:grid-cols-[minmax(0,1fr)_400px]">
         {/* Garage column */}
