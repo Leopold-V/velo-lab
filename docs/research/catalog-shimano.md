@@ -33,7 +33,7 @@
 2. Rim lever pairs (ST-R7000, ST-R8000) are left + right summed (251+249, 220+218 g). ST-R7120 and
    the Di2 levers are stated "/pair" by Shimano. Unknown whether hydraulic hoses are included.
 3. Crank weights are for 170 mm (the only length Shimano weighs); `crankLengthMm` is 170.
-4. `rotorMount` omitted on disc brakes: recommended rotors all look Center Lock, but the page never says so.
+4. ~~`rotorMount` omitted on disc brakes~~ → filled 2026-12-19, see below.
 5. Chains are named by code only (the chain table doesn't link them to a road group).
 6. Front derailleurs are braze-on (-F) versions; band-clamp versions weigh more (R7000-B / R7100-B
    111 g, R8000-B 106 g).
@@ -54,3 +54,15 @@
   cassette sprockets") lists `["shimano-hg-l2-12"]`. The freehub guide's "Dura-Ace only" wording
   predates the R8101/R7101 revisions, whose own pages state they fit the new 12-speed body.
 - No spacer listed for 12s road cassettes; 11s CS-HG800/HG700 need a 1.85 mm spacer on HG L freehubs.
+
+## Rotor mount of the disc calipers (added 2026-12-19)
+
+`rotorMount: "centerlock"` on BR-R9270, BR-R8170, BR-R7170, as the mount of Shimano's
+**recommended** rotors (the calipers themselves also work with 6-bolt rotors: compatibility chart
+C-461 lists 6-bolt SM-RT86/RT66/RT56/RT26 too, so this is "specified for", not "only fits"):
+
+- productinfo.shimano.com/en/spec/road-brake-hydraulic-disc-brake, row "Recommended disc brake
+  rotor": R9270 → RT-MT900, RT-CL900; R8170 → RT-MT800, RT-CL800; R7170 → RT-CL700, SM-RT64.
+- productinfo.shimano.com/en/spec/general-rotor-center-lock lists RT-CL900, RT-CL800, RT-CL700,
+  SM-RT64 under "Rotor (CENTER LOCK)". RT-MT900/RT-MT800 are no longer in the current rotor tables;
+  Shimano's dealer site (dealers.bike.shimano.com) lists both as Centerlock rotors.

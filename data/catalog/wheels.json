@@ -17,7 +17,9 @@
       "recommendedTireWidthMm": {
         "minMm": 28,
         "maxMm": 42
-      }
+      },
+      "hookless": false,
+      "tubelessReady": false
     },
     "sources": [
       {
@@ -39,6 +41,11 @@
         "url": "https://www.rosebikes.com/en/p/shimano-wh-rs171-28-roadcross-wheels-disc-12x10012x142-2710007",
         "retrievedAt": "2026-12-19",
         "note": "price: RRP €232.90 shown by retailer"
+      },
+      {
+        "url": "https://productinfo.shimano.com/en/product/WH-RS171-CL-R12-700C",
+        "retrievedAt": "2026-12-19",
+        "note": "hookless: false (Shimano spec table 'Wheel size 622 x 19C': C = crochet, i.e. hooked bead), tubelessReady: false (tire type 'Clincher' only, where Shimano's TL wheels say 'Tubeless'); same table: 19 mm internal, 28-622 to 42-622 recommended"
       }
     ]
   },
@@ -60,7 +67,8 @@
         "minMm": 28,
         "maxMm": 40
       },
-      "tubelessReady": true
+      "tubelessReady": true,
+      "hookless": false
     },
     "sources": [
       {
@@ -77,6 +85,11 @@
         "url": "https://www.paul-lange.de/de_DE/products/laufradsatz-shimano-wh-rs370",
         "retrievedAt": "2026-12-19",
         "note": "price (RRP/UVP in EUR as listed by Paul Lange, Shimano DE distributor, pair HG)"
+      },
+      {
+        "url": "https://productinfo.shimano.com/en/product/WH-RS370-TL-F12",
+        "retrievedAt": "2026-12-19",
+        "note": "hookless: false (Shimano spec table 'Wheel size 622 x 19C': C = crochet, i.e. hooked bead); tire type 'Tubeless'. Note: this table gives 'Recommended size 28-622 - 45-622' while bike.shimano.com says 28-40C; the catalog keeps 28-40 (narrower)"
       }
     ],
     "msrpEur": 304.95
@@ -96,7 +109,11 @@
       "freehubBodies": ["shimano-hg-11"],
       "rimInternalWidthMm": 21,
       "hookless": false,
-      "tubelessReady": true
+      "tubelessReady": true,
+      "recommendedTireWidthMm": {
+        "minMm": 25,
+        "maxMm": 32
+      }
     },
     "sources": [
       {
@@ -113,6 +130,11 @@
         "url": "https://www.paul-lange.de/shop/de/shimano/hardgoods/laufraeder/road/tubeless/laufradsatz-shimano-ultegra-wh-r8170.html?&sbeg=EWHR8170C36LRED",
         "retrievedAt": "2026-12-19",
         "note": "price (RRP/UVP in EUR as listed by Paul Lange, pair C36 HG)"
+      },
+      {
+        "url": "https://productinfo.shimano.com/en/product/WH-R8170-C36-TL-R",
+        "retrievedAt": "2026-12-19",
+        "note": "recommendedTireWidthMm: Shimano spec table 'Recommended size 25-622 - 32-622' (= 25-32 mm), maker's recommended size; also 21 mm internal, 622 x 21C"
       }
     ],
     "msrpEur": 1399
@@ -131,7 +153,12 @@
       "rearAxle": "thru-12x142",
       "freehubBodies": ["shimano-hg-11"],
       "hookless": false,
-      "tubelessReady": true
+      "tubelessReady": true,
+      "rimInternalWidthMm": 21,
+      "recommendedTireWidthMm": {
+        "minMm": 25,
+        "maxMm": 32
+      }
     },
     "sources": [
       {
@@ -143,6 +170,16 @@
         "url": "https://www.paul-lange.de/shop/de/shimano/hardgoods/laufraeder/road/tubeless/laufradsatz-shimano-ultegra-wh-r8170.html?&sbeg=EWHR8170C36LRED",
         "retrievedAt": "2026-12-19",
         "note": "price (RRP/UVP in EUR as listed by Paul Lange, pair C50 HG, same RRP as C36)"
+      },
+      {
+        "url": "https://productinfo.shimano.com/en/product/WH-R8170-C50-TL-F",
+        "retrievedAt": "2026-12-19",
+        "note": "rimInternalWidthMm 21 and recommendedTireWidthMm 25-32: Shimano spec table (front) 'Internal width (mm) 21', 'Recommended size 25-622 - 32-622'. Shimano's own spec tables are used over the '22 mm' in ride.shimano.com's feature text"
+      },
+      {
+        "url": "https://productinfo.shimano.com/en/product/WH-R8170-C50-TL-R",
+        "retrievedAt": "2026-12-19",
+        "note": "rimInternalWidthMm 21 and recommendedTireWidthMm 25-32: Shimano spec table (rear) gives the same values as the front"
       }
     ],
     "msrpEur": 1399
@@ -165,7 +202,8 @@
         "minMm": 25,
         "maxMm": 32
       },
-      "tubelessReady": true
+      "tubelessReady": true,
+      "hookless": false
     },
     "sources": [
       {
@@ -182,6 +220,11 @@
         "url": "https://r2-bike.com/SHIMANO-Dura-Ace-Laufradsatz-28-WH-R9270-C50-Center-Lock-Tubeless-Steckachse",
         "retrievedAt": "2026-12-19",
         "note": "price (RRP/UVP in EUR as listed by r2-bike.com, pair HG L2)"
+      },
+      {
+        "url": "https://productinfo.shimano.com/en/product/WH-R9270-C50-TL-R",
+        "retrievedAt": "2026-12-19",
+        "note": "hookless: false (Shimano spec table 'Wheel size 622 x 21C': C = crochet, i.e. hooked bead; Shimano's carbon TL wheels are listed as 'C'/'TC'); same table: tubeless, 25-622 to 32-622 recommended, 21 mm internal"
       }
     ],
     "msrpEur": 2199
@@ -361,13 +404,24 @@
       "freehubBodies": ["shimano-hg-11"],
       "alternativeFreehubBodies": ["sram-xdr", "campagnolo-n3w"],
       "rimInternalWidthMm": 23,
-      "tubelessReady": true
+      "tubelessReady": true,
+      "hookless": false
     },
     "sources": [
       {
         "url": "https://www.fulcrumwheels.com/en/wheels/road-bike-wheels/wind-42",
         "retrievedAt": "2026-12-19",
         "note": "weight (1510 g), specs: HH12-100 / HH12-142, freehub HG / XDR / N3W, 23 mm internal, 2-Way Fit tubeless; price €1,415.00 (HG version)"
+      },
+      {
+        "url": "https://www.cyclingnews.com/news/fulcrums-new-wind-wheels-are-wider-deeper-lighter-and-made-for-all-road-use",
+        "retrievedAt": "2026-12-19",
+        "note": "hookless: false - launch article: Fulcrum 'continues to use a hooked bead profile' (fulcrumwheels.com does not state the bead type)"
+      },
+      {
+        "url": "https://www.mantel.com/en/fulcrum-wind-42-db-2wf-c23",
+        "retrievedAt": "2026-12-19",
+        "note": "hookless: false cross-check - retailer spec 'Hookless?: Not Hookless'"
       }
     ]
   },
@@ -412,13 +466,20 @@
       "recommendedTireWidthMm": {
         "minMm": 23,
         "maxMm": 47
-      }
+      },
+      "hookless": false,
+      "tubelessReady": false
     },
     "sources": [
       {
         "url": "https://www.fulcrumwheels.com/en/wheels/road-bike-wheels/racing-4",
         "retrievedAt": "2026-12-19",
         "note": "weight (1725 g), specs: caliper brake, QR front and rear, freehub HG or Campy, ETRTO 17C clincher, tyre width 23-47 mm; price €439.00 (HG)"
+      },
+      {
+        "url": "https://www.fulcrumwheels.com/en/wheels/road-bike-wheels/racing-4",
+        "retrievedAt": "2026-12-19",
+        "note": "hookless: false (inner rim width 'ETRTO 17C': C = crochet, i.e. hooked bead), tubelessReady: false ('Tyre type: Clincher', where Fulcrum's tubeless wheels say '2-Way Fit')"
       }
     ]
   },
@@ -491,7 +552,11 @@
       "freehubBodies": ["shimano-hg-11"],
       "rimInternalWidthMm": 21,
       "hookless": false,
-      "tubelessReady": true
+      "tubelessReady": true,
+      "recommendedTireWidthMm": {
+        "minMm": 24,
+        "maxMm": 38
+      }
     },
     "sources": [
       {
@@ -503,6 +568,16 @@
         "url": "https://www.biker-boarder.de/specialized/3019518.html",
         "retrievedAt": "2026-12-19",
         "note": "price (RRP/UVP in EUR as listed by biker-boarder.de, pair = rear HG 1499 + front 1099 sold separately)"
+      },
+      {
+        "url": "https://specialized.com/alpinist-clx-ii/p/205389",
+        "retrievedAt": "2026-12-19",
+        "note": "recommendedTireWidthMm: Roval spec 'Tire Size: 24mm - 38mm' (the only range Roval gives; no narrower recommendation), same as the Rapide CLX II entry"
+      },
+      {
+        "url": "https://support.specialized.com/wheels/en/alpinist/alpinist-setup",
+        "retrievedAt": "2026-12-19",
+        "note": "recommendedTireWidthMm cross-check: 'Alpinist II rims have an internal width of 21mm and may be used with tires 700x24-38 mm'"
       }
     ],
     "msrpEur": 2598

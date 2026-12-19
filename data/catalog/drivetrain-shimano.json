@@ -250,7 +250,8 @@
     "slot": "brakes",
     "weightGrams": 194,
     "specs": {
-      "brakeType": "disc"
+      "brakeType": "disc",
+      "rotorMount": "centerlock"
     },
     "sources": [
       {
@@ -262,6 +263,21 @@
         "url": "https://www.bike-discount.de/en/search?search=Shimano%20BR-R9270",
         "retrievedAt": "2026-12-19",
         "note": "price (RRP in EUR as listed by bike-discount.de, pair = front 164.95 + rear 154.95)"
+      },
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-brake-hydraulic-disc-brake",
+        "retrievedAt": "2026-12-19",
+        "note": "rotorMount: Shimano's caliper table lists 'Recommended disc brake rotor' RT-MT900, RT-CL900 for BR-R9270"
+      },
+      {
+        "url": "https://productinfo.shimano.com/en/spec/general-rotor-center-lock",
+        "retrievedAt": "2026-12-19",
+        "note": "rotorMount: RT-CL900 is in Shimano's 'Rotor (CENTER LOCK)' spec table"
+      },
+      {
+        "url": "https://dealers.bike.shimano.com/product/509637/shimano-cycling-rt-mt900-centerlock-disc-brake-rotor",
+        "retrievedAt": "2026-12-19",
+        "note": "rotorMount: Shimano dealer site lists RT-MT900 as 'Mount Type: Centerlock'"
       }
     ],
     "msrpEur": 319.9
@@ -274,7 +290,8 @@
     "slot": "brakes",
     "weightGrams": 246,
     "specs": {
-      "brakeType": "disc"
+      "brakeType": "disc",
+      "rotorMount": "centerlock"
     },
     "sources": [
       {
@@ -286,6 +303,21 @@
         "url": "https://www.bike-discount.de/en/search?search=Shimano%20BR-R8170",
         "retrievedAt": "2026-12-19",
         "note": "price (RRP in EUR as listed by bike-discount.de, pair = front 82.95 + rear 77.95)"
+      },
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-brake-hydraulic-disc-brake",
+        "retrievedAt": "2026-12-19",
+        "note": "rotorMount: Shimano's caliper table lists 'Recommended disc brake rotor' RT-MT800, RT-CL800 for BR-R8170"
+      },
+      {
+        "url": "https://productinfo.shimano.com/en/spec/general-rotor-center-lock",
+        "retrievedAt": "2026-12-19",
+        "note": "rotorMount: RT-CL800 is in Shimano's 'Rotor (CENTER LOCK)' spec table"
+      },
+      {
+        "url": "https://dealers.bike.shimano.com/product/509518/shimano-cycling-rt-mt800-centerlock-disc-brake-rotor",
+        "retrievedAt": "2026-12-19",
+        "note": "rotorMount: Shimano dealer site names the RT-MT800 'Centerlock Disc Brake Rotor'"
       }
     ],
     "msrpEur": 160.9
@@ -298,7 +330,8 @@
     "slot": "brakes",
     "weightGrams": 246,
     "specs": {
-      "brakeType": "disc"
+      "brakeType": "disc",
+      "rotorMount": "centerlock"
     },
     "sources": [
       {
@@ -310,6 +343,16 @@
         "url": "https://www.bike-discount.de/en/shimano/105-di2",
         "retrievedAt": "2026-12-19",
         "note": "price (RRP in EUR as listed by bike-discount.de, pair = front 77.95 + rear 72.95)"
+      },
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-brake-hydraulic-disc-brake",
+        "retrievedAt": "2026-12-19",
+        "note": "rotorMount: Shimano's caliper table lists 'Recommended disc brake rotor' RT-CL700, SM-RT64 for BR-R7170"
+      },
+      {
+        "url": "https://productinfo.shimano.com/en/spec/general-rotor-center-lock",
+        "retrievedAt": "2026-12-19",
+        "note": "rotorMount: RT-CL700 and SM-RT64 are both in Shimano's 'Rotor (CENTER LOCK)' spec table"
       }
     ],
     "msrpEur": 150.9
