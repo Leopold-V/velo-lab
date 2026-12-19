@@ -1,6 +1,6 @@
 # Velo Lab — Product & Technical Spec
 
-> Status: **v0.1 draft** · Owner: Leopold-V · Last updated: 2026-12-19
+> Status: **v0.2 draft** · Owner: Leopold-V · Last updated: 2026-12-19
 > Deadline: Nebius AI Builder Hackathon, **2027-03-11 12:00 PT (21:00 Paris)**. Target submission: 2027-03-10.
 
 ## 1. Summary
@@ -8,8 +8,8 @@
 **Snap your bike, then try any upgrade before you spend a euro.**
 
 Velo Lab is a digital garage for road cyclists. The user photographs their bike; a vision-language
-model (VLM) identifies its main components. The bike appears as an interactive 2D diagram with its
-total weight and value. The user can swap any component for an alternative and instantly see the
+model (VLM) identifies its main components. The bike appears as an interactive view of the rider's
+own photo, with clickable markers on each part, plus its total weight and value. The user can swap any component for an alternative and instantly see the
 change in weight and price, with compatibility warnings and links to the best current prices.
 
 ## 2. Problem
@@ -30,7 +30,7 @@ change in weight and price, with compatibility warnings and links to the best cu
 ### Goals (hackathon MVP)
 
 1. Identify the main components of a road bike from photos, with the user confirming each one.
-2. Show the bike as a clickable 2D diagram with total weight and estimated value.
+2. Show the bike (the rider's real photo) with clickable part markers, total weight and estimated value.
 3. Let the user swap components and see weight and price deltas instantly.
 4. Warn about incompatible swaps, with a plain-language explanation.
 5. Show where to buy each part, with price, retailer, source link and date.
@@ -72,7 +72,12 @@ change in weight and price, with compatibility warnings and links to the best cu
 
 ### 6.2 Garage view
 
-- 2D side-view diagram of a road bike (SVG). Each slot is a clickable region.
+- The rider's own drive-side photo on the bike stage, with a numbered marker on each identified
+  part (marker positions come from the identification step; see §16 for how precise they can be).
+  A real photo is a deliberate choice: cyclists are attached to how their bike looks, and a generic
+  drawing would feel fake. Markers are keyboard-focusable buttons; the part list below mirrors them.
+- Visual design follows the Velo Lab design system ("Minimal workshop"), mirrored in
+  `src/app/globals.css` and `.claude/skills/velo-lab-ui/SKILL.md`.
 - Summary bar: total weight (g/kg), total value (€), number of unidentified slots.
 - Unknown slots are shown as such and excluded from totals (with a note).
 
@@ -83,7 +88,8 @@ change in weight and price, with compatibility warnings and links to the best cu
    price per gram saved.
 3. Selecting one shows: Δ weight, Δ price (cost of the swap), compatibility status
    (✅ compatible / ⚠️ needs extra parts / ❌ incompatible) and a plain-language explanation.
-4. "Apply to preview" updates the diagram and totals without overwriting the saved bike.
+4. "Preview on my bike" updates the part list, markers and totals without overwriting the saved bike
+   (how the photo itself shows the swap is an open question, §16).
    The user can compare "current" vs "preview" and reset.
 
 ### 6.4 Where to buy
@@ -231,9 +237,10 @@ A swap result aggregates all rules touching the changed slot and lists any extra
 - **Mobile first:** onboarding happens on a phone in a garage. Usable at 375 px width.
 - **Performance:** garage view and swaps are instant (client-side computation). Identification
   target < 20 s.
-- **Privacy:** photos are processed in memory and not stored. EXIF/GPS stripped before upload.
-  No accounts, no tracking.
-- **Accessibility:** diagram regions are keyboard-focusable buttons with labels; colour is never
+- **Privacy:** EXIF/GPS is stripped before upload. Photos are processed in memory on the server
+  and never stored there; the copy shown in the garage stays on the rider's device (browser
+  storage). No accounts, no tracking.
+- **Accessibility:** part markers are keyboard-focusable buttons with labels; colour is never
   the only signal for compatibility status.
 - **Reliability:** the app runs without AI (manual part selection) if Token Factory is down.
 
@@ -256,7 +263,7 @@ src/
   app/             UI routes and route handlers (Next.js App Router)
     api/identify/  POST photos → identifications (server-only)
     api/explain/   POST swap result → explanation (server-only)
-  components/      React UI components (diagram, swap panel, review screen…)
+  components/      React UI components (bike stage, swap panel, review screen…)
   domain/          Pure business logic, no I/O: schemas, compatibility, matching, totals
   lib/             Infrastructure: env, Token Factory client, storage, rate limiting
 data/              Catalog and price offers (JSON, versioned)
@@ -275,7 +282,7 @@ docs/              This spec and decision records
 | 1    | Dec 19–27    | Repo, CI, spec ✅ · credits · VLM feasibility test on ~20 photos              |
 | 2    | Dec 28–Jan 3 | Domain schemas · catalog v1 (~50 parts) · catalog validation script           |
 | 3–4  | Jan 4–17     | Photo onboarding: upload, EXIF strip, identification, matching, review screen |
-| 5–6  | Jan 18–31    | Garage view: SVG diagram, totals, local storage                               |
+| 5–6  | Jan 18–31    | Garage view: photo stage with part markers, totals, local storage             |
 | 7–8  | Feb 1–14     | Swap simulator + compatibility rules + explanations                           |
 | 9    | Feb 15–21    | Price offers + "where to buy"                                                 |
 | 10   | Feb 22–28    | Polish, mobile QA, tests with real riders                                     |
@@ -298,6 +305,10 @@ docs/              This spec and decision records
 - Which VLM performs best on the week-1 test (Nemotron VL vs alternatives)?
 - Do we need multiple photos per bike, or is one drive-side photo + optional close-ups enough?
 - Should the frame weight be estimated from the model or always entered by the user?
+- **Bike visual (to explore):** can the VLM locate each part precisely enough to place markers on the
+  photo? Can an image-editing model show a swap on the rider's real photo (e.g. deeper carbon
+  wheels) convincingly? Fallback: real photos of a similar stock model. 3D reconstruction from
+  video and generic 2D drawings were considered and rejected (scope, and not "their" bike).
 
 ## 17. Future work
 

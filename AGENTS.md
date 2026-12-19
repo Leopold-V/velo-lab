@@ -55,7 +55,8 @@ spec in the same PR (or ask first).
 - Prefer small pure functions and named exports.
 - Tests next to the code: `foo.ts` → `foo.test.ts`. New domain logic ships with tests
   (happy path + edge cases). Write the test first for compatibility rules.
-- UI: mobile first (375 px), accessible (labels, keyboard, not colour-only signals).
+- UI: follow the `velo-lab-ui` skill (`.claude/skills/velo-lab-ui/SKILL.md`): design tokens only,
+  mobile first (375 px), accessible (labels, keyboard, not colour-only signals), anti-slop checklist.
 
 ## Git workflow
 
