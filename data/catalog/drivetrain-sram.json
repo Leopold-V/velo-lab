@@ -77,8 +77,14 @@
         "url": "https://www.sram.com/en/sram/models/fc-red-e1",
         "retrievedAt": "2026-12-19",
         "note": "weight (545 g, based on 172.5 mm with 48/35), specs"
+      },
+      {
+        "url": "https://www.bike-discount.de/en/sram-red-dub-2x12-speed-carbon-crank-48/35?number=20136314-40368728&c=27105",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP in EUR as listed by bike-discount.de; non-power-meter version, 48/35T)"
       }
-    ]
+    ],
+    "msrpEur": 785
   },
   {
     "id": "sram-red-e1-chain",
@@ -122,8 +128,14 @@
         "url": "https://sram.com/en/service/models/cs-xg-1290-e1",
         "retrievedAt": "2026-12-19",
         "note": "weight (180 g, based on 10-28), specs (12-speed, XDR)"
+      },
+      {
+        "url": "https://www.rosebikes.com/p/sram-red-xg-1290-cassette-12-speed-2729350?size=6067713&product_shape=1&sf=1",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP in EUR as listed by rosebikes.com, silver finish 10-28T; rainbow finish RRP EUR 505)"
       }
-    ]
+    ],
+    "msrpEur": 435
   },
   {
     "id": "sram-force-axs-e1-rd",
@@ -152,8 +164,14 @@
         "url": "https://slowtwitch.com/wp-content/uploads/2025/06/Weight-Specs.pdf",
         "retrievedAt": "2026-12-19",
         "note": "manufacturer claimed weight from SRAM's Force/Rival E1 weight spec sheet (SRAM press material hosted by slowtwitch.com) (rear derailleur without battery)"
+      },
+      {
+        "url": "https://www.bike-discount.de/en/sram-force-axs-e1-12-speed-rear-derailleur",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP in EUR as listed by bike-discount.de; battery not included)"
       }
-    ]
+    ],
+    "msrpEur": 370
   },
   {
     "id": "sram-force-axs-e1-fd",
@@ -175,8 +193,14 @@
         "url": "https://slowtwitch.com/wp-content/uploads/2025/06/Weight-Specs.pdf",
         "retrievedAt": "2026-12-19",
         "note": "manufacturer claimed weight from SRAM's Force/Rival E1 weight spec sheet (SRAM press material hosted by slowtwitch.com) (braze-on, no battery)"
+      },
+      {
+        "url": "https://www.bike-discount.de/en/sram-force-axs-e1-2x12-speed-braze-on-front-derailleur",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP in EUR as listed by bike-discount.de; braze-on, battery not included)"
       }
-    ]
+    ],
+    "msrpEur": 265
   },
   {
     "id": "sram-force-e1-crankset-48-35-172-5",
@@ -205,8 +229,14 @@
         "url": "https://www.bike24.com/p2936073.html",
         "retrievedAt": "2026-12-19",
         "note": "weight: same 622 g manufacturer claimed weight as listed by bike24"
+      },
+      {
+        "url": "https://www.rosebikes.com/en/p/sram-force-dubtm-2x12-speed-crankset-48-35-teeth-159638?size=78698226&product_shape=1",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP in EUR as listed by rosebikes.com for 48/35T)"
       }
-    ]
+    ],
+    "msrpEur": 455
   },
   {
     "id": "sram-force-e1-chain",
@@ -254,8 +284,14 @@
         "url": "https://slowtwitch.com/wp-content/uploads/2025/06/Weight-Specs.pdf",
         "retrievedAt": "2026-12-19",
         "note": "manufacturer claimed weight from SRAM's Force/Rival E1 weight spec sheet (SRAM press material hosted by slowtwitch.com) (Force XG-1270 10-30T)"
+      },
+      {
+        "url": "https://www.bike-discount.de/en/sram-force-xg-1270-12-speed-cassette-2",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP in EUR as listed by bike-discount.de; one RRP for all XG-1270 E1 sizes)"
       }
-    ]
+    ],
+    "msrpEur": 215
   },
   {
     "id": "sram-force-xg-1270-e1-10-36",
@@ -280,8 +316,14 @@
         "url": "https://slowtwitch.com/wp-content/uploads/2025/06/Weight-Specs.pdf",
         "retrievedAt": "2026-12-19",
         "note": "manufacturer claimed weight from SRAM's Force/Rival E1 weight spec sheet (SRAM press material hosted by slowtwitch.com) (methodology footnote: Force 10-36 cassette 304 g)"
+      },
+      {
+        "url": "https://www.bike-discount.de/en/sram-force-xg-1270-12-speed-cassette-2",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP in EUR as listed by bike-discount.de; one RRP for all XG-1270 E1 sizes)"
       }
-    ]
+    ],
+    "msrpEur": 215
   },
   {
     "id": "sram-rival-axs-e1-rd",
@@ -304,8 +346,14 @@
         "url": "https://slowtwitch.com/wp-content/uploads/2025/06/Weight-Specs.pdf",
         "retrievedAt": "2026-12-19",
         "note": "manufacturer claimed weight from SRAM's Force/Rival E1 weight spec sheet (SRAM press material hosted by slowtwitch.com) (rear derailleur without battery)"
+      },
+      {
+        "url": "https://www.bike-discount.de/en/sram-rival-axs-e1-12-speed-rear-derailleur",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP in EUR as listed by bike-discount.de)"
       }
-    ]
+    ],
+    "msrpEur": 320
   },
   {
     "id": "sram-rival-axs-e1-fd",
@@ -420,8 +468,14 @@
         "url": "https://slowtwitch.com/wp-content/uploads/2025/06/Weight-Specs.pdf",
         "retrievedAt": "2026-12-19",
         "note": "manufacturer claimed weight from SRAM's Force/Rival E1 weight spec sheet (SRAM press material hosted by slowtwitch.com) (Rival XG-1250 10-30T, the cassette of the Rival E1 group)"
+      },
+      {
+        "url": "https://www.bike-discount.de/en/sram-rival-xg-1250-12-speed-cassette?number=20097689-40252739&c=23219",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP in EUR as listed by bike-discount.de; one RRP for 10-30 and 10-36)"
       }
-    ]
+    ],
+    "msrpEur": 132
   },
   {
     "id": "sram-rival-xg-1250-10-36",
@@ -446,7 +500,13 @@
         "url": "https://slowtwitch.com/wp-content/uploads/2025/06/Weight-Specs.pdf",
         "retrievedAt": "2026-12-19",
         "note": "manufacturer claimed weight from SRAM's Force/Rival E1 weight spec sheet (SRAM press material hosted by slowtwitch.com) (methodology footnote: Rival 10-36 cassette 342 g)"
+      },
+      {
+        "url": "https://www.bike-discount.de/en/sram-rival-xg-1250-12-speed-cassette?number=20097689-40252739&c=23219",
+        "retrievedAt": "2026-12-19",
+        "note": "price (RRP in EUR as listed by bike-discount.de; one RRP for 10-30 and 10-36)"
       }
-    ]
+    ],
+    "msrpEur": 132
   }
 ]
