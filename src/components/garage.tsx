@@ -233,34 +233,38 @@ export function Garage({ catalog }: GarageProps) {
             </ul>
           </div>
 
-          <div className="mt-4 lg:min-h-0 lg:flex-1">
-            <BikeStage
-              markers={markers}
-              activeSlot={activeSlot}
-              onSelect={selectSlot}
-              photoDataUrl={photoDataUrl}
-              onMarkerMove={
-                isSavedBike
-                  ? (slot, position) =>
-                      setMarkerOverrides((current) => ({ ...current, [slot]: position }))
-                  : undefined
-              }
-              onMarkerMoveEnd={
-                isSavedBike
-                  ? (slot, position) => {
-                      const positions = {
-                        ...(markerPositionsReset ? {} : savedGarage.markerPositions),
-                        ...markerOverrides,
-                        [slot]: position,
-                      };
-                      setMarkerOverrides(positions);
-                      persistMarkerPositions(positions);
-                    }
-                  : undefined
-              }
-            />
+          {/* Stage + drag hint share the flexible height: the hint keeps its own
+              reserved row and the stage shrinks, so nothing overlaps the groups. */}
+          <div className="mt-4 flex flex-col lg:min-h-0 lg:flex-1">
+            <div className="lg:min-h-0 lg:flex-1">
+              <BikeStage
+                markers={markers}
+                activeSlot={activeSlot}
+                onSelect={selectSlot}
+                photoDataUrl={photoDataUrl}
+                onMarkerMove={
+                  isSavedBike
+                    ? (slot, position) =>
+                        setMarkerOverrides((current) => ({ ...current, [slot]: position }))
+                    : undefined
+                }
+                onMarkerMoveEnd={
+                  isSavedBike
+                    ? (slot, position) => {
+                        const positions = {
+                          ...(markerPositionsReset ? {} : savedGarage.markerPositions),
+                          ...markerOverrides,
+                          [slot]: position,
+                        };
+                        setMarkerOverrides(positions);
+                        persistMarkerPositions(positions);
+                      }
+                    : undefined
+                }
+              />
+            </div>
             {isSavedBike ? (
-              <div className="mt-2 flex items-center gap-3">
+              <div className="mt-1 flex min-h-11 shrink-0 flex-wrap items-center gap-x-3">
                 <p className="text-sm text-ink-muted">{t("garage.dragHint")}</p>
                 {hasMarkerCorrections ? (
                   <button
