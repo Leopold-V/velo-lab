@@ -19,17 +19,34 @@ const serverEnvSchema = z.object({
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;
 
-export function parseServerEnv(source: Record<string, string | undefined>): ServerEnv {
+/** Subset needed for photo identification only (used by `npm run eval`). */
+const visionEnvSchema = serverEnvSchema.pick({
+  NEBIUS_API_KEY: true,
+  NEBIUS_BASE_URL: true,
+  NEBIUS_VISION_MODEL: true,
+});
+
+export type VisionEnv = z.infer<typeof visionEnvSchema>;
+
+function parseWith<T>(schema: z.ZodType<T>, source: Record<string, string | undefined>): T {
   // Treat empty strings (e.g. "NEBIUS_API_KEY=" in .env) as missing.
   const cleaned = Object.fromEntries(
     Object.entries(source).filter(([, value]) => value !== undefined && value !== ""),
   );
-  const result = serverEnvSchema.safeParse(cleaned);
+  const result = schema.safeParse(cleaned);
   if (!result.success) {
     const problems = result.error.issues.map((issue) => `- ${issue.message}`).join("\n");
     throw new Error(`Invalid server environment:\n${problems}\nSee .env.example.`);
   }
   return result.data;
+}
+
+export function parseServerEnv(source: Record<string, string | undefined>): ServerEnv {
+  return parseWith(serverEnvSchema, source);
+}
+
+export function parseVisionEnv(source: Record<string, string | undefined>): VisionEnv {
+  return parseWith(visionEnvSchema, source);
 }
 
 let cached: ServerEnv | undefined;
@@ -38,4 +55,9 @@ let cached: ServerEnv | undefined;
 export function getServerEnv(): ServerEnv {
   cached ??= parseServerEnv(process.env);
   return cached;
+}
+
+/** Read and validate only the variables needed for identification (no text model required). */
+export function getVisionEnv(): VisionEnv {
+  return parseVisionEnv(process.env);
 }
