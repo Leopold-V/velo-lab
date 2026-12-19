@@ -1,1 +1,887 @@
-[]
+[
+  {
+    "id": "shimano-rd-r9250",
+    "brand": "Shimano",
+    "model": "Dura-Ace Di2 R9250 rear derailleur",
+    "modelCode": "RD-R9250",
+    "slot": "rearDerailleur",
+    "weightGrams": 215,
+    "specs": {
+      "speeds": 12,
+      "shiftingSystem": "shimano-di2-12",
+      "maxCog": 34
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-di2-spec-rear-derailleur",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (215 g average), 12 rear speeds, max. low sprocket 34T"
+      }
+    ]
+  },
+  {
+    "id": "shimano-rd-r8150",
+    "brand": "Shimano",
+    "model": "Ultegra Di2 R8150 rear derailleur",
+    "modelCode": "RD-R8150",
+    "slot": "rearDerailleur",
+    "weightGrams": 262,
+    "specs": {
+      "speeds": 12,
+      "shiftingSystem": "shimano-di2-12",
+      "maxCog": 34
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-di2-spec-rear-derailleur",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (262 g average), 12 rear speeds, max. low sprocket 34T"
+      }
+    ]
+  },
+  {
+    "id": "shimano-rd-r7150",
+    "brand": "Shimano",
+    "model": "105 Di2 R7150 rear derailleur",
+    "modelCode": "RD-R7150",
+    "slot": "rearDerailleur",
+    "weightGrams": 302,
+    "specs": {
+      "speeds": 12,
+      "shiftingSystem": "shimano-di2-12",
+      "maxCog": 36
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-di2-spec-rear-derailleur",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (302 g average), 12 rear speeds, max. low sprocket 36T"
+      }
+    ]
+  },
+  {
+    "id": "shimano-fd-r9250",
+    "brand": "Shimano",
+    "model": "Dura-Ace Di2 R9250 front derailleur",
+    "modelCode": "FD-R9250",
+    "slot": "frontDerailleur",
+    "weightGrams": 96,
+    "specs": {
+      "speeds": 12,
+      "shiftingSystem": "shimano-di2-12"
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-di2-spec-front-derailleur",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (96 g average, braze-on), 12 rear speeds"
+      }
+    ]
+  },
+  {
+    "id": "shimano-fd-r8150",
+    "brand": "Shimano",
+    "model": "Ultegra Di2 R8150 front derailleur",
+    "modelCode": "FD-R8150",
+    "slot": "frontDerailleur",
+    "weightGrams": 110,
+    "specs": {
+      "speeds": 12,
+      "shiftingSystem": "shimano-di2-12"
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-di2-spec-front-derailleur",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (110 g average, braze-on), 12 rear speeds"
+      }
+    ]
+  },
+  {
+    "id": "shimano-fd-r7150",
+    "brand": "Shimano",
+    "model": "105 Di2 R7150 front derailleur",
+    "modelCode": "FD-R7150",
+    "slot": "frontDerailleur",
+    "weightGrams": 142,
+    "specs": {
+      "speeds": 12,
+      "shiftingSystem": "shimano-di2-12"
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-di2-spec-front-derailleur",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (142 g average, braze-on), 12 rear speeds"
+      }
+    ]
+  },
+  {
+    "id": "shimano-st-r9270",
+    "brand": "Shimano",
+    "model": "Dura-Ace Di2 R9270 hydraulic disc dual control levers (pair)",
+    "modelCode": "ST-R9270",
+    "slot": "shifters",
+    "weightGrams": 350,
+    "specs": {
+      "speeds": 12,
+      "shiftingSystem": "shimano-di2-12"
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-di2-spec-shiftbrake-lever-hydraulic-disc-brake",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (350 g average per pair as stated by Shimano; hose inclusion not stated), hydraulic disc"
+      },
+      {
+        "url": "https://bike.shimano.com/en-EU/product/component/dura-ace-r9200/ST-R9270-R.html",
+        "retrievedAt": "2026-12-19",
+        "note": "specs: product name '... Di2 DUAL CONTROL LEVER 2X12s' (12-speed)"
+      }
+    ]
+  },
+  {
+    "id": "shimano-st-r8170",
+    "brand": "Shimano",
+    "model": "Ultegra Di2 R8170 hydraulic disc dual control levers (pair)",
+    "modelCode": "ST-R8170",
+    "slot": "shifters",
+    "weightGrams": 391,
+    "specs": {
+      "speeds": 12,
+      "shiftingSystem": "shimano-di2-12"
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-di2-spec-shiftbrake-lever-hydraulic-disc-brake",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (391 g average per pair as stated by Shimano; hose inclusion not stated), hydraulic disc"
+      },
+      {
+        "url": "https://bike.shimano.com/en-NA/products/components/pdp.P-ST-R8170-R.html",
+        "retrievedAt": "2026-12-19",
+        "note": "specs: product name '... Di2 DUAL CONTROL LEVER 2X12s' (12-speed)"
+      }
+    ]
+  },
+  {
+    "id": "shimano-st-r7170",
+    "brand": "Shimano",
+    "model": "105 Di2 R7170 hydraulic disc dual control levers (pair)",
+    "modelCode": "ST-R7170",
+    "slot": "shifters",
+    "weightGrams": 423,
+    "specs": {
+      "speeds": 12,
+      "shiftingSystem": "shimano-di2-12"
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-di2-spec-shiftbrake-lever-hydraulic-disc-brake",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (423 g average per pair as stated by Shimano; hose inclusion not stated), hydraulic disc"
+      },
+      {
+        "url": "https://bike.shimano.com/en-SG/products/components/pdp.P-ST-R7170-R.html",
+        "retrievedAt": "2026-12-19",
+        "note": "specs: product name '... Di2 DUAL CONTROL LEVER 2X12s' (12-speed)"
+      }
+    ]
+  },
+  {
+    "id": "shimano-br-r9270",
+    "brand": "Shimano",
+    "model": "Dura-Ace R9270 hydraulic disc brake calipers (pair)",
+    "modelCode": "BR-R9270",
+    "slot": "brakes",
+    "weightGrams": 194,
+    "specs": {
+      "brakeType": "disc"
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-brake-hydraulic-disc-brake",
+        "retrievedAt": "2026-12-19",
+        "note": "weight: 97 g average for one caliper (same model front and rear) x2 for the pair; hydraulic disc, flat mount; without rotors"
+      }
+    ]
+  },
+  {
+    "id": "shimano-br-r8170",
+    "brand": "Shimano",
+    "model": "Ultegra R8170 hydraulic disc brake calipers (pair)",
+    "modelCode": "BR-R8170",
+    "slot": "brakes",
+    "weightGrams": 246,
+    "specs": {
+      "brakeType": "disc"
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-brake-hydraulic-disc-brake",
+        "retrievedAt": "2026-12-19",
+        "note": "weight: 123 g average for one caliper (same model front and rear) x2 for the pair; hydraulic disc, flat mount; without rotors"
+      }
+    ]
+  },
+  {
+    "id": "shimano-br-r7170",
+    "brand": "Shimano",
+    "model": "105 R7170 hydraulic disc brake calipers (pair)",
+    "modelCode": "BR-R7170",
+    "slot": "brakes",
+    "weightGrams": 246,
+    "specs": {
+      "brakeType": "disc"
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-brake-hydraulic-disc-brake",
+        "retrievedAt": "2026-12-19",
+        "note": "weight: 123 g average for one caliper (same model front and rear) x2 for the pair; hydraulic disc, flat mount; without rotors"
+      }
+    ]
+  },
+  {
+    "id": "shimano-rd-r7100",
+    "brand": "Shimano",
+    "model": "105 R7100 mechanical rear derailleur",
+    "modelCode": "RD-R7100",
+    "slot": "rearDerailleur",
+    "weightGrams": 249,
+    "specs": {
+      "speeds": 12,
+      "shiftingSystem": "shimano-mech-12",
+      "maxCog": 36
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-rear-derailleur",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (249 g average), 12 rear speeds, max. low sprocket 36T"
+      }
+    ]
+  },
+  {
+    "id": "shimano-fd-r7100-f",
+    "brand": "Shimano",
+    "model": "105 R7100 mechanical front derailleur (braze-on)",
+    "modelCode": "FD-R7100-F",
+    "slot": "frontDerailleur",
+    "weightGrams": 96,
+    "specs": {
+      "speeds": 12,
+      "shiftingSystem": "shimano-mech-12"
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-front-derailleur",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (96 g average, braze-on), 12 rear speeds"
+      }
+    ]
+  },
+  {
+    "id": "shimano-st-r7120",
+    "brand": "Shimano",
+    "model": "105 R7120 mechanical hydraulic disc dual control levers (pair)",
+    "modelCode": "ST-R7120",
+    "slot": "shifters",
+    "weightGrams": 612,
+    "specs": {
+      "speeds": 12,
+      "shiftingSystem": "shimano-mech-12"
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-shiftbrake-lever-hydraulic-disc-brake",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (612 g average per pair as stated by Shimano; hose inclusion not stated), 12 rear speeds, hydraulic disc"
+      }
+    ]
+  },
+  {
+    "id": "shimano-fc-r9200-170-52-36",
+    "brand": "Shimano",
+    "model": "Dura-Ace R9200 crankset 170 mm 52-36",
+    "modelCode": "FC-R9200",
+    "slot": "crankset",
+    "weightGrams": 692,
+    "specs": {
+      "speeds": 12,
+      "chainrings": [52, 36],
+      "crankLengthMm": 170
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-crankset",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (692 g average, 52-36T, 170 mm, without bottom bracket), 12 rear speeds"
+      }
+    ]
+  },
+  {
+    "id": "shimano-fc-r8100-170-52-36",
+    "brand": "Shimano",
+    "model": "Ultegra R8100 crankset 170 mm 52-36",
+    "modelCode": "FC-R8100",
+    "slot": "crankset",
+    "weightGrams": 711,
+    "specs": {
+      "speeds": 12,
+      "chainrings": [52, 36],
+      "crankLengthMm": 170
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-crankset",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (711 g average, 52-36T, 170 mm, without bottom bracket), 12 rear speeds"
+      }
+    ]
+  },
+  {
+    "id": "shimano-fc-r7100-170-50-34",
+    "brand": "Shimano",
+    "model": "105 R7100 crankset 170 mm 50-34",
+    "modelCode": "FC-R7100",
+    "slot": "crankset",
+    "weightGrams": 754,
+    "specs": {
+      "speeds": 12,
+      "chainrings": [50, 34],
+      "crankLengthMm": 170
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-crankset",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (754 g average, 50-34T, 170 mm, without bottom bracket), 12 rear speeds"
+      }
+    ]
+  },
+  {
+    "id": "shimano-fc-r7000-170-50-34",
+    "brand": "Shimano",
+    "model": "105 R7000 crankset 170 mm 50-34",
+    "modelCode": "FC-R7000",
+    "slot": "crankset",
+    "weightGrams": 713.4,
+    "specs": {
+      "speeds": 11,
+      "chainrings": [50, 34],
+      "crankLengthMm": 170
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-crankset",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (713.4 g average, 50-34T, 170 mm, without bottom bracket), 11 rear speeds"
+      }
+    ]
+  },
+  {
+    "id": "shimano-cn-m9100",
+    "brand": "Shimano",
+    "model": "CN-M9100 12-speed chain (114 links)",
+    "modelCode": "CN-M9100",
+    "slot": "chain",
+    "weightGrams": 242,
+    "specs": {
+      "speeds": 12
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/general-chain",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (242 g average, 114 links), type HG 12-speed"
+      }
+    ]
+  },
+  {
+    "id": "shimano-cn-m8100",
+    "brand": "Shimano",
+    "model": "CN-M8100 12-speed chain (114 links)",
+    "modelCode": "CN-M8100",
+    "slot": "chain",
+    "weightGrams": 252,
+    "specs": {
+      "speeds": 12
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/general-chain",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (252 g average, 114 links), type HG 12-speed"
+      }
+    ]
+  },
+  {
+    "id": "shimano-cn-m7100",
+    "brand": "Shimano",
+    "model": "CN-M7100 12-speed chain (114 links)",
+    "modelCode": "CN-M7100",
+    "slot": "chain",
+    "weightGrams": 252,
+    "specs": {
+      "speeds": 12
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/general-chain",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (252 g average, 114 links), type HG 12-speed"
+      }
+    ]
+  },
+  {
+    "id": "shimano-cn-hg701-11",
+    "brand": "Shimano",
+    "model": "CN-HG701 11-speed chain (114 links)",
+    "modelCode": "CN-HG701-11",
+    "slot": "chain",
+    "weightGrams": 257,
+    "specs": {
+      "speeds": 11
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/general-chain",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (257 g average, 114 links), type HG 11-speed"
+      }
+    ]
+  },
+  {
+    "id": "shimano-cn-hg601-11",
+    "brand": "Shimano",
+    "model": "CN-HG601 11-speed chain (114 links)",
+    "modelCode": "CN-HG601-11",
+    "slot": "chain",
+    "weightGrams": 257,
+    "specs": {
+      "speeds": 11
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/general-chain",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (257 g average, 114 links), type HG 11-speed"
+      }
+    ]
+  },
+  {
+    "id": "shimano-cs-r9200-11-30",
+    "brand": "Shimano",
+    "model": "Dura-Ace R9200 12-speed cassette 11-30",
+    "modelCode": "CS-R9200-12",
+    "slot": "cassette",
+    "weightGrams": 223,
+    "specs": {
+      "speeds": 12,
+      "mount": "shimano-hg-11",
+      "smallestCog": 11,
+      "largestCog": 30
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-cassette",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (223 g average, 11-30T), 12 speeds; spec table lists spline 'HG spline L2 (ROAD 12-speed dedicated)'"
+      },
+      {
+        "url": "https://bike.shimano.com/en-UK/stories/article/a-guide-to-shimanos-12-speed-freehubs-and-compatibility.html",
+        "retrievedAt": "2026-12-19",
+        "note": "mount: Shimano states Dura-Ace 12-speed cassettes are backwards compatible with HG freehubs that accept 11- and 12-speed cassettes"
+      }
+    ]
+  },
+  {
+    "id": "shimano-cs-r9200-11-34",
+    "brand": "Shimano",
+    "model": "Dura-Ace R9200 12-speed cassette 11-34",
+    "modelCode": "CS-R9200-12",
+    "slot": "cassette",
+    "weightGrams": 253,
+    "specs": {
+      "speeds": 12,
+      "mount": "shimano-hg-11",
+      "smallestCog": 11,
+      "largestCog": 34
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-cassette",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (253 g average, 11-34T), 12 speeds; spec table lists spline 'HG spline L2 (ROAD 12-speed dedicated)'"
+      },
+      {
+        "url": "https://bike.shimano.com/en-UK/stories/article/a-guide-to-shimanos-12-speed-freehubs-and-compatibility.html",
+        "retrievedAt": "2026-12-19",
+        "note": "mount: Shimano states Dura-Ace 12-speed cassettes are backwards compatible with HG freehubs that accept 11- and 12-speed cassettes"
+      }
+    ]
+  },
+  {
+    "id": "shimano-cs-r8101-11-30",
+    "brand": "Shimano",
+    "model": "Ultegra R8100 12-speed cassette 11-30",
+    "modelCode": "CS-R8101-12",
+    "slot": "cassette",
+    "weightGrams": 291,
+    "specs": {
+      "speeds": 12,
+      "mount": "shimano-hg-11",
+      "smallestCog": 11,
+      "largestCog": 30
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-cassette",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (291 g average, 11-30T), 12 speeds; spec table lists spline 'HG spline L2 (ROAD 12-speed dedicated)'"
+      },
+      {
+        "url": "https://bike.shimano.com/en-AU/product/component/grx-12-speed/CS-R8101-12.html",
+        "retrievedAt": "2026-12-19",
+        "note": "mount: 'Compatible with new 12-speed and road 11-speed FREEHUB body'"
+      }
+    ]
+  },
+  {
+    "id": "shimano-cs-r8101-11-34",
+    "brand": "Shimano",
+    "model": "Ultegra R8100 12-speed cassette 11-34",
+    "modelCode": "CS-R8101-12",
+    "slot": "cassette",
+    "weightGrams": 345,
+    "specs": {
+      "speeds": 12,
+      "mount": "shimano-hg-11",
+      "smallestCog": 11,
+      "largestCog": 34
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-cassette",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (345 g average, 11-34T), 12 speeds; spec table lists spline 'HG spline L2 (ROAD 12-speed dedicated)'"
+      },
+      {
+        "url": "https://bike.shimano.com/en-AU/product/component/grx-12-speed/CS-R8101-12.html",
+        "retrievedAt": "2026-12-19",
+        "note": "mount: 'Compatible with new 12-speed and road 11-speed FREEHUB body'"
+      }
+    ]
+  },
+  {
+    "id": "shimano-cs-r7101-11-34",
+    "brand": "Shimano",
+    "model": "105 R7100 12-speed cassette 11-34",
+    "modelCode": "CS-R7101-12",
+    "slot": "cassette",
+    "weightGrams": 361,
+    "specs": {
+      "speeds": 12,
+      "mount": "shimano-hg-11",
+      "smallestCog": 11,
+      "largestCog": 34
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-cassette",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (361 g average, 11-34T), 12 speeds; spec table lists spline 'HG spline L2 (ROAD 12-speed dedicated)'"
+      },
+      {
+        "url": "https://bike.shimano.com/en-AU/product/component/shimano105-r7100-di2/CS-R7101-12.html",
+        "retrievedAt": "2026-12-19",
+        "note": "mount: 'compatible with both SHIMANO 11-speed and 12-speed FREEHUB bodies'"
+      }
+    ]
+  },
+  {
+    "id": "shimano-cs-hg710-12-11-36",
+    "brand": "Shimano",
+    "model": "Shimano HG710 (105 R7100 wide range) 12-speed cassette 11-36",
+    "modelCode": "CS-HG710-12",
+    "slot": "cassette",
+    "weightGrams": 391,
+    "specs": {
+      "speeds": 12,
+      "mount": "shimano-hg-11",
+      "smallestCog": 11,
+      "largestCog": 36
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-cassette",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (391 g average, 11-36T), 12 speeds; spec table lists spline 'HG spline L2 (ROAD 12-speed dedicated)'"
+      },
+      {
+        "url": "https://bike.shimano.com/en-EU/product/component/shimano105-r7100-di2/CS-HG710-12.html",
+        "retrievedAt": "2026-12-19",
+        "note": "mount: 'Compatible with new 12-speed and road 11-speed FREEHUB body'"
+      }
+    ]
+  },
+  {
+    "id": "shimano-rd-r7000-ss",
+    "brand": "Shimano",
+    "model": "105 R7000 rear derailleur, short cage (SS)",
+    "modelCode": "RD-R7000-SS",
+    "slot": "rearDerailleur",
+    "weightGrams": 225,
+    "specs": {
+      "speeds": 11,
+      "shiftingSystem": "shimano-mech-11",
+      "maxCog": 30
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-rear-derailleur",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (225 g average), 11 rear speeds, max. low sprocket 30T"
+      }
+    ]
+  },
+  {
+    "id": "shimano-rd-r7000-gs",
+    "brand": "Shimano",
+    "model": "105 R7000 rear derailleur, medium cage (GS)",
+    "modelCode": "RD-R7000-GS",
+    "slot": "rearDerailleur",
+    "weightGrams": 232,
+    "specs": {
+      "speeds": 11,
+      "shiftingSystem": "shimano-mech-11",
+      "maxCog": 34
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-rear-derailleur",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (232 g average), 11 rear speeds, max. low sprocket 34T"
+      }
+    ]
+  },
+  {
+    "id": "shimano-rd-r8000-ss",
+    "brand": "Shimano",
+    "model": "Ultegra R8000 rear derailleur, short cage (SS)",
+    "modelCode": "RD-R8000-SS",
+    "slot": "rearDerailleur",
+    "weightGrams": 200,
+    "specs": {
+      "speeds": 11,
+      "shiftingSystem": "shimano-mech-11",
+      "maxCog": 30
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-rear-derailleur",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (200 g average), 11 rear speeds, max. low sprocket 30T"
+      }
+    ]
+  },
+  {
+    "id": "shimano-rd-r8000-gs",
+    "brand": "Shimano",
+    "model": "Ultegra R8000 rear derailleur, medium cage (GS)",
+    "modelCode": "RD-R8000-GS",
+    "slot": "rearDerailleur",
+    "weightGrams": 210,
+    "specs": {
+      "speeds": 11,
+      "shiftingSystem": "shimano-mech-11",
+      "maxCog": 34
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-rear-derailleur",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (210 g average), 11 rear speeds, max. low sprocket 34T"
+      }
+    ]
+  },
+  {
+    "id": "shimano-fd-r7000-f",
+    "brand": "Shimano",
+    "model": "105 R7000 front derailleur (braze-on)",
+    "modelCode": "FD-R7000-F",
+    "slot": "frontDerailleur",
+    "weightGrams": 96,
+    "specs": {
+      "speeds": 11,
+      "shiftingSystem": "shimano-mech-11"
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-front-derailleur",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (96 g average, braze-on), 11 rear speeds"
+      }
+    ]
+  },
+  {
+    "id": "shimano-fd-r8000-f",
+    "brand": "Shimano",
+    "model": "Ultegra R8000 front derailleur (braze-on)",
+    "modelCode": "FD-R8000-F",
+    "slot": "frontDerailleur",
+    "weightGrams": 92,
+    "specs": {
+      "speeds": 11,
+      "shiftingSystem": "shimano-mech-11"
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-front-derailleur",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (92 g average, braze-on), 11 rear speeds"
+      }
+    ]
+  },
+  {
+    "id": "shimano-cs-r7000-11-28",
+    "brand": "Shimano",
+    "model": "105 R7000 11-speed cassette 11-28",
+    "modelCode": "CS-R7000",
+    "slot": "cassette",
+    "weightGrams": 284,
+    "specs": {
+      "speeds": 11,
+      "mount": "shimano-hg-11",
+      "smallestCog": 11,
+      "largestCog": 28
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-cassette",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (284 g average, 11-28T), 11 speeds, spline 'HG spline L (ROAD 12/11-speed)'"
+      }
+    ]
+  },
+  {
+    "id": "shimano-cs-r7000-11-32",
+    "brand": "Shimano",
+    "model": "105 R7000 11-speed cassette 11-32",
+    "modelCode": "CS-R7000",
+    "slot": "cassette",
+    "weightGrams": 320,
+    "specs": {
+      "speeds": 11,
+      "mount": "shimano-hg-11",
+      "smallestCog": 11,
+      "largestCog": 32
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-cassette",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (320 g average, 11-32T), 11 speeds, spline 'HG spline L (ROAD 12/11-speed)'"
+      }
+    ]
+  },
+  {
+    "id": "shimano-cs-r8000-11-28",
+    "brand": "Shimano",
+    "model": "Ultegra R8000 11-speed cassette 11-28",
+    "modelCode": "CS-R8000",
+    "slot": "cassette",
+    "weightGrams": 251,
+    "specs": {
+      "speeds": 11,
+      "mount": "shimano-hg-11",
+      "smallestCog": 11,
+      "largestCog": 28
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-cassette",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (251 g average, 11-28T), 11 speeds, spline 'HG spline L (ROAD 12/11-speed)'"
+      }
+    ]
+  },
+  {
+    "id": "shimano-cs-r8000-11-32",
+    "brand": "Shimano",
+    "model": "Ultegra R8000 11-speed cassette 11-32",
+    "modelCode": "CS-R8000",
+    "slot": "cassette",
+    "weightGrams": 292,
+    "specs": {
+      "speeds": 11,
+      "mount": "shimano-hg-11",
+      "smallestCog": 11,
+      "largestCog": 32
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-cassette",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (292 g average, 11-32T), 11 speeds, spline 'HG spline L (ROAD 12/11-speed)'"
+      }
+    ]
+  },
+  {
+    "id": "shimano-st-r7000",
+    "brand": "Shimano",
+    "model": "105 R7000 dual control levers, rim brake (pair)",
+    "modelCode": "ST-R7000",
+    "slot": "shifters",
+    "weightGrams": 500,
+    "specs": {
+      "speeds": 11,
+      "shiftingSystem": "shimano-mech-11"
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-shiftbrake-lever",
+        "retrievedAt": "2026-12-19",
+        "note": "weight: right lever 251 g + left lever 249 g (Shimano averages per lever) = pair; 11 rear speeds"
+      }
+    ]
+  },
+  {
+    "id": "shimano-st-r8000",
+    "brand": "Shimano",
+    "model": "Ultegra R8000 dual control levers, rim brake (pair)",
+    "modelCode": "ST-R8000",
+    "slot": "shifters",
+    "weightGrams": 438,
+    "specs": {
+      "speeds": 11,
+      "shiftingSystem": "shimano-mech-11"
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-shiftbrake-lever",
+        "retrievedAt": "2026-12-19",
+        "note": "weight: right lever 220 g + left lever 218 g (Shimano averages per lever) = pair; 11 rear speeds"
+      }
+    ]
+  },
+  {
+    "id": "shimano-br-r7000",
+    "brand": "Shimano",
+    "model": "105 R7000 rim caliper brakes (pair)",
+    "modelCode": "BR-R7000",
+    "slot": "brakes",
+    "weightGrams": 379,
+    "specs": {
+      "brakeType": "rim"
+    },
+    "sources": [
+      {
+        "url": "https://productinfo.shimano.com/en/spec/road-brake-caliper-brake",
+        "retrievedAt": "2026-12-19",
+        "note": "weight (379 g average per pair), dual pivot rim caliper"
+      }
+    ]
+  }
+]
