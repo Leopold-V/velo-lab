@@ -51,3 +51,24 @@ export function SiteHeader({ active, children }: { active: SitePage; children?: 
     </header>
   );
 }
+
+/**
+ * "Add my bike" entry point. On phones it is the one filled button in the header (the photo flow is
+ * the app's main action, so it must never be hidden); from sm up it is a quiet text link (mockup).
+ */
+export function AddBikeLink() {
+  const { t } = useI18n();
+  return (
+    <Link
+      href="/add"
+      aria-label={t("nav.addBike")}
+      className="flex h-11 items-center gap-1.5 whitespace-nowrap rounded-md bg-ink px-3 text-sm font-semibold text-surface sm:bg-transparent sm:font-medium sm:text-ink-muted"
+    >
+      <span aria-hidden="true" className="sm:hidden">
+        +
+      </span>
+      <span className="sm:hidden">{t("nav.addBikeShort")}</span>
+      <span className="hidden sm:inline">{t("nav.addBike")}</span>
+    </Link>
+  );
+}

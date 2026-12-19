@@ -19,7 +19,7 @@ import { formatSpecValue } from "@/lib/spec-text";
 import { useI18n, type MessageKey } from "@/lib/i18n";
 import { loadSavedGarage } from "@/lib/storage";
 import { FitBadge } from "./fit-badge";
-import { SiteHeader } from "./site-header";
+import { AddBikeLink, SiteHeader } from "./site-header";
 import { SLOT_LABEL_KEYS } from "./slot-labels";
 
 const EYEBROW = "font-mono text-xs uppercase tracking-[0.12em] text-ink-muted";
@@ -65,12 +65,7 @@ export function ComparePage({ catalog }: { catalog: Catalog }) {
   return (
     <div className="flex min-h-dvh flex-col">
       <SiteHeader active="compare">
-        <Link
-          href="/add"
-          className="hidden h-11 items-center rounded-md px-3 text-sm font-medium text-ink-muted sm:flex"
-        >
-          {t("nav.addBike")}
-        </Link>
+        <AddBikeLink />
       </SiteHeader>
 
       <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-10">
