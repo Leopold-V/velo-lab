@@ -186,9 +186,17 @@ from the source.
 | crankset        | `speeds?`, `chainrings?`, `crankLengthMm?`                                                                                                                                                                                                              |
 | rearDerailleur  | `speeds`, `shiftingSystem` (e.g. `shimano-di2-12`, `sram-axs-12`), `maxCog?`                                                                                                                                                                            |
 | frontDerailleur | `speeds?`, `shiftingSystem`                                                                                                                                                                                                                             |
-| shifters        | `speeds`, `shiftingSystem`                                                                                                                                                                                                                              |
+| shifters        | `speeds`, `shiftingSystem`, `integratedBrakes?` (brake specs when the entry is a complete shift-brake system: levers + calipers weighed and priced as one, e.g. SRAM HRD; the bike's brakes slot is then "included")                                    |
 | brakes          | `brakeType`, `rotorMount?` (disc only: the rotors specified with the brake set; rotors have no slot of their own)                                                                                                                                       |
 | others          | none yet (handlebar, stem, seatpost, saddle, pedals)                                                                                                                                                                                                    |
+
+**Shift-brake systems.** Some makers (SRAM HRD) sell and weigh both levers and both calipers as one
+system, with no separate weights. Such an entry lives in the `shifters` slot with
+`integratedBrakes`. The bike's `brakes` slot then resolves to "included": it is not counted in the
+totals (the system's weight and price already include it), is not "unidentified", and the brake
+rules (brake type, rotor mount) use the system's `integratedBrakes`. Swapping the shifters to or
+from a system also re-checks the brakes; replacing a system by levers only leaves the brakes
+unknown until calipers are chosen.
 
 A slot absent from `Bike.parts` is not on the bike (e.g. no front derailleur on a 1x); a part
 `{ unknown: true }` is on the bike but unidentified.

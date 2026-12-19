@@ -8,12 +8,21 @@ interface PartRowProps {
   slotLabel: string;
   component: Component | undefined;
   unknownLabel?: string;
+  /** Replaces "— g" when the part has no weight of its own (e.g. brakes included in a system). */
+  weightLabel?: string;
   active: boolean;
   onSelect: () => void;
 }
 
 /** One part line under the stage (mockup): brand muted + model left, weight mono right. */
-export function PartRow({ slotLabel, component, unknownLabel, active, onSelect }: PartRowProps) {
+export function PartRow({
+  slotLabel,
+  component,
+  unknownLabel,
+  weightLabel,
+  active,
+  onSelect,
+}: PartRowProps) {
   const { locale, t } = useI18n();
   return (
     <li className="border-b border-line">
@@ -37,7 +46,7 @@ export function PartRow({ slotLabel, component, unknownLabel, active, onSelect }
         <span
           className={`shrink-0 font-mono text-sm ${active ? "font-semibold text-signal-ink" : "text-ink"}`}
         >
-          {component ? formatGrams(component.weightGrams, locale) : "— g"}
+          {component ? formatGrams(component.weightGrams, locale) : (weightLabel ?? "— g")}
         </span>
       </button>
     </li>

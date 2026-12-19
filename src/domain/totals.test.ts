@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
   fakeBike,
+  fakeBikeWithSystem,
   fakeCassette11,
   fakeCassette12,
   fakeCatalog,
+  fakeRearDerailleur12Axs,
   fakeSaddleLight,
   fakeSaddleNoPrice,
   fakeWheelsetDisc,
@@ -57,6 +59,18 @@ describe("computeBikeTotals", () => {
       unpricedSlots: [],
       includesFrameWeight: false,
     });
+  });
+});
+
+describe("computeBikeTotals with an integrated shift-brake system", () => {
+  it("counts the system once and does not list the brakes as unidentified", () => {
+    const withSystem = computeBikeTotals(fakeBikeWithSystem, fakeCatalog);
+    expect(withSystem.unidentifiedSlots).not.toContain("brakes");
+    expect(withSystem.unpricedSlots).not.toContain("brakes");
+    const separate = computeBikeTotals(fakeBike, fakeCatalog);
+    // Separate: shifters 350 + brakes 300 + FD 100 (+ RD 250). System: 750, no FD, AXS RD.
+    const rdAxs = fakeRearDerailleur12Axs.weightGrams;
+    expect(withSystem.weightGrams).toBe(separate.weightGrams - 350 - 300 - 100 - 250 + 750 + rdAxs);
   });
 });
 

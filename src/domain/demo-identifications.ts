@@ -18,6 +18,16 @@ export const DEMO_IDENTIFICATIONS: Identification[] = [
     position: { x: 0.29, y: 0.74 },
   },
   {
+    slot: "shifters",
+    brand: "SRAM",
+    model: "Force AXS HRD",
+    modelCode: null,
+    speeds: 12,
+    confidence: "high",
+    evidence: "'FORCE' and 'AXS' on the hydraulic lever hoods",
+    position: { x: 0.79, y: 0.3 },
+  },
+  {
     slot: "wheelset",
     brand: "Zipp",
     model: "303 S",

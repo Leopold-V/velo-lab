@@ -81,11 +81,6 @@ export const frontDerailleurSpecsSchema = z.object({
   shiftingSystem: shiftingSystemSchema,
 });
 
-export const shiftersSpecsSchema = z.object({
-  speeds: speedsSchema,
-  shiftingSystem: shiftingSystemSchema,
-});
-
 export const brakesSpecsSchema = z
   .object({
     brakeType: brakeTypeSchema,
@@ -99,6 +94,17 @@ export const brakesSpecsSchema = z
     message: "rotorMount only applies to disc brakes",
     path: ["rotorMount"],
   });
+
+export const shiftersSpecsSchema = z.object({
+  speeds: speedsSchema,
+  shiftingSystem: shiftingSystemSchema,
+  /**
+   * Present when this entry is a complete shift-brake system: both levers AND both calipers (with
+   * hoses), weighed and priced as one, as SRAM sells its HRD "Shift-Brake System". The bike's
+   * `brakes` slot is then "included" (src/domain/bike-parts.ts) and brake rules use these specs.
+   */
+  integratedBrakes: brakesSpecsSchema.optional(),
+});
 
 /** Slots with no compatibility rule in the MVP carry no specs yet. */
 export const noSpecsSchema = z.object({});

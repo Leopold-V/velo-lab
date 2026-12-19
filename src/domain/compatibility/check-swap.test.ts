@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   fakeBike,
+  fakeBikeWithSystem,
   fakeBrakesDisc6Bolt,
   fakeCassette11,
   fakeCassette12,
@@ -9,10 +10,12 @@ import {
   fakeCatalog,
   fakeRearDerailleur12Axs,
   fakeSaddleLight,
+  fakeShiftBrakeSystemRim,
   fakeShifters12,
   fakeTires25Tube,
   fakeTires28,
   fakeTires35,
+  fakeWheelsetDisc,
   fakeWheelsetHookless,
   fakeWheelsetRim,
 } from "@/domain/__fixtures__/catalog";
@@ -151,6 +154,41 @@ describe("checkSwap", () => {
   it("ranks warning above unknown", () => {
     const bike: Bike = { ...fakeBike, parts: { ...fakeBike.parts, chain: { unknown: true } } };
     expect(checkSwap(bike, fakeCatalog, "cassette", fakeCassette12Xdr).status).toBe("warning");
+  });
+
+  describe("integrated shift-brake systems", () => {
+    it("checks a wheelset against the brakes of the system", () => {
+      const check = checkSwap(fakeBikeWithSystem, fakeCatalog, "wheelset", fakeWheelsetDisc);
+      const brakeRules = check.results.filter((r) => r.slots.includes("brakes"));
+      expect(brakeRules.map((r) => r.rule).sort()).toEqual(["brake-type", "rotor-mount"]);
+      expect(brakeRules.every((r) => r.status === "ok")).toBe(true);
+    });
+
+    it("rejects a rim-brake system on a disc frame", () => {
+      const check = checkSwap(fakeBikeWithSystem, fakeCatalog, "shifters", fakeShiftBrakeSystemRim);
+      expect(check.status).toBe("incompatible");
+      expect(check.results).toContainEqual(
+        expect.objectContaining({ rule: "brake-type", slots: ["brakes", "frame"] }),
+      );
+    });
+
+    it("uses the system's brakes when it replaces separate levers and calipers", () => {
+      const check = checkSwap(fakeBike, fakeCatalog, "shifters", fakeShiftBrakeSystemRim);
+      expect(check.results).toContainEqual(
+        expect.objectContaining({
+          rule: "brake-type",
+          slots: ["brakes", "frame"],
+          status: "incompatible",
+        }),
+      );
+    });
+
+    it("makes brake rules unknown when a system is replaced by levers only", () => {
+      const check = checkSwap(fakeBikeWithSystem, fakeCatalog, "shifters", fakeShifters12);
+      const brake = check.results.filter((r) => r.slots.includes("brakes"));
+      expect(brake.length).toBeGreaterThan(0);
+      expect(brake.every((r) => r.status === "unknown")).toBe(true);
+    });
   });
 
   it("is incompatible when the candidate belongs to another slot, without throwing", () => {

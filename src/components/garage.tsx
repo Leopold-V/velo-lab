@@ -259,24 +259,34 @@ export function Garage({ catalog }: GarageProps) {
                 </h2>
                 <ul>
                   {group.slots
-                    .filter((slot) => bike.parts[slot] !== undefined)
-                    .map((slot) => {
-                      const resolved = resolvePart(bike, catalog, slot);
+                    .map((slot) => ({ slot, resolved: resolvePart(bike, catalog, slot) }))
+                    .filter(
+                      ({ slot, resolved }) =>
+                        bike.parts[slot] !== undefined || resolved.kind === "included",
+                    )
+                    .map(({ slot, resolved }) => {
                       const part = bike.parts[slot];
+                      // Brakes included in a shift-brake system are swapped with the levers.
+                      const target = resolved.kind === "included" ? "shifters" : slot;
                       return (
                         <PartRow
                           key={slot}
                           slotLabel={t(SLOT_LABEL_KEYS[slot])}
                           component={resolved.kind === "component" ? resolved.component : undefined}
                           unknownLabel={
-                            part && "manual" in part
-                              ? `${part.brand} ${part.model} · ${t("part.manualBadge")}`
-                              : part && "unknown" in part
-                                ? (part.label ?? t("part.unknown"))
-                                : undefined
+                            resolved.kind === "included"
+                              ? t("part.includedInSystem")
+                              : part && "manual" in part
+                                ? `${part.brand} ${part.model} · ${t("part.manualBadge")}`
+                                : part && "unknown" in part
+                                  ? (part.label ?? t("part.unknown"))
+                                  : undefined
                           }
-                          active={slot === activeSlot}
-                          onSelect={() => selectSlot(slot)}
+                          weightLabel={
+                            resolved.kind === "included" ? t("part.includedWeight") : undefined
+                          }
+                          active={target === activeSlot}
+                          onSelect={() => selectSlot(target)}
                         />
                       );
                     })}

@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
   fakeBike,
-  fakeCassette12,
+  fakeBikeWithSystem,
+  fakeBrakesDisc,
   fakeCassette11,
+  fakeCassette12,
   fakeCatalog,
+  fakeShiftBrakeSystem,
 } from "@/domain/__fixtures__/catalog";
 import { resolvePart, swapPart } from "./bike-parts";
 
@@ -31,6 +34,35 @@ describe("resolvePart", () => {
     expect(resolvePart(bike, fakeCatalog, "cassette")).toEqual({ kind: "unknown" });
     expect(resolvePart(bike, fakeCatalog, "chain")).toEqual({ kind: "unknown" });
     expect(resolvePart(bike, fakeCatalog, "crankset")).toEqual({ kind: "unknown" });
+  });
+});
+
+describe("resolvePart with an integrated shift-brake system", () => {
+  it("resolves unidentified brakes as included in the system", () => {
+    const resolved = resolvePart(fakeBikeWithSystem, fakeCatalog, "brakes");
+    expect(resolved.kind).toBe("included");
+    expect(resolved.kind === "included" && resolved.by.id).toBe(fakeShiftBrakeSystem.id);
+  });
+
+  it("also treats brakes missing from the bike as included", () => {
+    const bike = {
+      ...fakeBikeWithSystem,
+      parts: { ...fakeBikeWithSystem.parts, brakes: undefined },
+    };
+    expect(resolvePart(bike, fakeCatalog, "brakes").kind).toBe("included");
+  });
+
+  it("is included even if calipers were also identified (the system replaces them)", () => {
+    const bike = {
+      ...fakeBikeWithSystem,
+      parts: { ...fakeBikeWithSystem.parts, brakes: { componentId: fakeBrakesDisc.id } },
+    };
+    expect(resolvePart(bike, fakeCatalog, "brakes").kind).toBe("included");
+  });
+
+  it("stays unknown with ordinary shifters", () => {
+    const bike = { ...fakeBike, parts: { ...fakeBike.parts, brakes: { unknown: true as const } } };
+    expect(resolvePart(bike, fakeCatalog, "brakes").kind).toBe("unknown");
   });
 });
 
