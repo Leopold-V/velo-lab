@@ -21,6 +21,8 @@ Each file is a JSON array of components matching `componentSchema` (`src/domain/
   - `wheelset`: front + rear wheel, without tires, cassette, rotors or skewers/axles.
   - `tires`: **two** tires (the source usually gives one: multiply by 2 and say so in the note).
   - `shifters`: the pair of shift/brake levers (for hydraulic disc: levers with their hoses as sold).
+    When the maker only sells/weighs levers and calipers together (SRAM HRD "Shift-Brake System"),
+    one `shifters` entry holds the whole system, with `specs.integratedBrakes`; no `brakes` entry.
   - `brakes`: front + rear calipers (disc: without rotors; rim: the pair of calipers).
   - `pedals`: the pair. Everything else: one part.
   - `msrpEur` follows the same quantity.

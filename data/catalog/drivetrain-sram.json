@@ -508,5 +508,47 @@
       }
     ],
     "msrpEur": 132
+  },
+  {
+    "id": "sram-force-axs-e1-hrd-shift-brake-system",
+    "slot": "shifters",
+    "brand": "SRAM",
+    "model": "Force AXS E1 HRD shift-brake system (levers + calipers)",
+    "weightGrams": 720,
+    "specs": {
+      "speeds": 12,
+      "shiftingSystem": "sram-axs-12",
+      "integratedBrakes": {
+        "brakeType": "disc"
+      }
+    },
+    "sources": [
+      {
+        "url": "https://slowtwitch.com/wp-content/uploads/2025/06/Weight-Specs.pdf",
+        "retrievedAt": "2026-12-19",
+        "note": "weight: 'Shift-Brake System' column of SRAM's Force/Rival E1 2x weight sheet (SRAM press material hosted by slowtwitch.com): 720 g for Force E1 2x; per the sheet's methodology = left + right lever with coin cell battery, calipers, hydraulic fluid, hoses (950 mm / 1800 mm), pads and bolts; rotors not included. Sold and weighed as one system: no separate lever or caliper weights."
+      }
+    ]
+  },
+  {
+    "id": "sram-rival-axs-e1-hrd-shift-brake-system",
+    "slot": "shifters",
+    "brand": "SRAM",
+    "model": "Rival AXS E1 HRD shift-brake system (levers + calipers)",
+    "weightGrams": 746,
+    "specs": {
+      "speeds": 12,
+      "shiftingSystem": "sram-axs-12",
+      "integratedBrakes": {
+        "brakeType": "disc"
+      }
+    },
+    "sources": [
+      {
+        "url": "https://slowtwitch.com/wp-content/uploads/2025/06/Weight-Specs.pdf",
+        "retrievedAt": "2026-12-19",
+        "note": "weight: 'Shift-Brake System' column of SRAM's Force/Rival E1 2x weight sheet (SRAM press material hosted by slowtwitch.com): 746 g for Rival E1 2x; per the sheet's methodology = left + right lever with coin cell battery, calipers, hydraulic fluid, hoses (950 mm / 1800 mm), pads and bolts; rotors not included. Sold and weighed as one system: no separate lever or caliper weights."
+      }
+    ]
   }
 ]

@@ -146,6 +146,26 @@ export const fakeBrakesRim = fake("brakes", "testbrand-brakes-rim", 330, 150, {
   brakeType: "rim",
 });
 
+/** A complete shift-brake system (levers + calipers weighed and priced as one, like SRAM HRD). */
+export const fakeShiftBrakeSystem = fake("shifters", "testbrand-shift-brake-system", 750, 900, {
+  speeds: 12,
+  shiftingSystem: "sram-axs-12",
+  integratedBrakes: { brakeType: "disc", rotorMount: "centerlock" },
+});
+
+/** The same kind of system with rim brakes, to test brake-type rules through the system. */
+export const fakeShiftBrakeSystemRim = fake(
+  "shifters",
+  "testbrand-shift-brake-system-rim",
+  700,
+  500,
+  {
+    speeds: 12,
+    shiftingSystem: "sram-axs-12",
+    integratedBrakes: { brakeType: "rim" },
+  },
+);
+
 /** No msrp on purpose (tests "unpriced" handling). */
 export const fakeSaddleNoPrice = fake("saddle", "testbrand-saddle-no-price", 200, undefined, {});
 
@@ -168,6 +188,8 @@ export const fakeCatalog: readonly Component[] = [
   fakeRearDerailleur12Axs,
   fakeFrontDerailleur12,
   fakeShifters12,
+  fakeShiftBrakeSystem,
+  fakeShiftBrakeSystemRim,
   fakeBrakesDisc,
   fakeBrakesDisc6Bolt,
   fakeBrakesRim,
@@ -196,5 +218,18 @@ export const fakeBike: Bike = {
     shifters: { componentId: fakeShifters12.id },
     brakes: { componentId: fakeBrakesDisc.id },
     saddle: { componentId: fakeSaddleNoPrice.id },
+  },
+};
+
+/** A bike with an integrated shift-brake system: the brakes slot is left unidentified. */
+export const fakeBikeWithSystem: Bike = {
+  ...fakeBike,
+  id: "fake-bike-system",
+  parts: {
+    ...fakeBike.parts,
+    rearDerailleur: { componentId: fakeRearDerailleur12Axs.id },
+    frontDerailleur: undefined,
+    shifters: { componentId: fakeShiftBrakeSystem.id },
+    brakes: { unknown: true },
   },
 };

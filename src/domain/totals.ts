@@ -36,7 +36,8 @@ export function computeBikeTotals(bike: Bike, catalog: Catalog): BikeTotals {
 
   for (const slot of SLOTS) {
     const resolved = resolvePart(bike, catalog, slot);
-    if (resolved.kind === "absent") continue;
+    // "included": brakes weighed and priced with the shift-brake system in the shifters slot.
+    if (resolved.kind === "absent" || resolved.kind === "included") continue;
     // Manual parts have no known weight: excluded from totals, never estimated.
     if (resolved.kind === "unknown" || resolved.kind === "manual") {
       unidentifiedSlots.push(slot);

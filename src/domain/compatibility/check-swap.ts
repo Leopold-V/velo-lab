@@ -1,5 +1,5 @@
-import { resolvePart } from "@/domain/bike-parts";
-import type { Bike, Catalog, Component, ComponentOf, Slot } from "@/domain/schemas";
+import { resolvePart, shiftBrakeSystemOf } from "@/domain/bike-parts";
+import type { Bike, BrakesSpecs, Catalog, Component, ComponentOf, Slot } from "@/domain/schemas";
 import { isComponentOf } from "@/domain/schemas";
 import { checkAxleStandard } from "./axle-standard";
 import { checkBrakeType } from "./brake-type";
@@ -16,6 +16,8 @@ import { worstStatus } from "./types";
 /** The component in each slot of the bike after the swap; `undefined` = unknown or absent. */
 interface SwapContext {
   part<S extends Slot>(slot: S): ComponentOf<S> | undefined;
+  /** Brake specs after the swap: a shift-brake system's own brakes, else the brakes slot's. */
+  brakes(): BrakesSpecs | undefined;
   frame: Bike["constraints"];
 }
 
@@ -89,18 +91,17 @@ const PAIR_CHECKS: readonly PairCheck[] = [
   {
     rule: "brake-type",
     slots: ["brakes", "frame"],
-    run: (ctx) => checkBrakeType(ctx.part("brakes")?.specs.brakeType, ctx.frame.brakeType),
+    run: (ctx) => checkBrakeType(ctx.brakes()?.brakeType, ctx.frame.brakeType),
   },
   {
     rule: "brake-type",
     slots: ["wheelset", "brakes"],
-    run: (ctx) =>
-      checkBrakeType(ctx.part("wheelset")?.specs.brakeType, ctx.part("brakes")?.specs.brakeType),
+    run: (ctx) => checkBrakeType(ctx.part("wheelset")?.specs.brakeType, ctx.brakes()?.brakeType),
   },
   {
     rule: "rotor-mount",
     slots: ["wheelset", "brakes"],
-    run: (ctx) => checkRotorMount(ctx.part("wheelset")?.specs, ctx.part("brakes")?.specs),
+    run: (ctx) => checkRotorMount(ctx.part("wheelset")?.specs, ctx.brakes()),
   },
   {
     rule: "axle-standard",
@@ -148,13 +149,36 @@ export function checkSwap(
       const resolved = resolvePart(bike, catalog, target);
       return resolved.kind === "component" ? resolved.component : undefined;
     },
+    brakes() {
+      const system = this.part("shifters")?.specs.integratedBrakes;
+      if (system !== undefined) return system;
+      if (slot === "shifters" && shiftBrakeSystemOf(bike, catalog) !== undefined) {
+        // Replacing a shift-brake system by levers only removes its calipers: brakes unknown.
+        return undefined;
+      }
+      return this.part("brakes")?.specs;
+    },
     frame: bike.constraints,
   };
 
-  const results: SwapRuleResult[] = PAIR_CHECKS.filter((check) => check.slots.includes(slot))
+  // Swapping shifters to or from a shift-brake system also changes the brakes.
+  const touched: Slot[] =
+    slot === "shifters" &&
+    (isComponentOf(candidate, "shifters") && candidate.specs.integratedBrakes !== undefined
+      ? true
+      : shiftBrakeSystemOf(bike, catalog) !== undefined)
+      ? ["shifters", "brakes"]
+      : [slot];
+  const isOnBike = (other: Slot): boolean =>
+    bike.parts[other] !== undefined ||
+    (other === "brakes" && (touched.includes("brakes") || ctx.brakes() !== undefined));
+
+  const results: SwapRuleResult[] = PAIR_CHECKS.filter((check) =>
+    check.slots.some((s) => s !== "frame" && touched.includes(s)),
+  )
     .filter((check) => {
-      const other = check.slots[0] === slot ? check.slots[1] : check.slots[0];
-      return other === "frame" || bike.parts[other] !== undefined;
+      const others = check.slots.filter((s): s is Slot => s !== "frame" && !touched.includes(s));
+      return others.every(isOnBike);
     })
     .map((check) => ({ rule: check.rule, slots: check.slots, ...check.run(ctx) }));
 
