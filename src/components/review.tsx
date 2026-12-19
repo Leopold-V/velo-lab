@@ -4,14 +4,24 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState, useSyncExternalStore } from "react";
 
+import { searchCatalog } from "@/domain/catalog-search";
 import { DEMO_IDENTIFICATIONS } from "@/domain/demo-identifications";
 import type { PendingIdentification } from "@/domain/garage-storage";
-import type { Identification, PartPosition } from "@/domain/identification";
+import { identifyResponseSchema } from "@/domain/identify-api";
+import type { PartPosition } from "@/domain/identification";
 import { resolveMarkerPosition } from "@/domain/marker-positions";
 import { formatGrams } from "@/domain/format";
 import { matchIdentification, type MatchResult } from "@/domain/matching";
-import type { Bike, Catalog, Component, Slot } from "@/domain/schemas";
+import {
+  closeUpRequests,
+  MAX_PHOTOS,
+  mergeCloseUpRound,
+  type CloseUpRequest,
+  type MergedIdentification,
+} from "@/domain/merge-identifications";
+import { SLOTS, type Bike, type Catalog, type Component, type Slot } from "@/domain/schemas";
 import { clearPendingIdentification, loadPendingIdentification, saveGarage } from "@/lib/storage";
+import { PhotoError, processBikePhoto } from "@/lib/photo";
 import { LanguageToggle, useI18n, type MessageKey } from "@/lib/i18n";
 import { BikeStage, type StageMarker } from "./bike-stage";
 
@@ -35,17 +45,23 @@ const SLOT_LABEL_KEYS: Record<Slot, MessageKey> = {
 };
 
 interface ReviewRow {
-  identification: Identification;
+  identification: MergedIdentification;
   result: MatchResult;
-  /** Every catalog part of the slot, ranked by matching score, for the Change selector. */
   alternatives: Component[];
+}
+
+interface ManualEntry {
+  brand: string;
+  model: string;
 }
 
 function badgeFor(
   row: ReviewRow,
   chosen: Component | undefined,
+  manual: ManualEntry | undefined,
   t: (key: MessageKey) => string,
 ): { label: string; className: string } {
+  if (manual) return { label: t("review.manualBadge"), className: "text-ink-muted" };
   if (!chosen || row.result.status !== "match") {
     return { label: t("review.notSure"), className: "text-warning" };
   }
@@ -54,29 +70,35 @@ function badgeFor(
     : { label: t("review.likely"), className: "text-warning" };
 }
 
-function ambiguityQuestion(
-  row: ReviewRow,
-  t: (key: MessageKey, vars?: Record<string, string | number>) => string,
-): string | null {
-  if (row.result.status !== "ambiguous") return null;
-  const [first, second] = row.result.candidates;
-  if (!first || !second) return t("review.ambiguousPlain");
-  return t("review.ambiguous", { first: first.component.model, second: second.component.model });
-}
-
 export function Review({ catalog }: { catalog: Catalog }) {
   const { locale, t } = useI18n();
   const router = useRouter();
-  // Pending result from the upload step; standalone /review falls back to labelled demo data.
   const [saveError, setSaveError] = useState<string | null>(null);
-  // Browser storage is an external store: server snapshot is null, client reads sessionStorage.
   const pending = useSyncExternalStore<PendingIdentification | null>(
     () => () => {},
     loadPendingIdentification,
     () => null,
   );
-  const identifications = pending?.identifications ?? DEMO_IDENTIFICATIONS;
   const demo = pending ? pending.demo : true;
+
+  // Identifications start from the upload step, then close-up rounds merge into this state.
+  const [identificationState, setIdentificationState] = useState<{
+    source: PendingIdentification | null;
+    items: MergedIdentification[];
+  } | null>(null);
+  const identifications: MergedIdentification[] =
+    identificationState && identificationState.source === pending
+      ? identificationState.items
+      : (pending?.identifications ?? DEMO_IDENTIFICATIONS);
+  const setIdentifications = (items: MergedIdentification[]) =>
+    setIdentificationState({ source: pending, items });
+
+  const [photoCount, setPhotoCount] = useState<number | null>(null);
+  const photosSpent = photoCount ?? pending?.photoCount ?? 1;
+  const [dismissed, setDismissed] = useState<Set<Slot>>(new Set());
+  const [closeUpBusy, setCloseUpBusy] = useState<Slot | null>(null);
+  const [closeUpMessage, setCloseUpMessage] = useState<string | null>(null);
+
   const rows = useMemo<ReviewRow[]>(
     () =>
       identifications.map((identification) => ({
@@ -90,7 +112,16 @@ export function Review({ catalog }: { catalog: Catalog }) {
     [catalog, identifications],
   );
 
+  const requests = closeUpRequests(
+    rows.map((row) => ({
+      slot: row.identification.slot,
+      confidence: row.identification.confidence,
+      matchStatus: row.result.status,
+    })),
+  ).filter((request) => !dismissed.has(request.slot));
+
   const [overrides, setOverrides] = useState<Record<string, string>>({});
+  const [manualEntries, setManualEntries] = useState<Partial<Record<Slot, ManualEntry>>>({});
   const chosenIds: Record<string, string> = {
     ...Object.fromEntries(
       rows.flatMap((row) =>
@@ -101,9 +132,8 @@ export function Review({ catalog }: { catalog: Catalog }) {
     ),
     ...overrides,
   };
-  const setChosenIds = (update: (current: Record<string, string>) => Record<string, string>) =>
-    setOverrides((current) => update({ ...chosenIds, ...current }));
   const [changingSlot, setChangingSlot] = useState<Slot | null>(null);
+  const [manualSlot, setManualSlot] = useState<Slot | null>(null);
   const [activeSlot, setActiveSlot] = useState<Slot | null>(null);
   const [markerOverrides, setMarkerOverrides] = useState<Partial<Record<Slot, PartPosition>>>({});
   const markers: StageMarker[] = rows.map((row, i) => ({
@@ -116,14 +146,71 @@ export function Review({ catalog }: { catalog: Catalog }) {
       markerOverrides[row.identification.slot],
     ),
   }));
-  const [closeUpSlot, setCloseUpSlot] = useState<Slot | null>(null);
+
+  const presentSlots = new Set<Slot>([
+    ...rows.map((row) => row.identification.slot),
+    ...(Object.keys(manualEntries) as Slot[]),
+    ...(Object.keys(overrides) as Slot[]),
+  ]);
+  const absentSlots = SLOTS.filter((slot) => !presentSlots.has(slot));
+
+  async function onCloseUpFile(request: CloseUpRequest, file: File | undefined) {
+    if (!file || closeUpBusy) return;
+    if (photosSpent >= MAX_PHOTOS) {
+      setCloseUpMessage(t("review.closeUpLimit", { max: MAX_PHOTOS }));
+      return;
+    }
+    setCloseUpBusy(request.slot);
+    setCloseUpMessage(null);
+    try {
+      const photo = await processBikePhoto(file);
+      const response = await fetch("/api/identify", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          photos: [
+            { imageDataUrl: photo.identifyDataUrl, kind: request.kind, targetSlot: request.slot },
+          ],
+        }),
+      });
+      const payload: unknown = await response.json().catch(() => null);
+      const parsed = response.ok ? identifyResponseSchema.safeParse(payload) : null;
+      if (!parsed?.success) throw new Error("identify-failed");
+      setIdentifications(
+        mergeCloseUpRound(identifications, {
+          kind: request.kind,
+          photoIndex: photosSpent,
+          identifications: parsed.data.identifications,
+        }),
+      );
+      setPhotoCount(photosSpent + 1);
+      // A fresh reading supersedes a manual/catalog override for that slot.
+      setOverrides((current) => {
+        const next = { ...current };
+        delete next[request.slot];
+        return next;
+      });
+      setCloseUpMessage(
+        t("review.closeUpDone", { part: t(SLOT_LABEL_KEYS[request.slot]).toLowerCase() }),
+      );
+    } catch (cause) {
+      setCloseUpMessage(
+        cause instanceof PhotoError ? t("add.errorPhoto") : t("review.closeUpFailed"),
+      );
+    } finally {
+      setCloseUpBusy(null);
+    }
+  }
 
   function confirm() {
     const parts: Bike["parts"] = {};
     for (const row of rows) {
       const slot = row.identification.slot;
+      const manual = manualEntries[slot];
       const chosenId = chosenIds[slot];
-      if (chosenId && row.alternatives.some((part) => part.id === chosenId)) {
+      if (manual) {
+        parts[slot] = { manual: true, brand: manual.brand, model: manual.model };
+      } else if (chosenId && catalog.some((part) => part.id === chosenId && part.slot === slot)) {
         parts[slot] = { componentId: chosenId };
       } else {
         const label = [row.identification.brand, row.identification.model]
@@ -132,13 +219,16 @@ export function Review({ catalog }: { catalog: Catalog }) {
         parts[slot] = label ? { unknown: true, label } : { unknown: true };
       }
     }
-    const bike: Bike = {
-      id: "my-bike",
-      name: "My bike",
-      // Frame standards are not guessed from a photo; compatibility answers "unknown".
-      constraints: {},
-      parts,
-    };
+    // Parts added by hand for slots the model never saw.
+    for (const [slot, manual] of Object.entries(manualEntries) as [Slot, ManualEntry][]) {
+      if (!parts[slot]) parts[slot] = { manual: true, brand: manual.brand, model: manual.model };
+    }
+    for (const [slot, componentId] of Object.entries(overrides) as [Slot, string][]) {
+      if (!parts[slot] && catalog.some((part) => part.id === componentId && part.slot === slot)) {
+        parts[slot] = { componentId };
+      }
+    }
+    const bike: Bike = { id: "my-bike", name: "My bike", constraints: {}, parts };
     const markerPositions = Object.fromEntries(
       markers.map((marker) => [marker.slot, marker.position]),
     );
@@ -150,7 +240,6 @@ export function Review({ catalog }: { catalog: Catalog }) {
       savedAt: new Date().toISOString(),
     });
     if (!saved) {
-      // Quota or private mode: retry without the photo before giving up.
       const savedWithoutPhoto = saveGarage({
         version: 1,
         bike,
@@ -216,14 +305,102 @@ export function Review({ catalog }: { catalog: Catalog }) {
         </h1>
         <p className="mt-2 text-ink-body">{t("review.intro")}</p>
 
+        {closeUpMessage ? (
+          <p role="status" className="mt-4 text-sm font-medium text-ink-body">
+            {closeUpMessage}
+          </p>
+        ) : null}
+
+        {/* Targeted close-up requests: helpful, never blocking. */}
+        {requests.length > 0 ? (
+          <section aria-label={t("review.closeUpTitle")} className="mt-6 flex flex-col gap-3">
+            {requests.map((request) => (
+              <div key={request.slot} className="rounded-lg border border-line bg-surface p-4">
+                <p className={EYEBROW}>
+                  {t("review.closeUpTitle")} · {t(SLOT_LABEL_KEYS[request.slot])}
+                </p>
+                <p className="mt-1 text-sm text-ink-body">
+                  {t(request.reason === "missing" ? "review.closeUpMissing" : "review.closeUpAsk", {
+                    part: t(SLOT_LABEL_KEYS[request.slot]).toLowerCase(),
+                  })}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <label
+                    htmlFor={`close-up-${request.slot}`}
+                    className="flex h-11 cursor-pointer items-center rounded-md bg-ink px-4 text-sm font-semibold text-surface"
+                  >
+                    {closeUpBusy === request.slot
+                      ? t("review.closeUpReading")
+                      : t("review.closeUpUpload")}
+                  </label>
+                  <input
+                    id={`close-up-${request.slot}`}
+                    type="file"
+                    accept="image/*"
+                    className="sr-only"
+                    disabled={closeUpBusy !== null}
+                    onChange={(event) => void onCloseUpFile(request, event.target.files?.[0])}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setManualSlot(manualSlot === request.slot ? null : request.slot)}
+                    className="flex h-11 items-center rounded-md border border-line bg-surface px-4 text-sm font-medium text-ink"
+                  >
+                    {t("review.manual")}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setDismissed((current) => new Set(current).add(request.slot))}
+                    className="flex h-11 items-center rounded-md px-3 text-sm font-medium text-ink-muted"
+                  >
+                    {t("review.closeUpSkip")}
+                  </button>
+                </div>
+                {manualSlot === request.slot ? (
+                  <ManualEntryPanel
+                    catalog={catalog}
+                    slot={request.slot}
+                    onCatalogPick={(component) => {
+                      setOverrides((current) => ({ ...current, [request.slot]: component.id }));
+                      setManualEntries((current) => {
+                        const next = { ...current };
+                        delete next[request.slot];
+                        return next;
+                      });
+                      setDismissed((current) => new Set(current).add(request.slot));
+                      setManualSlot(null);
+                    }}
+                    onManualSave={(entry) => {
+                      setManualEntries((current) => ({ ...current, [request.slot]: entry }));
+                      setDismissed((current) => new Set(current).add(request.slot));
+                      setManualSlot(null);
+                    }}
+                  />
+                ) : null}
+              </div>
+            ))}
+          </section>
+        ) : null}
+
         <ul className="mt-6">
           {rows.map((row, rowIndex) => {
             const slot = row.identification.slot;
-            const chosen = row.alternatives.find((part) => part.id === chosenIds[slot]);
-            const badge = badgeFor(row, chosen, t);
-            const question = ambiguityQuestion(row, t);
+            const manual = manualEntries[slot];
+            const chosen = manual
+              ? undefined
+              : catalog.find((part) => part.id === chosenIds[slot] && part.slot === slot);
+            const badge = badgeFor(row, chosen, manual, t);
+            const ambiguous = row.result.status === "ambiguous" && !manual;
+            const [first, second] = row.result.candidates;
+            const question = ambiguous
+              ? first && second
+                ? t("review.ambiguous", {
+                    first: first.component.model,
+                    second: second.component.model,
+                  })
+                : t("review.ambiguousPlain")
+              : null;
             const read = row.identification.modelCode ?? row.identification.model;
-            const ambiguous = row.result.status === "ambiguous";
             return (
               <li
                 key={slot}
@@ -238,11 +415,23 @@ export function Review({ catalog }: { catalog: Catalog }) {
                     <p className={EYEBROW}>
                       {rowIndex + 1} · {t(SLOT_LABEL_KEYS[slot])}
                       {read ? ` · ${t("review.read", { text: read })}` : ""}
+                      {row.identification.sourceKind && row.identification.sourceKind !== "whole"
+                        ? ` · ${t("review.fromCloseUp")}`
+                        : ""}
                     </p>
                     <p className="mt-1 font-semibold text-ink">
-                      {chosen ? `${chosen.brand} ${chosen.model}` : t("review.noMatch")}
+                      {manual
+                        ? `${manual.brand} ${manual.model}`
+                        : chosen
+                          ? `${chosen.brand} ${chosen.model}`
+                          : t("review.noMatch")}
                     </p>
-                    {question ? (
+                    {manual ? (
+                      <p className="mt-1 text-sm text-ink-muted">
+                        <span className="font-medium">{badge.label}</span> ·{" "}
+                        {t("review.manualWeightUnknown")} · <span className="font-mono">— g</span>
+                      </p>
+                    ) : question ? (
                       <p className="mt-1 text-sm text-warning">
                         <span aria-hidden="true">⚠ </span>
                         {question}
@@ -251,34 +440,47 @@ export function Review({ catalog }: { catalog: Catalog }) {
                       <p className={`mt-1 text-sm font-medium ${badge.className}`}>{badge.label}</p>
                     )}
                   </div>
-                  {ambiguous ? (
-                    <button
-                      type="button"
-                      onClick={() => setCloseUpSlot(closeUpSlot === slot ? null : slot)}
-                      aria-expanded={closeUpSlot === slot}
-                      className="flex h-11 shrink-0 items-center rounded-md bg-ink px-4 text-sm font-semibold text-surface"
-                    >
-                      {t("review.closeUp")}
-                    </button>
-                  ) : (
+                  <div className="flex shrink-0 flex-col gap-2">
                     <button
                       type="button"
                       onClick={() => setChangingSlot(changingSlot === slot ? null : slot)}
                       aria-expanded={changingSlot === slot}
-                      className="flex h-11 shrink-0 items-center rounded-md border border-line bg-surface px-4 text-sm font-medium text-ink"
+                      className="flex h-11 items-center rounded-md border border-line bg-surface px-4 text-sm font-medium text-ink"
                     >
                       {t("review.change")}
                     </button>
-                  )}
+                    <button
+                      type="button"
+                      onClick={() => setManualSlot(manualSlot === slot ? null : slot)}
+                      aria-expanded={manualSlot === slot}
+                      className="flex h-11 items-center rounded-md px-4 text-sm font-medium text-ink-muted"
+                    >
+                      {t("review.manual")}
+                    </button>
+                  </div>
                 </div>
 
-                {closeUpSlot === slot && (
-                  <p className="mt-3 text-sm text-ink-body">
-                    {t("review.closeUpHint", { part: t(SLOT_LABEL_KEYS[slot]).toLowerCase() })}
-                  </p>
-                )}
+                {manualSlot === slot ? (
+                  <ManualEntryPanel
+                    catalog={catalog}
+                    slot={slot}
+                    onCatalogPick={(component) => {
+                      setOverrides((current) => ({ ...current, [slot]: component.id }));
+                      setManualEntries((current) => {
+                        const next = { ...current };
+                        delete next[slot];
+                        return next;
+                      });
+                      setManualSlot(null);
+                    }}
+                    onManualSave={(entry) => {
+                      setManualEntries((current) => ({ ...current, [slot]: entry }));
+                      setManualSlot(null);
+                    }}
+                  />
+                ) : null}
 
-                {(changingSlot === slot || (ambiguous && closeUpSlot === slot)) && (
+                {changingSlot === slot ? (
                   <fieldset className="mt-3">
                     <legend className="sr-only">
                       {t("review.choose", { part: t(SLOT_LABEL_KEYS[slot]).toLowerCase() })}
@@ -291,7 +493,7 @@ export function Review({ catalog }: { catalog: Catalog }) {
                         <label
                           key={part.id}
                           className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-md border px-3 py-2 text-sm ${
-                            chosenIds[slot] === part.id
+                            !manual && chosenIds[slot] === part.id
                               ? "border-2 border-signal bg-signal-tint text-ink"
                               : "border-line bg-surface text-ink-body"
                           }`}
@@ -300,10 +502,15 @@ export function Review({ catalog }: { catalog: Catalog }) {
                             type="radio"
                             name={`part-${slot}`}
                             value={part.id}
-                            checked={chosenIds[slot] === part.id}
-                            onChange={() =>
-                              setChosenIds((current) => ({ ...current, [slot]: part.id }))
-                            }
+                            checked={!manual && chosenIds[slot] === part.id}
+                            onChange={() => {
+                              setOverrides((current) => ({ ...current, [slot]: part.id }));
+                              setManualEntries((current) => {
+                                const next = { ...current };
+                                delete next[slot];
+                                return next;
+                              });
+                            }}
                             className="h-4 w-4 shrink-0"
                           />
                           <span className="flex-1">
@@ -316,11 +523,60 @@ export function Review({ catalog }: { catalog: Catalog }) {
                       ))}
                     </div>
                   </fieldset>
-                )}
+                ) : null}
               </li>
             );
           })}
         </ul>
+
+        {/* Manual-only parts for slots the model never saw. */}
+        {absentSlots.length > 0 ? (
+          <section className="mt-6">
+            <h2 className="font-display text-xl font-bold tracking-tight text-ink">
+              {t("review.addPart")}
+            </h2>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {absentSlots.map((slot) => (
+                <button
+                  key={slot}
+                  type="button"
+                  onClick={() => setManualSlot(manualSlot === slot ? null : slot)}
+                  aria-expanded={manualSlot === slot}
+                  className="flex h-11 items-center rounded-pill border border-line bg-surface px-3 text-sm font-medium text-ink"
+                >
+                  {t(SLOT_LABEL_KEYS[slot])}
+                </button>
+              ))}
+            </div>
+            {manualSlot && absentSlots.includes(manualSlot) ? (
+              <ManualEntryPanel
+                catalog={catalog}
+                slot={manualSlot}
+                onCatalogPick={(component) => {
+                  setOverrides((current) => ({ ...current, [manualSlot]: component.id }));
+                  setManualSlot(null);
+                }}
+                onManualSave={(entry) => {
+                  setManualEntries((current) => ({ ...current, [manualSlot]: entry }));
+                  setManualSlot(null);
+                }}
+              />
+            ) : null}
+          </section>
+        ) : null}
+
+        {/* Parts added by hand for absent slots, shown honestly. */}
+        {(Object.entries(manualEntries) as [Slot, ManualEntry][])
+          .filter(([slot]) => !rows.some((row) => row.identification.slot === slot))
+          .map(([slot, entry]) => (
+            <p key={slot} className="mt-3 text-sm text-ink-body">
+              <span className={EYEBROW}>{t(SLOT_LABEL_KEYS[slot])}</span>{" "}
+              <span className="font-semibold text-ink">
+                {entry.brand} {entry.model}
+              </span>{" "}
+              · {t("review.manualBadge")} · <span className="font-mono">— g</span>
+            </p>
+          ))}
       </main>
 
       <footer className="sticky bottom-0 border-t border-line bg-ground px-4 py-4">
@@ -337,6 +593,97 @@ export function Review({ catalog }: { catalog: Catalog }) {
           {t("review.confirm")}
         </button>
       </footer>
+    </div>
+  );
+}
+
+/** Catalog search + free-text fallback: manual entry is always available, never blocking. */
+function ManualEntryPanel({
+  catalog,
+  slot,
+  onCatalogPick,
+  onManualSave,
+}: {
+  catalog: Catalog;
+  slot: Slot;
+  onCatalogPick: (component: Component) => void;
+  onManualSave: (entry: ManualEntry) => void;
+}) {
+  const { locale, t } = useI18n();
+  const [query, setQuery] = useState("");
+  const [brand, setBrand] = useState("");
+  const [model, setModel] = useState("");
+  const results = useMemo(() => searchCatalog(catalog, slot, query), [catalog, slot, query]);
+  const canSave = brand.trim().length > 0 && model.trim().length > 0;
+
+  return (
+    <div className="mt-3 rounded-lg border border-line bg-surface p-4">
+      <p className={EYEBROW}>
+        {t("review.manualTitle", { part: t(SLOT_LABEL_KEYS[slot]).toLowerCase() })}
+      </p>
+      <label className="mt-3 flex flex-col gap-1 text-sm text-ink-muted">
+        {t("review.manualSearch")}
+        <input
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder={t("review.manualSearchPlaceholder")}
+          className="h-11 rounded-md border border-line bg-surface px-3 text-ink"
+        />
+      </label>
+      {results.length > 0 ? (
+        <ul className="mt-2 flex flex-col">
+          {results.map((component) => (
+            <li key={component.id} className="border-b border-line last:border-b-0">
+              <button
+                type="button"
+                onClick={() => onCatalogPick(component)}
+                className="flex min-h-11 w-full items-center justify-between gap-3 py-2 text-left text-sm"
+              >
+                <span className="text-ink">
+                  <span className="text-ink-muted">{component.brand} </span>
+                  {component.model}
+                </span>
+                <span className="shrink-0 font-mono text-[13px] text-ink">
+                  {formatGrams(component.weightGrams, locale)}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-2 text-sm text-ink-muted">{t("review.manualNoResults")}</p>
+      )}
+
+      <p className="mt-4 text-sm text-ink-body">{t("review.manualFreeText")}</p>
+      <div className="mt-2 grid grid-cols-2 gap-2">
+        <label className="flex flex-col gap-1 text-sm text-ink-muted">
+          {t("review.manualBrand")}
+          <input
+            type="text"
+            value={brand}
+            onChange={(event) => setBrand(event.target.value)}
+            className="h-11 rounded-md border border-line bg-surface px-3 text-ink"
+          />
+        </label>
+        <label className="flex flex-col gap-1 text-sm text-ink-muted">
+          {t("review.manualModel")}
+          <input
+            type="text"
+            value={model}
+            onChange={(event) => setModel(event.target.value)}
+            className="h-11 rounded-md border border-line bg-surface px-3 text-ink"
+          />
+        </label>
+      </div>
+      <button
+        type="button"
+        disabled={!canSave}
+        onClick={() => onManualSave({ brand: brand.trim(), model: model.trim() })}
+        className="mt-3 flex h-11 w-full items-center justify-center rounded-md bg-ink px-4 text-sm font-semibold text-surface disabled:opacity-40"
+      >
+        {t("review.manualSave")}
+      </button>
     </div>
   );
 }

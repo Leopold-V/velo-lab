@@ -1,6 +1,7 @@
 import { z } from "zod";
 
-import { identificationSchema, partPositionSchema } from "./identification";
+import { partPositionSchema } from "./identification";
+import { mergedIdentificationSchema } from "./merge-identifications";
 import { slotSchema } from "./schemas/slot";
 import { bikeSchema } from "./schemas/bike";
 
@@ -41,7 +42,9 @@ export const pendingIdentificationSchema = z.object({
   version: z.literal(1),
   /** True when /api/identify answered in demo mode (no Nebius key): results are simulated. */
   demo: z.boolean(),
-  identifications: z.array(identificationSchema),
+  identifications: z.array(mergedIdentificationSchema),
+  /** Photos already spent in the onboarding loop (whole + close-ups), for the cap. */
+  photoCount: z.number().int().min(0).optional(),
   photoDataUrl: jpegDataUrlSchema.optional(),
 });
 export type PendingIdentification = z.infer<typeof pendingIdentificationSchema>;

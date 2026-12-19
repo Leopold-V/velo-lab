@@ -88,3 +88,24 @@ export const DEMO_IDENTIFICATIONS: Identification[] = [
     position: { x: 0.51, y: 0.76 },
   },
 ];
+
+/**
+ * Simulated close-up reading for demo mode: the targeted part, read surely this time.
+ * The cassette range — unreadable on the whole-bike shot — resolves to 10-30.
+ */
+export function demoCloseUpIdentification(slot: Identification["slot"]): Identification[] {
+  const base = DEMO_IDENTIFICATIONS.find((item) => item.slot === slot);
+  if (!base) return [];
+  if (slot === "cassette") {
+    return [
+      {
+        ...base,
+        model: "Force XG-1270 10-30",
+        confidence: "high",
+        evidence: "'10-30' read on the largest cog, close-up (simulated)",
+        position: null,
+      },
+    ];
+  }
+  return [{ ...base, confidence: "high", position: null }];
+}

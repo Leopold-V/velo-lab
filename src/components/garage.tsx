@@ -302,9 +302,11 @@ export function Garage({ catalog }: GarageProps) {
                           slotLabel={t(SLOT_LABEL_KEYS[slot])}
                           component={resolved.kind === "component" ? resolved.component : undefined}
                           unknownLabel={
-                            part && "unknown" in part
-                              ? (part.label ?? t("part.unknown"))
-                              : undefined
+                            part && "manual" in part
+                              ? `${part.brand} ${part.model} · ${t("part.manualBadge")}`
+                              : part && "unknown" in part
+                                ? (part.label ?? t("part.unknown"))
+                                : undefined
                           }
                           active={slot === activeSlot}
                           onSelect={() => selectSlot(slot)}

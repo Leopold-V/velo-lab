@@ -37,7 +37,8 @@ export function computeBikeTotals(bike: Bike, catalog: Catalog): BikeTotals {
   for (const slot of SLOTS) {
     const resolved = resolvePart(bike, catalog, slot);
     if (resolved.kind === "absent") continue;
-    if (resolved.kind === "unknown") {
+    // Manual parts have no known weight: excluded from totals, never estimated.
+    if (resolved.kind === "unknown" || resolved.kind === "manual") {
       unidentifiedSlots.push(slot);
       continue;
     }

@@ -41,14 +41,16 @@ export interface PromptImageDescription {
   /** 1-based position of the image in the message. */
   index: number;
   kind: "wholeBike" | "closeUp";
+  /** What the close-up shows, e.g. "the cassette"; whole-bike photos omit it. */
+  focus?: string;
 }
 
 /** Text sent with the images, telling the model what each photo shows. */
 export function buildIdentifyUserText(images: readonly PromptImageDescription[]): string {
-  const lines = images.map(({ index, kind }) =>
+  const lines = images.map(({ index, kind, focus }) =>
     kind === "wholeBike"
       ? `Photo ${index}: the whole bike, drive side.`
-      : `Photo ${index}: a close-up of one or more components.`,
+      : `Photo ${index}: a close-up of ${focus ?? "one or more components"}. Read its markings carefully; position must be null for parts only seen here.`,
   );
   return [
     "Identify the components of this road bike.",
