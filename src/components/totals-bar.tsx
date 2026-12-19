@@ -1,57 +1,90 @@
 "use client";
 
-import { formatGramDelta, formatKg } from "@/domain/format";
+import { formatEur, formatKg } from "@/domain/format";
 
 interface TotalsBarProps {
-  /** Weight of identified parts, grams. */
   currentGrams: number;
-  /** Preview weight after the selected swap; null when no preview. */
   previewGrams: number | null;
-  onApply: () => void;
-  onReset: () => void;
+  /** Candidate list price; null when the catalog has none (shown as —). */
+  swapCostEur: number | null;
+  /** Sum of known list prices on the bike; partial when some parts are unpriced. */
+  valueEur: number;
+  previewValueEur: number | null;
+  valueIsPartial: boolean;
+  /** True when a part is selected (mobile hint otherwise, mockup p.4). */
+  hasSelection: boolean;
 }
 
-/** Pinned totals bar: current weight, or before → after while previewing a swap. */
-export function TotalsBar({ currentGrams, previewGrams, onApply, onReset }: TotalsBarProps) {
-  const previewing = previewGrams !== null;
+function Stat({
+  label,
+  children,
+  className = "",
+}: {
+  label: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-20 bg-invert-surface text-on-invert">
-      <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:px-10">
-        <div className="min-w-0 flex-1">
-          <p className="font-mono text-xs uppercase tracking-[0.12em] text-on-invert-muted">
-            {previewing ? "Preview · not saved" : "Identified parts"}
-          </p>
-          <p className="font-mono text-[22px] leading-tight">
-            {formatKg(currentGrams)}
-            {previewing ? (
-              <>
-                <span className="text-on-invert-muted"> → </span>
-                <span className="text-on-invert-signal">{formatKg(previewGrams)}</span>
-                <span className="ml-2 text-sm text-on-invert-muted">
-                  {formatGramDelta(previewGrams - currentGrams)}
-                </span>
-              </>
-            ) : null}
-          </p>
-        </div>
-        {previewing ? (
-          <>
-            <button
-              type="button"
-              onClick={onReset}
-              className="h-12 rounded-md border border-on-invert-muted px-4 font-semibold text-on-invert"
-            >
-              Reset
-            </button>
-            <button
-              type="button"
-              onClick={onApply}
-              className="h-12 rounded-md bg-on-invert px-4 font-semibold text-invert-surface"
-            >
-              Apply swap
-            </button>
-          </>
-        ) : null}
+    <div className={className}>
+      <p className="text-xs text-on-invert-muted">{label}</p>
+      <p className="font-mono text-[22px] leading-tight">{children}</p>
+    </div>
+  );
+}
+
+function Arrow({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <span className="text-sm text-on-invert-muted"> → </span>
+      <span className="text-base text-on-invert-signal">{children}</span>
+    </>
+  );
+}
+
+/** Full-width black totals bar (mockup): weight, swap cost, bike value, preview state. */
+export function TotalsBar({
+  currentGrams,
+  previewGrams,
+  swapCostEur,
+  valueEur,
+  previewValueEur,
+  valueIsPartial,
+  hasSelection,
+}: TotalsBarProps) {
+  const previewing = previewGrams !== null;
+  const valueSuffix = valueIsPartial ? "+" : "";
+  return (
+    <div className="sticky bottom-0 z-20 shrink-0 bg-invert-surface text-on-invert lg:static">
+      <div className="flex h-16 w-full items-center gap-6 px-4 sm:gap-10 sm:px-10">
+        <Stat label="Total weight">
+          {formatKg(currentGrams)}
+          {previewing ? <Arrow>{formatKg(previewGrams)}</Arrow> : null}
+        </Stat>
+        <Stat label="Swap cost" className={previewing ? "" : "hidden sm:block"}>
+          {previewing ? (swapCostEur !== null ? formatEur(swapCostEur) : "—") : "—"}
+        </Stat>
+        <Stat label="Bike value">
+          {formatEur(valueEur)}
+          {valueSuffix}
+          {previewing && previewValueEur !== null ? (
+            <Arrow>
+              {formatEur(previewValueEur)}
+              {valueSuffix}
+            </Arrow>
+          ) : null}
+        </Stat>
+        <p className="ml-auto text-right text-sm text-on-invert-muted">
+          {previewing ? (
+            "Preview · not saved"
+          ) : hasSelection ? (
+            "Pick an alternative"
+          ) : (
+            <>
+              Tap a part
+              <span className="block sm:inline"> to compare</span>
+            </>
+          )}
+        </p>
       </div>
     </div>
   );

@@ -4,7 +4,6 @@ import { formatGrams } from "@/domain/format";
 import type { Component } from "@/domain/schemas";
 
 interface PartRowProps {
-  index: number;
   slotLabel: string;
   component: Component | undefined;
   unknownLabel?: string;
@@ -12,48 +11,30 @@ interface PartRowProps {
   onSelect: () => void;
 }
 
-/** One identified (or unknown) part in the garage list; mirrors the stage markers. */
-export function PartRow({
-  index,
-  slotLabel,
-  component,
-  unknownLabel,
-  active,
-  onSelect,
-}: PartRowProps) {
+/** One part line under the stage (mockup): brand muted + model left, weight mono right. */
+export function PartRow({ slotLabel, component, unknownLabel, active, onSelect }: PartRowProps) {
   return (
-    <li className="border-b border-line last:border-b-0">
+    <li className="border-b border-line">
       <button
         type="button"
         aria-pressed={active}
+        aria-label={`${slotLabel}: ${component ? `${component.brand} ${component.model}` : (unknownLabel ?? "Unknown")}`}
         onClick={onSelect}
-        className="flex min-h-11 w-full items-center gap-3 py-2.5 text-left"
+        className="flex min-h-11 w-full items-baseline justify-between gap-3 py-2.5 text-left lg:min-h-7 lg:py-1 lg:text-[13px] lg:leading-5"
       >
+        <span className={`min-w-0 truncate ${active ? "font-semibold text-signal-ink" : ""}`}>
+          {component ? (
+            <>
+              <span className={active ? "" : "text-ink-muted"}>{component.brand} </span>
+              <span className={active ? "" : "text-ink"}>{component.model}</span>
+            </>
+          ) : (
+            <span className="text-ink-muted">{unknownLabel ?? "Unknown"}</span>
+          )}
+        </span>
         <span
-          aria-hidden="true"
-          className={
-            active
-              ? "flex h-6 w-6 shrink-0 items-center justify-center rounded-pill bg-signal font-mono text-xs font-semibold text-on-invert"
-              : "flex h-6 w-6 shrink-0 items-center justify-center rounded-pill border border-line font-mono text-xs text-ink-muted"
-          }
+          className={`shrink-0 font-mono text-sm ${active ? "font-semibold text-signal-ink" : "text-ink"}`}
         >
-          {index}
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block text-sm text-ink-muted">
-            {component ? component.brand : slotLabel}
-          </span>
-          <span
-            className={
-              active
-                ? "block truncate font-semibold text-signal-ink"
-                : "block truncate font-semibold text-ink"
-            }
-          >
-            {component ? component.model : (unknownLabel ?? "Unknown")}
-          </span>
-        </span>
-        <span className="shrink-0 text-right font-mono text-sm text-ink">
           {component ? formatGrams(component.weightGrams) : "— g"}
         </span>
       </button>
