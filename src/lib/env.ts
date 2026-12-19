@@ -1,0 +1,41 @@
+import { z } from "zod";
+
+/**
+ * Server-side environment variables, validated once.
+ * Never import this file from a client component: it holds secrets.
+ */
+const serverEnvSchema = z.object({
+  NEBIUS_API_KEY: z
+    .string({ error: "NEBIUS_API_KEY is missing" })
+    .min(1, "NEBIUS_API_KEY is missing"),
+  NEBIUS_BASE_URL: z.url().default("https://api.tokenfactory.nebius.com/v1/"),
+  NEBIUS_VISION_MODEL: z
+    .string({ error: "NEBIUS_VISION_MODEL is missing" })
+    .min(1, "NEBIUS_VISION_MODEL is missing"),
+  NEBIUS_TEXT_MODEL: z
+    .string({ error: "NEBIUS_TEXT_MODEL is missing" })
+    .min(1, "NEBIUS_TEXT_MODEL is missing"),
+});
+
+export type ServerEnv = z.infer<typeof serverEnvSchema>;
+
+export function parseServerEnv(source: Record<string, string | undefined>): ServerEnv {
+  // Treat empty strings (e.g. "NEBIUS_API_KEY=" in .env) as missing.
+  const cleaned = Object.fromEntries(
+    Object.entries(source).filter(([, value]) => value !== undefined && value !== ""),
+  );
+  const result = serverEnvSchema.safeParse(cleaned);
+  if (!result.success) {
+    const problems = result.error.issues.map((issue) => `- ${issue.message}`).join("\n");
+    throw new Error(`Invalid server environment:\n${problems}\nSee .env.example.`);
+  }
+  return result.data;
+}
+
+let cached: ServerEnv | undefined;
+
+/** Lazily read and validate process.env (so builds don't fail without secrets). */
+export function getServerEnv(): ServerEnv {
+  cached ??= parseServerEnv(process.env);
+  return cached;
+}
