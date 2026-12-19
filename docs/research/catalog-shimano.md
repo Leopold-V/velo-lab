@@ -1,0 +1,53 @@
+# Catalog research — Shimano road drivetrain
+
+> Researched 2026-12-19 by a research agent. Data: `data/catalog/drivetrain-shimano.json` (43 entries).
+> Each entry's own `sources` hold the exact URL and what it backs; this note records the method,
+> what was left out, and what to double-check.
+
+## Method
+
+- Every weight was read from Shimano's own spec tables on productinfo.shimano.com (opened in a
+  browser; each table has an "Average weight (g)" row). Each entry's source URL is that table page.
+  Some entries add a bike.shimano.com page for the speed count or the freehub statement.
+- No retailer data. **No `msrpEur`**: Shimano's EU pages show no RRP, and currencies are not converted.
+
+## Coverage
+
+- 12-speed: Dura-Ace R9250 / R9200, Ultegra R8150 / R8100, 105 R7150 (Di2) and R7120 / R7100
+  (mechanical): rear and front derailleurs, Di2 hydraulic levers (pairs), disc calipers (pairs),
+  cranksets (170 mm), chains CN-M9100/M8100/M7100, cassettes R9200 11-30/11-34, R8101 11-30/11-34,
+  R7101 11-34, HG710-12 11-36.
+- 11-speed: 105 R7000 and Ultegra R8000 (rim brake): RD SS/GS, FD, cassettes 11-28/11-32, chains
+  HG601/HG701, levers (pairs), R7000 calipers (pair), FC-R7000.
+
+## Left out
+
+- FC-R8000 crankset and BR-R8000 rim calipers: no longer in Shimano's current tables, so no weight.
+- Original CS-R8100-12 / CS-R7100-12: Shimano now lists only CS-R8101-12 / CS-R7101-12, so those
+  codes are used. Photos may show "R8100"/"R7100" engraved → add aliases in catalog matching.
+- There is no "105 11-36" code: the 11-36 is CS-HG710-12, listed by Shimano under the 105 R7100 group.
+
+## To double-check
+
+1. Disc caliper pairs are single caliper ×2 (Shimano gives one average weight per caliper, 97/123/123 g).
+2. Rim lever pairs (ST-R7000, ST-R8000) are left + right summed (251+249, 220+218 g). ST-R7120 and
+   the Di2 levers are stated "/pair" by Shimano. Unknown whether hydraulic hoses are included.
+3. Crank weights are for 170 mm (the only length Shimano weighs); `crankLengthMm` is 170.
+4. `rotorMount` omitted on disc brakes: recommended rotors all look Center Lock, but the page never says so.
+5. Chains are named by code only (the chain table doesn't link them to a road group).
+6. Front derailleurs are braze-on (-F) versions; band-clamp versions weigh more (R7000-B / R7100-B
+   111 g, R8000-B 106 g).
+
+## Finding: 12-speed road cassettes and freehubs
+
+- Spec table: CS-R9200-12, CS-R8101-12, CS-R7101-12, CS-HG710-12 are ticked "HG spline L2 (ROAD
+  12-speed dedicated)", not "HG spline L (ROAD 12/11-speed)".
+- Product pages: CS-R8101-12, CS-R7101-12, CS-HG710-12 each say "Compatible with new 12-speed and
+  road 11-speed FREEHUB body"; CS-R7101 also "compatible with both SHIMANO 11-speed and 12-speed
+  FREEHUB bodies".
+- Shimano's freehub guide: Dura-Ace 12s cassettes are backwards compatible with HG freehubs that
+  accept 11/12s; the HG L2 freehub body accepts Dura-Ace 12s cassettes only.
+- **Modelled:** all 12s road cassettes use mount `"shimano-hg-11"` (the L2 listing is quoted in each
+  source note). A wheel with an HG-L2 body should list `["shimano-hg-l2-12"]` and accepts DA 12s only;
+  an L2 wheel with an Ultegra/105 12s cassette should be treated as "unknown".
+- No spacer listed for 12s road cassettes; 11s CS-HG800/HG700 need a 1.85 mm spacer on HG L freehubs.
