@@ -277,6 +277,11 @@ Details of the MVP rules:
 - Refresh manually or on a schedule (GitHub Actions cron) before demos. Not fetched on every page
   view.
 - Every offer shows its retrieval date. Prices are indicative; the retailer page is authoritative.
+- **Swap cost (decision, 2026-12-19):** until price offers exist, swap cost and bike value use the
+  manufacturer's list price (`msrpEur`), labelled "list price" in the UI. From week 9, swap cost
+  uses the best current offer (lowest price + shipping when known) and falls back to the list
+  price when no offer is found; the UI always says which one it shows and, for an offer, the
+  retailer and date (e.g. "€1,099 at Bike24 · 3 days ago").
 
 ## 11. Non-functional requirements
 

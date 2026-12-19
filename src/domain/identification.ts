@@ -1,28 +1,9 @@
 import { z } from "zod";
 
-/**
- * Component slots of a road bike (docs/SPEC.md §7).
- * TODO: import Slot from src/domain/schemas once feat/domain-model is merged.
- */
-export const SLOTS = [
-  "wheelset",
-  "tires",
-  "cassette",
-  "chain",
-  "crankset",
-  "rearDerailleur",
-  "frontDerailleur",
-  "shifters",
-  "brakes",
-  "handlebar",
-  "stem",
-  "seatpost",
-  "saddle",
-  "pedals",
-] as const;
+import { slotSchema } from "@/domain/schemas/slot";
 
-export const slotSchema = z.enum(SLOTS);
-export type Slot = z.infer<typeof slotSchema>;
+/** Slots come from the shared domain schema (docs/SPEC.md §7). Re-exported for existing importers. */
+export { SLOTS, slotSchema, type Slot } from "@/domain/schemas/slot";
 
 export const confidenceSchema = z.enum(["high", "medium", "low"]);
 export type Confidence = z.infer<typeof confidenceSchema>;
