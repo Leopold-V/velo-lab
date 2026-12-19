@@ -2,9 +2,8 @@ import type { Bike } from "@/domain/schemas";
 
 /**
  * Demo garage bike shown until photo onboarding lands (SPEC §6.2): a realistic SRAM Force AXS
- * build assembled only from catalog entries. Shifters and brakes stay unknown: SRAM sells them as
- * combined shift-brake systems and the catalog has no separate entries yet (docs/HANDOFF.md §5),
- * so they are excluded from totals rather than guessed.
+ * build assembled only from catalog entries. SRAM sells levers and calipers as one HRD shift-brake
+ * system, so the shifters slot holds that system and the brakes resolve to "included" (SPEC §7).
  */
 export const DEMO_BIKE: Bike = {
   id: "demo-force-axs",
@@ -23,7 +22,7 @@ export const DEMO_BIKE: Bike = {
     crankset: { componentId: "sram-force-e1-crankset-48-35-172-5" },
     rearDerailleur: { componentId: "sram-force-axs-e1-rd" },
     frontDerailleur: { componentId: "sram-force-axs-e1-fd" },
-    shifters: { unknown: true, label: "SRAM AXS shift-brake levers" },
+    shifters: { componentId: "sram-force-axs-e1-hrd-shift-brake-system" },
     brakes: { unknown: true, label: "SRAM hydraulic disc calipers" },
     handlebar: { componentId: "ritchey-comp-streem-42" },
     stem: { componentId: "ritchey-wcs-c220-84d-100" },
