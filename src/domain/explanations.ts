@@ -222,6 +222,8 @@ interface Context {
   slot: Slot;
   part<S extends Slot>(target: S): ComponentOf<S> | undefined;
   isIdentified(target: Slot): boolean;
+  /** True when the bike records its own rotors: the rotor-mount rule then doesn't need the brakes. */
+  rotorsKnown: boolean;
   frame: Bike["constraints"];
 }
 
@@ -234,8 +236,12 @@ function makeContext({ bike, catalog, slot, candidate }: ExplainSwapInput): Cont
       return resolved.kind === "component" ? resolved.component : undefined;
     },
     isIdentified(target) {
-      return target === slot || resolvePart(bike, catalog, target).kind === "component";
+      if (target === slot) return true;
+      const kind = resolvePart(bike, catalog, target).kind;
+      // Brakes included in an identified shift-brake system are known through that system.
+      return kind === "component" || kind === "included";
     },
+    rotorsKnown: bike.rotorMount !== undefined,
     frame: bike.constraints,
   };
 }
@@ -509,8 +515,11 @@ function groupUnknowns(results: readonly SwapRuleResult[], ctx: Context): Positi
     const topic = CODE_EXPLANATIONS[code].topic;
     if (topic === undefined) return;
     const other = counterpartOf(result, ctx.slot);
+    const counterpartKnown =
+      other !== "frame" &&
+      (ctx.isIdentified(other) || (result.rule === "rotor-mount" && ctx.rotorsKnown));
     const groupKey =
-      other === "frame" ? "frame" : ctx.isIdentified(other) ? "data" : `unidentified:${other}`;
+      other === "frame" ? "frame" : counterpartKnown ? "data" : `unidentified:${other}`;
     let group = groups.get(groupKey);
     if (group === undefined) {
       const item: ExplanationItem =

@@ -150,6 +150,31 @@ describe("explanation coverage", () => {
 });
 
 describe("explainSwap", () => {
+  it("blames missing catalog data, not the brakes, when the bike's own rotors are known", () => {
+    const specsWithoutRotors = { ...fakeWheelsetDisc.specs, rotorMount: undefined };
+    const wheel = {
+      ...fakeWheelsetDisc,
+      id: "testbrand-wheel-no-rotor-data",
+      specs: specsWithoutRotors,
+    };
+    const bike = {
+      ...fakeBike,
+      rotorMount: "centerlock" as const,
+      parts: { ...fakeBike.parts, brakes: { unknown: true as const } },
+    };
+    const catalog = [...fakeCatalog, wheel];
+    const check = checkSwap(bike, catalog, "wheelset", wheel);
+    const keys = explainSwap({
+      bike,
+      catalog,
+      slot: "wheelset",
+      candidate: wheel,
+      check,
+    }).items.map((item) => item.key);
+    expect(keys).not.toContain("explain.unknown.unidentified");
+    expect(keys).toContain("explain.unknown.data");
+  });
+
   it("explains a clean wheel swap like a mechanic: what carries over, in one sentence", () => {
     const explanation = explain(fakeBike, "wheelset", fakeWheelsetDisc);
     expect(explanation.status).toBe("ok");

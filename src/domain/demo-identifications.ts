@@ -1,4 +1,4 @@
-import type { Identification } from "./identification";
+import type { Identification, RotorObservation } from "./identification";
 
 /**
  * Simulated VLM output on the demo SRAM Force AXS bike, used by /api/identify demo mode
@@ -103,6 +103,13 @@ export const DEMO_IDENTIFICATIONS: Identification[] = [
  * Simulated close-up reading for demo mode: the targeted part, read surely this time.
  * The cassette range — unreadable on the whole-bike shot — resolves to 10-30.
  */
+/** Simulated rotor observation on the demo bike (Center Lock, like the Zipp 303 S hubs). */
+export const DEMO_ROTOR_OBSERVATION: RotorObservation = {
+  mount: "centerlock",
+  confidence: "medium",
+  evidence: "Splined lockring visible at the centre of the front rotor",
+};
+
 export function demoCloseUpIdentification(slot: Identification["slot"]): Identification[] {
   const base = DEMO_IDENTIFICATIONS.find((item) => item.slot === slot);
   if (!base) return [];

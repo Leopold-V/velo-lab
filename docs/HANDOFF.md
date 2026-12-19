@@ -123,6 +123,10 @@ depends on it: eval, marker-position accuracy, `/api/explain`) is missing, pendi
 - ~~Combined shifter + brake units~~ — done (#21, owner's decision): system in `shifters` with
   `integratedBrakes`, brakes "included". SRAM Red E1 system still missing (no trustworthy weight).
 - ~~Shimano HG L2 freehub~~ — done (#20).
+- **Rotors on the bike (owner's choice, 2026-12-19):** `Bike.rotorMount` (Center Lock / 6-bolt),
+  read from the photo by the VLM (`rotorMount` in the identify response), confirmed on the review
+  screen, shown as a garage chip; the rotor-mount rule uses it before the brakes' specified rotors.
+  Demo bike: Center Lock. Not yet editable from the garage (only at review).
 - **Catalog gaps that weaken explanations:** several Shimano brakes have no `rotorMount` and several
   wheels no `recommendedTireWidthMm`, so swaps often say "le catalogue ne précise pas…". Fill them
   from the cited sources (never guess) to unlock the full "cassette et disques se remontent" line.

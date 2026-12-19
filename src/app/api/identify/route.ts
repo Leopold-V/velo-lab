@@ -1,4 +1,9 @@
-import { DEMO_IDENTIFICATIONS, demoCloseUpIdentification } from "@/domain/demo-identifications";
+import {
+  DEMO_IDENTIFICATIONS,
+  DEMO_ROTOR_OBSERVATION,
+  demoCloseUpIdentification,
+} from "@/domain/demo-identifications";
+import type { RotorObservation } from "@/domain/identification";
 import {
   decodeJpegDataUrl,
   identifyRequestSchema,
@@ -9,6 +14,7 @@ import {
   mergeIdentifications,
   type IdentificationGroup,
   type PhotoKind,
+  mergeRotorObservations,
 } from "@/domain/merge-identifications";
 import { createTokenFactoryClient } from "@/lib/ai/client";
 import { identifyComponents } from "@/lib/ai/identify";
@@ -85,13 +91,20 @@ export async function POST(request: Request): Promise<Response> {
             : [],
     }));
     return Response.json(
-      identifyResponseSchema.parse({ demo: true, identifications: mergeIdentifications(groups) }),
+      identifyResponseSchema.parse({
+        demo: true,
+        identifications: mergeIdentifications(groups),
+        rotorMount: photos.some((photo) => photo.kind === "whole")
+          ? DEMO_ROTOR_OBSERVATION
+          : undefined,
+      }),
     );
   }
 
   try {
     const client = createTokenFactoryClient(visionEnv);
     const groups: IdentificationGroup[] = [];
+    const rotorObservations: (RotorObservation | undefined)[] = [];
     for (const [photoIndex, photo] of decoded.entries()) {
       // bytes checked non-null above; the guard keeps TypeScript honest without assertions.
       if (!photo.bytes) continue;
@@ -119,9 +132,14 @@ export async function POST(request: Request): Promise<Response> {
         );
       }
       groups.push({ kind: photo.kind, photoIndex, identifications: result.identifications });
+      rotorObservations.push(result.rotorMount);
     }
     return Response.json(
-      identifyResponseSchema.parse({ demo: false, identifications: mergeIdentifications(groups) }),
+      identifyResponseSchema.parse({
+        demo: false,
+        identifications: mergeIdentifications(groups),
+        rotorMount: mergeRotorObservations(rotorObservations),
+      }),
     );
   } catch {
     return Response.json(

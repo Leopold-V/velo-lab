@@ -1,6 +1,11 @@
 import { z } from "zod";
 
-import { identificationSchema, type Confidence, type Identification } from "./identification";
+import {
+  identificationSchema,
+  type Confidence,
+  type Identification,
+  type RotorObservation,
+} from "./identification";
 import type { Slot } from "./schemas/slot";
 
 /**
@@ -166,4 +171,23 @@ export function closeUpRequests(reviewed: readonly ReviewedPart[]): CloseUpReque
     }
   }
   return requests;
+}
+
+/**
+ * Merge the rotor observations of every photo: the most confident known mount wins; equally
+ * confident photos that disagree give an honest "unknown" rather than a guess.
+ */
+export function mergeRotorObservations(
+  observations: readonly (RotorObservation | undefined)[],
+): RotorObservation | undefined {
+  const present = observations.filter((o): o is RotorObservation => o !== undefined);
+  if (present.length === 0) return undefined;
+  const known = present.filter((o) => o.mount !== null);
+  if (known.length === 0) return present[0];
+  const best = Math.max(...known.map((o) => CONFIDENCE_RANK[o.confidence]));
+  const top = known.filter((o) => CONFIDENCE_RANK[o.confidence] === best);
+  if (new Set(top.map((o) => o.mount)).size > 1) {
+    return { mount: null, confidence: "low", evidence: "Photos disagree on the rotor mount." };
+  }
+  return top[0];
 }

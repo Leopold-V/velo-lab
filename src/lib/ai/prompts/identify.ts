@@ -23,7 +23,12 @@ The JSON must have exactly this shape:
       "position": { "x": number, "y": number } or null,
       "evidence": string
     }
-  ]
+  ],
+  "rotorMount": {
+    "mount": "centerlock" or "6-bolt" or null,
+    "confidence": "high" or "medium" or "low",
+    "evidence": string
+  }
 }
 
 Rules:
@@ -34,6 +39,7 @@ Rules:
 - "speeds" is the number of rear speeds, only for drivetrain parts (cassette, chain, crankset, rearDerailleur, frontDerailleur, shifters) and only if you can tell from markings or by counting cogs. Otherwise null.
 - Never guess. If you cannot read or clearly recognise a value, set it to null and lower the confidence. Use "high" only when a marking or an unmistakable design confirms it, "medium" when you recognise the design without a readable marking, "low" otherwise.
 - "position" is the centre of the part on the whole-bike photo, as fractions of the image width (x, 0 = left edge, 1 = right edge) and height (y, 0 = top edge, 1 = bottom edge). Locate the actual part in this photo, whatever the framing or angle: e.g. the cassette is at the centre of the rear wheel, the saddle near the top. Use null only if the part is visible only in a close-up or you cannot locate it on the whole-bike photo. Never output percentages.
+- "rotorMount" describes the disc brake rotors, which are not a slot: "centerlock" when the rotor is held by a splined lockring at the centre of the hub, "6-bolt" when six bolts fix it around the hub. Use null when you cannot see the rotor fixing clearly or the bike has rim brakes. Same confidence rules as above.
 - Never give weights, prices or other specifications.
 - "evidence" says briefly what you saw and in which photo (e.g. "'ULTEGRA' printed on the crank arm, photo 1").`;
 
