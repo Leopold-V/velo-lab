@@ -27,7 +27,7 @@ function Stat({
 }) {
   return (
     <div className={className}>
-      <p className="text-xs text-on-invert-muted">{label}</p>
+      <p className="whitespace-nowrap text-xs text-on-invert-muted">{label}</p>
       <p className="whitespace-nowrap font-mono text-[22px] leading-tight">{children}</p>
     </div>
   );
@@ -56,7 +56,7 @@ export function TotalsBar({
   const previewing = previewGrams !== null;
   const valueSuffix = valueIsPartial ? "+" : "";
   return (
-    <div className="sticky bottom-0 z-20 shrink-0 bg-invert-surface text-on-invert lg:static">
+    <div className="sticky bottom-0 z-40 shrink-0 bg-invert-surface text-on-invert lg:static">
       <div className="flex h-16 w-full items-center gap-6 px-4 sm:gap-10 sm:px-10">
         <Stat label={t("totals.weight")}>
           {formatKg(currentGrams, locale)}
@@ -65,7 +65,8 @@ export function TotalsBar({
         <Stat label={t("totals.swapCost")} className={previewing ? "" : "hidden sm:block"}>
           {previewing ? (swapCostEur !== null ? formatEur(swapCostEur, locale) : "—") : "—"}
         </Stat>
-        <Stat label={t("totals.bikeValue")}>
+        {/* While previewing on a phone, weight → preview + swap cost is all that fits (mockup). */}
+        <Stat label={t("totals.bikeValue")} className={previewing ? "hidden sm:block" : ""}>
           {formatEur(valueEur, locale)}
           {valueSuffix}
           {previewing && previewValueEur !== null ? (
@@ -75,7 +76,9 @@ export function TotalsBar({
             </Arrow>
           ) : null}
         </Stat>
-        <p className="ml-auto text-right text-sm text-on-invert-muted">
+        <p
+          className={`ml-auto text-right text-sm text-on-invert-muted ${previewing ? "hidden sm:block" : ""}`}
+        >
           {previewing
             ? t("totals.preview")
             : hasSelection
