@@ -15,6 +15,7 @@ export const DEMO_IDENTIFICATIONS: Identification[] = [
     speeds: 12,
     confidence: "high",
     evidence: "'FORCE' text on derailleur body",
+    position: { x: 0.29, y: 0.74 },
   },
   {
     slot: "wheelset",
@@ -24,6 +25,7 @@ export const DEMO_IDENTIFICATIONS: Identification[] = [
     speeds: null,
     confidence: "high",
     evidence: "'303 S' decal on rim",
+    position: { x: 0.26, y: 0.66 },
   },
   {
     slot: "tires",
@@ -33,6 +35,7 @@ export const DEMO_IDENTIFICATIONS: Identification[] = [
     speeds: null,
     confidence: "medium",
     evidence: "sidewall text partly hidden by the fork",
+    position: { x: 0.74, y: 0.6 },
   },
   {
     slot: "cassette",
@@ -42,6 +45,7 @@ export const DEMO_IDENTIFICATIONS: Identification[] = [
     speeds: 12,
     confidence: "low",
     evidence: "range markings not readable at this angle",
+    position: { x: 0.255, y: 0.66 },
   },
   {
     slot: "crankset",
@@ -51,6 +55,7 @@ export const DEMO_IDENTIFICATIONS: Identification[] = [
     speeds: 12,
     confidence: "high",
     evidence: "'48/35' printed on chainring",
+    position: { x: 0.46, y: 0.66 },
   },
   {
     slot: "saddle",
@@ -60,6 +65,7 @@ export const DEMO_IDENTIFICATIONS: Identification[] = [
     speeds: null,
     confidence: "high",
     evidence: "'VENTO ARGO' on saddle side",
+    position: { x: 0.4, y: 0.23 },
   },
   {
     slot: "handlebar",
@@ -69,6 +75,7 @@ export const DEMO_IDENTIFICATIONS: Identification[] = [
     speeds: null,
     confidence: "medium",
     evidence: "'COMP STREEM' near the stem clamp",
+    position: { x: 0.76, y: 0.3 },
   },
   {
     slot: "pedals",
@@ -78,5 +85,6 @@ export const DEMO_IDENTIFICATIONS: Identification[] = [
     speeds: null,
     confidence: "high",
     evidence: "'PD-R7000' engraved on pedal body",
+    position: { x: 0.51, y: 0.76 },
   },
 ];

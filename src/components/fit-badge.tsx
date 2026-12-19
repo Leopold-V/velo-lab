@@ -1,35 +1,40 @@
-import type { CompatibilityStatus } from "@/domain/compatibility/types";
+"use client";
 
-const REASON_LABELS: Record<string, string> = {
-  "speeds-mismatch": "different speed count",
-  "freehub-unsupported": "cassette mount not supported by this freehub",
-  "freehub-swap-needed": "needs a different freehub body",
-  "freehub-unknown": "freehub fit not confirmed",
-  "cassette-exceeds-derailleur-capacity": "largest cog exceeds the derailleur capacity",
-  "cassette-capacity-unknown": "derailleur capacity not confirmed",
-  "shifting-mismatch": "different shifting system",
-  "shifting-unknown": "shifting system not confirmed",
-  "brake-type-mismatch": "brake type does not match the frame",
-  "brake-type-unknown": "brake type not confirmed",
-  "rotor-mount-adapter-needed": "needs a rotor adapter",
-  "rotor-mount-rotors-needed": "needs new rotors",
-  "rotor-mount-unknown": "rotor mount not confirmed",
-  "front-axle-mismatch": "front axle does not match the fork",
-  "rear-axle-mismatch": "rear axle does not match the frame",
-  "front-axle-unknown": "front axle not confirmed",
-  "rear-axle-unknown": "rear axle not confirmed",
-  "tire-too-wide-for-frame": "wider than the frame clears",
-  "tire-clearance-unknown": "frame clearance not confirmed",
-  "hookless-needs-tubeless-tire": "hookless rim needs a tubeless tire",
-  "tire-too-narrow-for-hookless-rim": "too narrow for this hookless rim",
-  "tire-narrower-than-recommended": "narrower than the rim maker recommends",
-  "tire-wider-than-recommended": "wider than the rim maker recommends",
-  "tire-rim-unknown": "tire and rim fit not confirmed",
-  "tire-rim-range-unknown": "rim tire range not confirmed",
-  "tire-tubeless-unknown": "tubeless fit not confirmed",
-  "rim-hookless-unknown": "hookless fit not confirmed",
-  "speeds-unknown": "speed count not confirmed",
-};
+import type { CompatibilityStatus } from "@/domain/compatibility/types";
+import { useI18n, type MessageKey } from "@/lib/i18n";
+
+const REASON_KEYS: Record<string, MessageKey> = Object.fromEntries(
+  [
+    "speeds-mismatch",
+    "freehub-unsupported",
+    "freehub-swap-needed",
+    "freehub-unknown",
+    "cassette-exceeds-derailleur-capacity",
+    "cassette-capacity-unknown",
+    "shifting-mismatch",
+    "shifting-unknown",
+    "brake-type-mismatch",
+    "brake-type-unknown",
+    "rotor-mount-adapter-needed",
+    "rotor-mount-rotors-needed",
+    "rotor-mount-unknown",
+    "front-axle-mismatch",
+    "rear-axle-mismatch",
+    "front-axle-unknown",
+    "rear-axle-unknown",
+    "tire-too-wide-for-frame",
+    "tire-clearance-unknown",
+    "hookless-needs-tubeless-tire",
+    "tire-too-narrow-for-hookless-rim",
+    "tire-narrower-than-recommended",
+    "tire-wider-than-recommended",
+    "tire-rim-unknown",
+    "tire-rim-range-unknown",
+    "tire-tubeless-unknown",
+    "rim-hookless-unknown",
+    "speeds-unknown",
+  ].map((code) => [code, `reason.${code}` as MessageKey]),
+);
 
 interface FitBadgeProps {
   status: CompatibilityStatus;
@@ -41,22 +46,24 @@ interface FitBadgeProps {
 
 /** Compatibility status: icon + words + colour, from the domain rules only. */
 export function FitBadge({ status, codes, suffix }: FitBadgeProps) {
-  const reason = codes.map((code) => REASON_LABELS[code]).find((label) => label !== undefined);
+  const { t } = useI18n();
+  const reasonKey = codes.map((code) => REASON_KEYS[code]).find((key) => key !== undefined);
+  const reason = reasonKey ? t(reasonKey) : undefined;
   const config = {
-    ok: { icon: "✓", text: "Fits your bike", className: "text-positive" },
+    ok: { icon: "✓", text: t("fit.ok"), className: "text-positive" },
     warning: {
       icon: "⚠",
-      text: reason ? `Fits, but ${reason}` : "Fits with a caveat",
+      text: reason ? t("fit.warning", { reason }) : t("fit.warningPlain"),
       className: "text-warning",
     },
     unknown: {
       icon: "?",
-      text: reason ? `Not confirmed · ${reason}` : "Fit not confirmed",
+      text: reason ? t("fit.unknown", { reason }) : t("fit.unknownPlain"),
       className: "text-warning",
     },
     incompatible: {
       icon: "✕",
-      text: reason ? `Doesn't fit · ${reason}` : "Doesn't fit",
+      text: reason ? t("fit.incompatible", { reason }) : t("fit.incompatiblePlain"),
       className: "text-negative",
     },
   }[status];

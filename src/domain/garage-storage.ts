@@ -1,6 +1,7 @@
 import { z } from "zod";
 
-import { identificationSchema } from "./identification";
+import { identificationSchema, partPositionSchema } from "./identification";
+import { slotSchema } from "./schemas/slot";
 import { bikeSchema } from "./schemas/bike";
 
 /**
@@ -26,6 +27,12 @@ export const savedGarageSchema = z.object({
   version: z.literal(1),
   bike: bikeSchema,
   photoDataUrl: jpegDataUrlSchema.optional(),
+  /**
+   * Marker centre per slot on the saved photo (fractions 0..1), from identification and
+   * rider drag corrections. Optional: garages saved before positions existed still parse
+   * and fall back to mockup positions.
+   */
+  markerPositions: z.partialRecord(slotSchema, partPositionSchema).optional(),
   savedAt: z.iso.datetime(),
 });
 export type SavedGarage = z.infer<typeof savedGarageSchema>;

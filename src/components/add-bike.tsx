@@ -6,6 +6,7 @@ import { useState } from "react";
 
 import { identifyResponseSchema } from "@/domain/identify-api";
 import { PhotoError, processBikePhoto, type ProcessedPhoto } from "@/lib/photo";
+import { LanguageToggle, useI18n } from "@/lib/i18n";
 import { savePendingIdentification } from "@/lib/storage";
 
 const EYEBROW = "font-mono text-xs uppercase tracking-[0.12em] text-ink-muted";
@@ -16,6 +17,7 @@ const EYEBROW = "font-mono text-xs uppercase tracking-[0.12em] text-ink-muted";
  * processed in the browser; the garage copy stays on this device.
  */
 export function AddBike() {
+  const { t } = useI18n();
   const router = useRouter();
   const [photo, setPhoto] = useState<ProcessedPhoto | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -30,9 +32,13 @@ export function AddBike() {
     } catch (cause) {
       setPhoto(null);
       setError(
-        cause instanceof PhotoError && cause.message.length > 20
-          ? cause.message
-          : "That photo could not be read. Try a JPEG or PNG of the whole bike, drive side.",
+        cause instanceof PhotoError && cause.code === "heic"
+          ? t("add.errorHeic")
+          : cause instanceof PhotoError && cause.code === "too-large"
+            ? t("add.errorTooLarge")
+            : cause instanceof PhotoError && cause.code === "prepare-failed"
+              ? t("add.errorPrepare")
+              : t("add.errorPhoto"),
       );
     } finally {
       setBusy(false);
@@ -51,16 +57,12 @@ export function AddBike() {
       });
       const payload: unknown = await response.json().catch(() => null);
       if (!response.ok) {
-        const message =
-          payload && typeof payload === "object" && "error" in payload
-            ? String((payload as { error: unknown }).error)
-            : "Identification failed. Your photo was not stored.";
-        setError(message);
+        setError(t("add.errorIdentify"));
         return;
       }
       const parsedResult = identifyResponseSchema.safeParse(payload);
       if (!parsedResult.success) {
-        setError("Identification returned an unreadable answer. Your photo was not stored.");
+        setError(t("add.errorUnreadable"));
         return;
       }
       const result = parsedResult.data;
@@ -78,13 +80,13 @@ export function AddBike() {
           identifications: result.identifications,
         });
         if (!savedWithoutPhoto) {
-          setError("This browser refused to keep the result for the next step. Try again.");
+          setError(t("add.errorStorage"));
           return;
         }
       }
       router.push("/review");
     } catch {
-      setError("Identification is unreachable right now. Your photo was not stored.");
+      setError(t("add.errorUnreachable"));
     } finally {
       setBusy(false);
     }
@@ -95,35 +97,33 @@ export function AddBike() {
       <header className="flex h-14 items-center gap-3 border-b border-line bg-surface px-4">
         <Link
           href="/"
-          aria-label="Back to garage"
+          aria-label={t("add.back")}
           className="flex h-11 w-11 items-center justify-center text-xl text-ink"
         >
           ‹
         </Link>
-        <p className="font-semibold text-ink">Add my bike</p>
-        <p className={`${EYEBROW} ml-auto`}>Step 1 / 3</p>
+        <p className="font-semibold text-ink">{t("add.title")}</p>
+        <LanguageToggle />
+        <p className={EYEBROW}>{t("add.step")}</p>
       </header>
 
       <main className="flex-1 px-4 pb-6 pt-4">
         <h1 className="font-display text-3xl font-bold tracking-tight text-ink">
-          One photo, drive side
+          {t("add.heading")}
         </h1>
-        <p className="mt-2 text-ink-body">
-          Whole bike in frame, chain side facing the camera, plain background if you can. Markings
-          on the derailleur, crank and rims are what get read.
-        </p>
+        <p className="mt-2 text-ink-body">{t("add.intro")}</p>
 
         <div className="mt-6 overflow-hidden rounded-xl bg-surface-sunken">
           {photo ? (
             // eslint-disable-next-line @next/next/no-img-element -- local data URL preview
             <img
               src={photo.storageDataUrl}
-              alt="Your bike, drive side"
+              alt={t("stage.photoAlt")}
               className="aspect-[4/3] w-full object-cover"
             />
           ) : (
             <div className="flex aspect-[4/3] items-center justify-center px-6 text-center">
-              <p className="text-sm text-ink-muted">Your bike photo · drive side</p>
+              <p className="text-sm text-ink-muted">{t("add.photoPlaceholder")}</p>
             </div>
           )}
         </div>
@@ -132,7 +132,7 @@ export function AddBike() {
           htmlFor="bike-photo"
           className="mt-4 flex h-12 cursor-pointer items-center justify-center rounded-md border border-ink px-4 font-semibold text-ink"
         >
-          {photo ? "Choose another photo" : "Choose a photo"}
+          {photo ? t("add.chooseAnother") : t("add.choose")}
         </label>
         <input
           id="bike-photo"
@@ -143,9 +143,9 @@ export function AddBike() {
         />
 
         <ul className="mt-5 flex flex-col gap-2 text-sm text-ink-body">
-          <li>Resized and stripped of location data in your browser before anything is sent.</li>
-          <li>The photo is never stored on a server; the garage copy stays on this device.</li>
-          <li>HEIC works only if your browser can decode it; JPEG always works.</li>
+          <li>{t("add.noteResize")}</li>
+          <li>{t("add.notePrivacy")}</li>
+          <li>{t("add.noteHeic")}</li>
         </ul>
 
         {error ? (
@@ -162,7 +162,7 @@ export function AddBike() {
           onClick={() => void onContinue()}
           className="flex h-12 w-full items-center justify-center rounded-md bg-ink font-semibold text-surface disabled:opacity-40"
         >
-          {busy ? "Reading your bike…" : "Identify my parts"}
+          {busy ? t("add.reading") : t("add.identify")}
         </button>
       </footer>
     </div>

@@ -13,7 +13,15 @@ export interface ProcessedPhoto {
   height: number;
 }
 
-export class PhotoError extends Error {}
+/** Machine-readable code; the UI translates it (src/lib/i18n.tsx). */
+export type PhotoErrorCode =
+  "not-an-image" | "too-large" | "heic" | "decode-failed" | "prepare-failed";
+
+export class PhotoError extends Error {
+  constructor(readonly code: PhotoErrorCode) {
+    super(code);
+  }
+}
 
 function isHeic(file: File): boolean {
   return /image\/hei[cf]/i.test(file.type) || /\.hei[cf]$/i.test(file.name);
@@ -78,29 +86,23 @@ function encodeJpeg(
   canvas.width = width;
   canvas.height = height;
   const context = canvas.getContext("2d");
-  if (!context) throw new PhotoError("canvas-unavailable");
+  if (!context) throw new PhotoError("prepare-failed");
   context.drawImage(source, 0, 0, width, height);
   return canvas.toDataURL("image/jpeg", quality);
 }
 
 export async function processBikePhoto(file: File): Promise<ProcessedPhoto> {
   if (!file.type.startsWith("image/") && !isHeic(file)) {
-    throw new PhotoError(
-      "That file is not a photo. Choose a JPEG or PNG of the whole bike, drive side.",
-    );
+    throw new PhotoError("not-an-image");
   }
   if (file.size > 25 * 1024 * 1024) {
-    throw new PhotoError("That photo is over 25 MB. Export a smaller JPEG copy and try again.");
+    throw new PhotoError("too-large");
   }
   let source: ImageBitmap | HTMLImageElement;
   try {
     source = await decode(file);
   } catch {
-    throw new PhotoError(
-      isHeic(file)
-        ? "This browser cannot decode HEIC photos. Export or share the photo as JPEG, then try again."
-        : "That photo could not be read. Try a JPEG or PNG of the whole bike, drive side.",
-    );
+    throw new PhotoError(isHeic(file) ? "heic" : "decode-failed");
   }
   try {
     return {
@@ -110,7 +112,7 @@ export async function processBikePhoto(file: File): Promise<ProcessedPhoto> {
       height: source.height,
     };
   } catch {
-    throw new PhotoError("That photo could not be prepared. Try a smaller JPEG of the whole bike.");
+    throw new PhotoError("prepare-failed");
   } finally {
     if ("close" in source) source.close();
   }

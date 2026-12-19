@@ -73,7 +73,10 @@ change in weight and price, with compatibility warnings and links to the best cu
 ### 6.2 Garage view
 
 - The rider's own drive-side photo on the bike stage, with a numbered marker on each identified
-  part (marker positions come from the identification step; see §16 for how precise they can be).
+  part. Marker positions come from the identification step as fractions of the photo
+  (centre of each part), so they follow the real framing; the stage keeps the photo's aspect
+  ratio (no crop) and the rider can drag any marker to correct it, corrections are saved
+  with the garage. Precision of the model positions is to validate with the real key (§16).
   A real photo is a deliberate choice: cyclists are attached to how their bike looks, and a generic
   drawing would feel fake. Markers are keyboard-focusable buttons; the part list below mirrors them.
 - Visual design follows the Velo Lab design system ("Minimal workshop"), mirrored in

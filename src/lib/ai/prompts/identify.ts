@@ -5,7 +5,7 @@ import { SLOTS } from "@/domain/identification";
  * Kept in its own file so it can be iterated on and compared with `npm run eval`.
  * Bump IDENTIFY_PROMPT_VERSION whenever the wording changes: it is recorded in eval reports.
  */
-export const IDENTIFY_PROMPT_VERSION = "2026-12-19.1";
+export const IDENTIFY_PROMPT_VERSION = "2026-12-19.2";
 
 export const IDENTIFY_SYSTEM_PROMPT = `You are an expert road-bike mechanic. You identify the components of a road bike from photos.
 
@@ -20,6 +20,7 @@ The JSON must have exactly this shape:
       "modelCode": string or null,
       "speeds": integer or null,
       "confidence": "high" or "medium" or "low",
+      "position": { "x": number, "y": number } or null,
       "evidence": string
     }
   ]
@@ -32,6 +33,7 @@ Rules:
 - "model" is the product or group name (e.g. "Ultegra R8100", "Rival AXS", "GP5000").
 - "speeds" is the number of rear speeds, only for drivetrain parts (cassette, chain, crankset, rearDerailleur, frontDerailleur, shifters) and only if you can tell from markings or by counting cogs. Otherwise null.
 - Never guess. If you cannot read or clearly recognise a value, set it to null and lower the confidence. Use "high" only when a marking or an unmistakable design confirms it, "medium" when you recognise the design without a readable marking, "low" otherwise.
+- "position" is the centre of the part on the whole-bike photo, as fractions of the image width (x, 0 = left edge, 1 = right edge) and height (y, 0 = top edge, 1 = bottom edge). Locate the actual part in this photo, whatever the framing or angle: e.g. the cassette is at the centre of the rear wheel, the saddle near the top. Use null only if the part is visible only in a close-up or you cannot locate it on the whole-bike photo. Never output percentages.
 - Never give weights, prices or other specifications.
 - "evidence" says briefly what you saw and in which photo (e.g. "'ULTEGRA' printed on the crank arm, photo 1").`;
 

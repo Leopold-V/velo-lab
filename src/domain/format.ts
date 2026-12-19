@@ -1,35 +1,57 @@
 /** Number formatting for the UI (velo-lab-ui skill: units, true minus, thousands separators). */
 
-const grams = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 0 });
+export type FormatLocale = "fr" | "en";
 
-export function formatGrams(value: number): string {
-  return `${grams.format(Math.round(value))} g`;
+const intlLocale = (locale: FormatLocale) => (locale === "fr" ? "fr-FR" : "en-GB");
+
+function gramsFormatter(locale: FormatLocale) {
+  return new Intl.NumberFormat(intlLocale(locale), { maximumFractionDigits: 0 });
+}
+
+export function formatGrams(value: number, locale: FormatLocale = "en"): string {
+  return `${gramsFormatter(locale).format(Math.round(value))} g`;
 }
 
 /** Signed delta, e.g. "−420 g" / "+135 g" / "±0 g". */
-export function formatGramDelta(value: number): string {
+export function formatGramDelta(value: number, locale: FormatLocale = "en"): string {
   if (Math.round(value) === 0) return "±0 g";
   const sign = value < 0 ? "−" : "+";
-  return `${sign}${grams.format(Math.abs(Math.round(value)))} g`;
+  return `${sign}${gramsFormatter(locale).format(Math.abs(Math.round(value)))} g`;
 }
 
-export function formatKg(gramsValue: number): string {
-  return `${(gramsValue / 1000).toFixed(2)} kg`;
+export function formatKg(gramsValue: number, locale: FormatLocale = "en"): string {
+  const text = new Intl.NumberFormat(intlLocale(locale), {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(gramsValue / 1000);
+  return `${text} kg`;
 }
 
-const euros = new Intl.NumberFormat("en-GB", {
-  style: "currency",
-  currency: "EUR",
-  maximumFractionDigits: 0,
-});
-
-export function formatEur(value: number): string {
-  return euros.format(value);
+function eurosFormatter(locale: FormatLocale) {
+  return new Intl.NumberFormat(intlLocale(locale), {
+    style: "currency",
+    currency: "EUR",
+    maximumFractionDigits: 0,
+  });
 }
 
-/** Signed price delta, e.g. "+€1,099" / "−€40". */
-export function formatEurDelta(value: number): string {
-  if (Math.round(value) === 0) return "±€0";
+export function formatEur(value: number, locale: FormatLocale = "en"): string {
+  return eurosFormatter(locale).format(value);
+}
+
+/** Signed price delta, e.g. "+€1,099" / "−40 €" in French. */
+export function formatEurDelta(value: number, locale: FormatLocale = "en"): string {
+  if (Math.round(value) === 0) return locale === "fr" ? "±0 €" : "±€0";
   const sign = value < 0 ? "−" : "+";
-  return `${sign}${euros.format(Math.abs(value))}`;
+  return `${sign}${eurosFormatter(locale).format(Math.abs(value))}`;
+}
+
+/** Euros per gram saved, e.g. "€2.62" / "2,62 €". */
+export function formatEurPerGram(value: number, locale: FormatLocale = "en"): string {
+  return new Intl.NumberFormat(intlLocale(locale), {
+    style: "currency",
+    currency: "EUR",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(value);
 }

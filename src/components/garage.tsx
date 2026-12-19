@@ -6,43 +6,40 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 import { resolvePart, swapPart } from "@/domain/bike-parts";
 import { checkSwap } from "@/domain/compatibility/check-swap";
 import { DEMO_BIKE } from "@/domain/demo-bike";
+import type { PartPosition } from "@/domain/identification";
+import { resolveMarkerPosition } from "@/domain/marker-positions";
 import type { Bike, Catalog, Slot } from "@/domain/schemas";
 import { computeBikeTotals, computeSwapDelta } from "@/domain/totals";
 import { BikeStage, type StageMarker } from "./bike-stage";
 import { PartRow } from "./part-row";
 import { SwapCard } from "./swap-card";
 import { TotalsBar } from "./totals-bar";
-import { clearSavedGarage, loadSavedGarage } from "@/lib/storage";
+import { LanguageToggle, useI18n, type MessageKey } from "@/lib/i18n";
+import { clearSavedGarage, loadSavedGarage, saveGarage } from "@/lib/storage";
 
-const SLOT_LABELS: Record<Slot, string> = {
-  wheelset: "Wheelset",
-  tires: "Tires (pair)",
-  cassette: "Cassette",
-  chain: "Chain",
-  crankset: "Crankset",
-  rearDerailleur: "Rear derailleur",
-  frontDerailleur: "Front derailleur",
-  shifters: "Shifters",
-  brakes: "Brakes",
-  handlebar: "Handlebar",
-  stem: "Stem",
-  seatpost: "Seatpost",
-  saddle: "Saddle",
-  pedals: "Pedals (pair)",
+const SLOT_LABEL_KEYS: Record<Slot, MessageKey> = {
+  wheelset: "slot.wheelset",
+  tires: "slot.tires",
+  cassette: "slot.cassette",
+  chain: "slot.chain",
+  crankset: "slot.crankset",
+  rearDerailleur: "slot.rearDerailleur",
+  frontDerailleur: "slot.frontDerailleur",
+  shifters: "slot.shifters",
+  brakes: "slot.brakes",
+  handlebar: "slot.handlebar",
+  stem: "slot.stem",
+  seatpost: "slot.seatpost",
+  saddle: "slot.saddle",
+  pedals: "slot.pedals",
 };
 
-/** Five stage markers as in the mockup: wheels, cassette, crankset, saddle, cockpit. */
-const MARKERS: { slot: Slot; x: number; y: number }[] = [
-  { slot: "wheelset", x: 11, y: 42 },
-  { slot: "cassette", x: 25.5, y: 82 },
-  { slot: "crankset", x: 46, y: 86 },
-  { slot: "saddle", x: 40, y: 14 },
-  { slot: "handlebar", x: 80, y: 20 },
-];
+/** Five stage markers as in the mockup for the demo bike; a saved bike marks every part. */
+const DEMO_MARKER_SLOTS: Slot[] = ["wheelset", "cassette", "crankset", "saddle", "handlebar"];
 
-const GROUPS: { label: string; slots: Slot[] }[] = [
+const GROUPS: { labelKey: MessageKey; slots: Slot[] }[] = [
   {
-    label: "Drivetrain",
+    labelKey: "group.drivetrain" as MessageKey,
     slots: [
       "crankset",
       "cassette",
@@ -54,15 +51,15 @@ const GROUPS: { label: string; slots: Slot[] }[] = [
       "pedals",
     ],
   },
-  { label: "Wheels", slots: ["wheelset", "tires"] },
-  { label: "Cockpit", slots: ["handlebar", "stem", "seatpost", "saddle"] },
+  { labelKey: "group.wheels" as MessageKey, slots: ["wheelset", "tires"] },
+  { labelKey: "group.cockpit" as MessageKey, slots: ["handlebar", "stem", "seatpost", "saddle"] },
 ];
 
 type SortMode = "perGram" | "lightest" | "cheapest";
-const SORTS: { id: SortMode; label: string }[] = [
-  { id: "perGram", label: "€ per gram saved" },
-  { id: "lightest", label: "Lightest" },
-  { id: "cheapest", label: "Cheapest" },
+const SORTS: { id: SortMode; labelKey: MessageKey }[] = [
+  { id: "perGram", labelKey: "swap.sortPerGram" as MessageKey },
+  { id: "lightest", labelKey: "swap.sortLightest" as MessageKey },
+  { id: "cheapest", labelKey: "swap.sortCheapest" as MessageKey },
 ];
 
 const EYEBROW = "font-mono text-xs uppercase tracking-[0.12em] text-ink-muted";
@@ -77,6 +74,7 @@ interface GarageProps {
  * Demo bike (SRAM Force AXS from the catalog) until photo onboarding.
  */
 export function Garage({ catalog }: GarageProps) {
+  const { t } = useI18n();
   // Saved garage from localStorage (external store; server snapshot is null = demo bike).
   const savedGarage = useSyncExternalStore(
     () => () => {},
@@ -97,11 +95,29 @@ export function Garage({ catalog }: GarageProps) {
   const previewBike = previewId && activeSlot ? swapPart(bike, activeSlot, previewId) : null;
   const previewTotals = previewBike ? computeBikeTotals(previewBike, catalog) : null;
 
-  const markers: StageMarker[] = MARKERS.map((m, i) => ({
-    ...m,
+  const [markerOverrides, setMarkerOverrides] = useState<Partial<Record<Slot, PartPosition>>>({});
+  const [markerPositionsReset, setMarkerPositionsReset] = useState(false);
+  const markerSlots = isSavedBike ? (Object.keys(bike.parts) as Slot[]) : DEMO_MARKER_SLOTS;
+  const markers: StageMarker[] = markerSlots.map((slot, i) => ({
+    slot,
     index: i + 1,
-    label: SLOT_LABELS[m.slot],
+    label: t(SLOT_LABEL_KEYS[slot]),
+    position: resolveMarkerPosition(
+      slot,
+      isSavedBike && !markerPositionsReset ? savedGarage.markerPositions?.[slot] : undefined,
+      markerOverrides[slot],
+    ),
   }));
+  const hasMarkerCorrections =
+    Object.keys(markerOverrides).length > 0 ||
+    (!markerPositionsReset &&
+      isSavedBike &&
+      Object.keys(savedGarage.markerPositions ?? {}).length > 0);
+
+  function persistMarkerPositions(positions: Partial<Record<Slot, PartPosition>>) {
+    if (!isSavedBike) return;
+    saveGarage({ ...savedGarage, markerPositions: positions, savedAt: new Date().toISOString() });
+  }
   const activeMarker = markers.find((m) => m.slot === activeSlot);
 
   const current = activeSlot ? resolvePart(bike, catalog, activeSlot) : null;
@@ -138,7 +154,7 @@ export function Garage({ catalog }: GarageProps) {
       {/* Header */}
       <header className="flex h-14 shrink-0 items-center gap-8 border-b border-line bg-surface px-4 sm:px-10">
         <p className="font-display text-lg font-bold tracking-[0.18em]">VELO LAB</p>
-        <nav aria-label="Main" className="hidden items-center gap-6 text-[15px] md:flex">
+        <nav aria-label={t("nav.main")} className="hidden items-center gap-6 text-[15px] md:flex">
           <a
             href="#"
             aria-current="page"
@@ -157,7 +173,7 @@ export function Garage({ catalog }: GarageProps) {
           href="/add"
           className="ml-auto hidden h-11 items-center rounded-md px-3 text-sm font-medium text-ink-muted sm:flex"
         >
-          Add my bike
+          {t("nav.addBike")}
         </Link>
         {isSavedBike ? (
           <button
@@ -170,15 +186,20 @@ export function Garage({ catalog }: GarageProps) {
             }}
             className="hidden h-11 items-center rounded-md px-3 text-sm font-medium text-ink-muted sm:flex"
           >
-            Reset garage
+            {t("nav.resetGarage")}
           </button>
         ) : null}
+        <LanguageToggle />
         <button
           type="button"
-          className="ml-auto flex h-11 items-center gap-2 rounded-md border border-line bg-ground px-3 text-sm font-medium text-ink sm:ml-0"
+          className="flex h-11 items-center gap-2 rounded-md border border-line bg-ground px-3 text-sm font-medium text-ink"
         >
-          {isSavedBike ? bike.name : "Daily Driver"}
-          <span className="hidden sm:inline"> · Road</span>
+          {isSavedBike
+            ? bike.name === "My bike"
+              ? t("garage.myBike")
+              : bike.name
+            : t("nav.dailyDriver")}
+          <span className="hidden sm:inline"> · {t("nav.road")}</span>
           <span aria-hidden="true">▾</span>
         </button>
       </header>
@@ -188,15 +209,19 @@ export function Garage({ catalog }: GarageProps) {
         <div className="flex min-h-0 flex-col px-4 py-6 sm:px-10 lg:py-4">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className={EYEBROW}>My garage / 01</p>
+              <p className={EYEBROW}>{t("garage.eyebrow")}</p>
               <h1 className="mt-0.5 font-display text-3xl font-bold leading-none tracking-tight lg:text-4xl">
-                {isSavedBike ? bike.name : "Daily Driver"}
+                {isSavedBike
+                  ? bike.name === "My bike"
+                    ? t("garage.myBike")
+                    : bike.name
+                  : t("nav.dailyDriver")}
               </h1>
             </div>
-            <ul className="flex gap-2" aria-label="Bike standards">
+            <ul className="flex gap-2" aria-label={t("stage.bike")}>
               {(isSavedBike
-                ? ["Your photo", "Saved on this device"]
-                : ["Disc", "12-speed", "12 × 142 mm"]
+                ? [t("garage.chipPhoto"), t("garage.chipSaved")]
+                : [t("garage.chipDisc"), t("garage.chipSpeeds"), t("garage.chipAxle")]
               ).map((chip) => (
                 <li
                   key={chip}
@@ -214,14 +239,53 @@ export function Garage({ catalog }: GarageProps) {
               activeSlot={activeSlot}
               onSelect={selectSlot}
               photoDataUrl={photoDataUrl}
+              onMarkerMove={
+                isSavedBike
+                  ? (slot, position) =>
+                      setMarkerOverrides((current) => ({ ...current, [slot]: position }))
+                  : undefined
+              }
+              onMarkerMoveEnd={
+                isSavedBike
+                  ? (slot, position) => {
+                      const positions = {
+                        ...(markerPositionsReset ? {} : savedGarage.markerPositions),
+                        ...markerOverrides,
+                        [slot]: position,
+                      };
+                      setMarkerOverrides(positions);
+                      persistMarkerPositions(positions);
+                    }
+                  : undefined
+              }
             />
+            {isSavedBike ? (
+              <div className="mt-2 flex items-center gap-3">
+                <p className="text-sm text-ink-muted">{t("garage.dragHint")}</p>
+                {hasMarkerCorrections ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMarkerOverrides({});
+                      setMarkerPositionsReset(true);
+                      persistMarkerPositions({});
+                    }}
+                    className="flex h-11 items-center rounded-md px-2 text-sm font-medium text-ink-muted"
+                  >
+                    {t("garage.resetMarkers")}
+                  </button>
+                ) : null}
+              </div>
+            ) : null}
           </div>
 
           {/* Grouped parts */}
           <div className="mt-4 grid shrink-0 gap-x-10 gap-y-6 md:grid-cols-3 lg:mt-3 lg:gap-y-0">
             {GROUPS.map((group) => (
-              <section key={group.label} aria-label={group.label}>
-                <h2 className={`${EYEBROW} border-b border-line pb-2 lg:pb-1`}>{group.label}</h2>
+              <section key={group.labelKey} aria-label={t(group.labelKey)}>
+                <h2 className={`${EYEBROW} border-b border-line pb-2 lg:pb-1`}>
+                  {t(group.labelKey)}
+                </h2>
                 <ul>
                   {group.slots
                     .filter((slot) => bike.parts[slot] !== undefined)
@@ -231,10 +295,12 @@ export function Garage({ catalog }: GarageProps) {
                       return (
                         <PartRow
                           key={slot}
-                          slotLabel={SLOT_LABELS[slot]}
+                          slotLabel={t(SLOT_LABEL_KEYS[slot])}
                           component={resolved.kind === "component" ? resolved.component : undefined}
                           unknownLabel={
-                            part && "unknown" in part ? (part.label ?? "Unknown") : undefined
+                            part && "unknown" in part
+                              ? (part.label ?? t("part.unknown"))
+                              : undefined
                           }
                           active={slot === activeSlot}
                           onSelect={() => selectSlot(slot)}
@@ -246,32 +312,32 @@ export function Garage({ catalog }: GarageProps) {
             ))}
           </div>
           <p className="mt-4 text-sm text-ink-muted lg:hidden">
-            {totals.identifiedCount} parts identified from the catalog
+            {t("garage.identified", { count: totals.identifiedCount })}
             {totals.unidentifiedSlots.length > 0
-              ? ` · ${totals.unidentifiedSlots.length} unknown, excluded from totals`
+              ? ` · ${t("garage.unknownExcluded", { count: totals.unidentifiedSlots.length })}`
               : ""}
-            {totals.unpricedSlots.length > 0 ? " · bike value covers priced parts only" : ""}.
+            {totals.unpricedSlots.length > 0 ? ` · ${t("garage.valuePricedOnly")}` : ""}.
           </p>
         </div>
 
         {/* Swap panel */}
         {activeSlot ? (
           <aside
-            aria-label="Swap alternatives"
+            aria-label={t("swap.alternatives")}
             className="flex min-h-0 flex-col border-t border-line bg-surface px-4 py-6 sm:px-8 lg:border-l lg:border-t-0 lg:py-4"
           >
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className={EYEBROW}>
-                  Swap · {String(activeMarker?.index ?? 1).padStart(2, "0")}
+                  {t("swap.eyebrow")} · {String(activeMarker?.index ?? 1).padStart(2, "0")}
                 </p>
                 <h2 className="mt-0.5 font-display text-2xl font-bold leading-none tracking-tight lg:text-3xl">
-                  {SLOT_LABELS[activeSlot]}
+                  {t(SLOT_LABEL_KEYS[activeSlot])}
                 </h2>
               </div>
               <button
                 type="button"
-                aria-label="Close swap panel"
+                aria-label={t("swap.close")}
                 onClick={() => {
                   setActiveSlot(null);
                   setPreviewId(null);
@@ -285,7 +351,7 @@ export function Garage({ catalog }: GarageProps) {
             <div
               className="mt-3 flex shrink-0 flex-wrap gap-2"
               role="group"
-              aria-label="Sort alternatives"
+              aria-label={t("swap.sortLabel")}
             >
               {SORTS.map((s) => (
                 <button
@@ -299,7 +365,7 @@ export function Garage({ catalog }: GarageProps) {
                       : "h-9 rounded-pill border border-line px-3 text-[13px] text-ink"
                   }
                 >
-                  {s.label}
+                  {t(s.labelKey)}
                 </button>
               ))}
             </div>
@@ -318,19 +384,23 @@ export function Garage({ catalog }: GarageProps) {
                 ))}
               </ul>
               {alternatives.length === 0 ? (
-                <p className="mt-4 text-sm text-ink-muted lg:hidden">
-                  No catalog alternative for this slot yet.
-                </p>
+                <p className="mt-4 text-sm text-ink-muted lg:hidden">{t("swap.none")}</p>
               ) : null}
 
               <p className="mt-4 text-sm leading-relaxed text-ink-body">
                 {selected
                   ? selected.check.status === "incompatible"
-                    ? `The ${selected.component.brand} ${selected.component.model} does not fit this bike — the rules above say why, before you spend anything.`
-                    : `Compatibility for the ${selected.component.brand} ${selected.component.model} is checked by tested rules against your frame and current parts, not guessed. Weights and prices come from the catalog sources.`
+                    ? t("swap.explainIncompatible", {
+                        part: `${selected.component.brand} ${selected.component.model}`,
+                      })
+                    : t("swap.explainCompatible", {
+                        part: `${selected.component.brand} ${selected.component.model}`,
+                      })
                   : currentComponent
-                    ? `Currently: ${currentComponent.brand} ${currentComponent.model}. Pick an alternative to preview the weight and cost change.`
-                    : "This part is not identified yet, so alternatives are shown without a weight delta."}
+                    ? t("swap.explainCurrent", {
+                        part: `${currentComponent.brand} ${currentComponent.model}`,
+                      })
+                    : t("swap.explainUnknown")}
               </p>
             </div>
 
@@ -344,7 +414,7 @@ export function Garage({ catalog }: GarageProps) {
                 }}
                 className="h-12 flex-1 rounded-md bg-ink px-4 font-semibold text-surface disabled:opacity-40"
               >
-                Preview on my bike
+                {t("swap.preview")}
               </button>
               {buyUrl ? (
                 <a
@@ -353,7 +423,7 @@ export function Garage({ catalog }: GarageProps) {
                   rel="noreferrer"
                   className="flex h-12 flex-1 items-center justify-center rounded-md border border-ink px-4 font-semibold text-ink"
                 >
-                  Where to buy
+                  {t("swap.whereToBuy")}
                 </a>
               ) : (
                 <button
@@ -361,7 +431,7 @@ export function Garage({ catalog }: GarageProps) {
                   disabled
                   className="h-12 flex-1 rounded-md border border-ink px-4 font-semibold text-ink disabled:opacity-40"
                 >
-                  Where to buy
+                  {t("swap.whereToBuy")}
                 </button>
               )}
             </div>

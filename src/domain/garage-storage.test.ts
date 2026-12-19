@@ -24,6 +24,35 @@ describe("saved garage storage", () => {
     expect(parsed?.photoDataUrl).toBe(TINY_JPEG);
   });
 
+  it("round-trips marker positions and still parses garages saved without them", () => {
+    const withPositions = serializeSavedGarage({
+      version: 1,
+      bike: DEMO_BIKE,
+      markerPositions: { cassette: { x: 0.26, y: 0.66 }, saddle: { x: 0.4, y: 0.23 } },
+      savedAt: "2026-12-19T17:00:00.000Z",
+    });
+    expect(parseSavedGarage(withPositions)?.markerPositions?.cassette).toEqual({
+      x: 0.26,
+      y: 0.66,
+    });
+    const legacy = JSON.stringify({
+      version: 1,
+      bike: DEMO_BIKE,
+      savedAt: "2026-12-19T17:00:00.000Z",
+    });
+    expect(parseSavedGarage(legacy)?.markerPositions).toBeUndefined();
+    expect(
+      parseSavedGarage(
+        JSON.stringify({
+          version: 1,
+          bike: DEMO_BIKE,
+          markerPositions: { cassette: { x: 26, y: 66 } },
+          savedAt: "2026-12-19T17:00:00.000Z",
+        }),
+      ),
+    ).toBeNull();
+  });
+
   it("rejects corrupt, wrong-version and non-JPEG payloads as absent", () => {
     expect(parseSavedGarage(null)).toBeNull();
     expect(parseSavedGarage("not json")).toBeNull();

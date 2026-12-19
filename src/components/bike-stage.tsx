@@ -1,14 +1,18 @@
 "use client";
 
+import { useState } from "react";
+
+import type { PartPosition } from "@/domain/identification";
 import type { Slot } from "@/domain/schemas";
+import { useI18n } from "@/lib/i18n";
 import { PartMarker } from "./part-marker";
 
 export interface StageMarker {
   slot: Slot;
   index: number;
   label: string;
-  x: number;
-  y: number;
+  /** Centre on the photo/drawing, as fractions (0..1). */
+  position: PartPosition;
 }
 
 interface BikeStageProps {
@@ -17,6 +21,9 @@ interface BikeStageProps {
   onSelect: (slot: Slot) => void;
   /** Rider's own photo (local data URL). When present it replaces the drawing. */
   photoDataUrl?: string;
+  /** Drag correction for a marker; omit to make markers tap-only. */
+  onMarkerMove?: (slot: Slot, position: PartPosition) => void;
+  onMarkerMoveEnd?: (slot: Slot, position: PartPosition) => void;
 }
 
 /**
@@ -24,27 +31,50 @@ interface BikeStageProps {
  * wheel circles turning signal orange while a wheel slot is active, numbered white markers.
  * Stands in for the rider's photo until photo onboarding lands (SPEC §6.2).
  */
-export function BikeStage({ markers, activeSlot, onSelect, photoDataUrl }: BikeStageProps) {
+export function BikeStage({
+  markers,
+  activeSlot,
+  onSelect,
+  photoDataUrl,
+  onMarkerMove,
+  onMarkerMoveEnd,
+}: BikeStageProps) {
+  const { t } = useI18n();
   const wheelsActive = activeSlot === "wheelset" || activeSlot === "tires";
   const wheelStroke = wheelsActive ? "stroke-signal" : "stroke-ink";
+  // The inner stage keeps the photo's real aspect ratio (read on load) instead of cropping
+  // with object-cover, so fractional marker positions always point at the same part.
+  const [photoRatio, setPhotoRatio] = useState<number | null>(null);
+  const ratio = photoDataUrl && photoRatio ? photoRatio : 800 / 520;
   return (
     <section
-      aria-label="Bike"
+      aria-label={t("stage.bike")}
       className="relative aspect-[800/520] overflow-hidden rounded-xl bg-surface-sunken [container-type:size] lg:aspect-auto lg:h-full"
     >
-      <div className="relative mx-auto aspect-[800/520] w-[min(100cqw,calc(100cqh*800/520))]">
+      <div
+        className="relative mx-auto"
+        style={{
+          aspectRatio: String(ratio),
+          width: `min(100cqw, calc(100cqh * ${ratio}))`,
+          maxHeight: "100%",
+        }}
+      >
         {photoDataUrl ? (
           // eslint-disable-next-line @next/next/no-img-element -- local data URL from this device
           <img
             src={photoDataUrl}
-            alt="Your bike, drive side"
-            className="absolute inset-0 h-full w-full rounded-xl object-cover"
+            alt={t("stage.photoAlt")}
+            onLoad={(event) => {
+              const img = event.currentTarget;
+              if (img.naturalWidth > 0) setPhotoRatio(img.naturalWidth / img.naturalHeight);
+            }}
+            className="absolute inset-0 h-full w-full rounded-xl object-contain"
           />
         ) : null}
         <svg
           viewBox="0 0 800 520"
           role="img"
-          aria-label="Road bike, drive side"
+          aria-label={t("stage.drawingAlt")}
           className={photoDataUrl ? "hidden" : "block h-full w-full"}
           preserveAspectRatio="xMidYMid meet"
           fill="none"
@@ -102,9 +132,10 @@ export function BikeStage({ markers, activeSlot, onSelect, photoDataUrl }: BikeS
             index={marker.index}
             label={marker.label}
             active={marker.slot === activeSlot}
-            x={marker.x}
-            y={marker.y}
+            position={marker.position}
             onSelect={() => onSelect(marker.slot)}
+            onMove={onMarkerMove ? (pos) => onMarkerMove(marker.slot, pos) : undefined}
+            onMoveEnd={onMarkerMoveEnd ? (pos) => onMarkerMoveEnd(marker.slot, pos) : undefined}
           />
         ))}
       </div>
