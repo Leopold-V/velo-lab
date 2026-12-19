@@ -183,7 +183,7 @@ export function Garage({ catalog }: GarageProps) {
         </button>
       </SiteHeader>
 
-      <div className="grid flex-1 lg:min-h-0 lg:grid-cols-[minmax(0,1fr)_400px]">
+      <div className="grid flex-1 grid-cols-1 lg:min-h-0 lg:grid-cols-[minmax(0,1fr)_400px]">
         {/* Garage column */}
         <div className="flex min-h-0 flex-col px-4 py-6 sm:px-10 lg:py-4">
           <div className="flex flex-wrap items-end justify-between gap-3">
@@ -263,7 +263,7 @@ export function Garage({ catalog }: GarageProps) {
           </div>
 
           {/* Grouped parts */}
-          <div className="mt-4 grid shrink-0 gap-x-10 gap-y-6 md:grid-cols-3 lg:mt-3 lg:gap-y-0">
+          <div className="mt-4 grid shrink-0 grid-cols-1 gap-x-10 gap-y-6 md:grid-cols-3 lg:mt-3 lg:gap-y-0">
             {GROUPS.map((group) => (
               <section key={group.labelKey} aria-label={t(group.labelKey)}>
                 <h2 className={`${EYEBROW} border-b border-line pb-2 lg:pb-1`}>

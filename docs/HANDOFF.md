@@ -1,6 +1,6 @@
 # Velo Lab — handoff
 
-> Last updated: **2026-12-19 evening, Paris** (end of day 1). Update this file whenever you stop work.
+> Last updated: **2026-12-19 ~19:45, Paris** (end of day 1). Update this file whenever you stop work.
 > Read this first, then `AGENTS.md` (rules) and `docs/SPEC.md` (product + technical spec).
 
 ## 1. The project in one paragraph
@@ -103,27 +103,35 @@ Merged on `main` (owner squash-merges every PR):
 | #17     | Onboarding: multi-photo upload (main + close-ups, EXIF strip/resize in browser), `/api/identify` (zod in/out, rate limit, explicit demo mode, real VLM call when key present), targeted close-up requests, manual part entry, model-located draggable markers, saved garage (`localStorage`), i18n FR default + FR/EN toggle, error boundary. Includes the storage-snapshot crash fix (see §8) |
 | #18     | `/catalog` (107 parts, category/slot/brand filters, normalised search, sorting, fit badge vs saved or demo bike, source links), `/compare` (2–3 same-slot parts, shareable `?ids=` URL, weight/price/€-per-gram/specs/fit), real shared nav Garage/Catalogue/Comparer                                                                                                                          |
 
-Open, awaiting owner merge:
+Merged later on day 1:
 
-| PR  | What                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| #19 | Sourced euro RRP prices for 82 more parts, branch `feat/catalog-prices`: coverage **23/107 → 105/107** with `msrpEur` (Shimano 43/43, SRAM 17/17, wheels 17/17, tires 11/11, cockpit/pedals 17/19). Each price: source URL + note + `retrievedAt`; pairs explicit (shifter/brake sets, Roval front+rear, tires ×2). Only `deda-elementi-zero100-rhm-42` and `deda-elementi-zero100-team-stem-110` left unpriced — no verifiable labelled euro RRP found, left empty rather than estimated. This handoff update rides on the same branch. |
+| PR   | What                                                                                                                                                                                                                                                                                                                                                                |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| #19  | Sourced euro RRP prices: `msrpEur` on **105/107** parts (+ the 2 SRAM HRD systems added later have no euro price). Only the two Deda cockpit parts stay unpriced (no verifiable euro RRP).                                                                                                                                                                          |
+| #20  | Shimano HG L2 freehub fix: cassettes gain `alsoFits`; 12s Shimano road cassettes fit HG road and HG L2 bodies, 11s don't fit HG L2; regression tests on the real catalog (`src/lib/catalog-freehub.test.ts`).                                                                                                                                                       |
+| #21  | Integrated shift-brake systems: `shifters.specs.integratedBrakes`; brakes slot resolves to `"included"` (not double-counted, not unidentified; brake rules use the system); SRAM Force E1 HRD (720 g) and Rival E1 HRD (746 g) from SRAM's weight sheet.                                                                                                            |
+| #22  | Deterministic swap explanations (`src/domain/explanations.ts`, `src/lib/explanation-text.ts`, `src/components/swap-explanation.tsx`): every compatibility code → a short FR/EN mechanic-style sentence, extra parts "À prévoir en plus", unknowns explained by cause; typecheck fails if a new code has no sentence. Future `/api/explain` may only rephrase these. |
+| next | `fix/mobile-overflow`: no horizontal overflow at 375 px (header nav on a 2nd row on phones, grid `minmax(0,1fr)`, stage width cap, totals never wrap); default demo bike uses the Force HRD system.                                                                                                                                                                 |
 
 So add bike → review → garage → swap, plus catalog and compare, all work end to end in demo mode.
 Day 1 delivered most of SPEC weeks 2–6; only the real VLM identification (and everything that
 depends on it: eval, marker-position accuracy, `/api/explain`) is missing, pending the Nebius key.
-316 tests green at last check.
+363 tests green at last check.
 
 ## 5. Open questions and modelling debt
 
-- **Combined shifter + brake units:** SRAM (and Shimano hydraulic) sell and weigh lever + caliper
-  as one "shift-brake system" per side; no separate weights exist, but the schema has separate
-  `shifters` and `brakes` slots. Demo bike keeps both slots honestly "unknown". Options: (a) put
-  the combined system in `shifters` and mark `brakes` included/absent, (b) add a combined slot.
-  Decide, then update schema, totals, SPEC §7 and `data/README.md`.
-- ~~Shimano HG L2 freehub~~ — fixed: cassettes carry `alsoFits`; 12s Shimano road cassettes fit
-  both the HG road and HG L2 bodies, 11s cassettes don't fit HG L2 (SPEC §7/§9, regression tests in
-  `src/lib/catalog-freehub.test.ts`).
+- ~~Combined shifter + brake units~~ — done (#21, owner's decision): system in `shifters` with
+  `integratedBrakes`, brakes "included". SRAM Red E1 system still missing (no trustworthy weight).
+- ~~Shimano HG L2 freehub~~ — done (#20).
+- **Catalog gaps that weaken explanations:** several Shimano brakes have no `rotorMount` and several
+  wheels no `recommendedTireWidthMm`, so swaps often say "le catalogue ne précise pas…". Fill them
+  from the cited sources (never guess) to unlock the full "cassette et disques se remontent" line.
+- **UI follow-ups found in review:** `/compare` spec rows show raw slugs (`thru-12x100`,
+  `centerlock`) — reuse the `std.*` i18n labels from #22; parts with no rules (saddle, stem…) show a
+  ✓ "Compatible" badge although nothing is checked; desktop swap CTA "Aperçu sur mon vélo" wraps to
+  two lines; on mobile the swap list shows inline under the garage rather than as the bottom sheet
+  of the mockup (MobileSwap); the home stage without a photo still shows the placeholder drawing.
+- **Copy:** the UI uses "vous" everywhere (#22 kept it); switching to "tu" would be a full pass.
 - **Swap visualisation on the photo** (SPEC §16): can an image-editing model show a swap (e.g.
   deeper carbon wheels) convincingly on the rider's real photo? Fallback: real photos of a similar
   stock model. Unexplored.
@@ -141,7 +149,7 @@ depends on it: eval, marker-position accuracy, `/api/explain`) is missing, pendi
 
 ## 6. Waiting on the owner
 
-- **Merge PR #19** (prices + this handoff) when CI is green.
+- **Merge the open PR** (mobile overflow + this handoff) when CI is green.
 - **Nebius Builder access/credits:** applied 2026-12-19, **not yet granted** — no credits, no API
   key. As soon as access lands: create a Token Factory API key, check that **Nemotron 3.5 Super
   VL** is in the model list, put `NEBIUS_API_KEY`, `NEBIUS_VISION_MODEL`, `NEBIUS_TEXT_MODEL` in

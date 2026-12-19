@@ -57,6 +57,8 @@ export function BikeStage({
           aspectRatio: String(ratio),
           width: `min(100cqw, calc(100cqh * ${ratio}))`,
           maxHeight: "100%",
+          // Safety cap: if the container unit doesn't resolve (seen on mobile), never exceed the stage.
+          maxWidth: "100%",
         }}
       >
         {photoDataUrl ? (

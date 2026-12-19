@@ -28,7 +28,7 @@ function Stat({
   return (
     <div className={className}>
       <p className="text-xs text-on-invert-muted">{label}</p>
-      <p className="font-mono text-[22px] leading-tight">{children}</p>
+      <p className="whitespace-nowrap font-mono text-[22px] leading-tight">{children}</p>
     </div>
   );
 }
