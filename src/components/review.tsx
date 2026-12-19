@@ -1,11 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useMemo, useState, useSyncExternalStore } from "react";
 
+import { DEMO_IDENTIFICATIONS } from "@/domain/demo-identifications";
+import type { PendingIdentification } from "@/domain/garage-storage";
 import type { Identification } from "@/domain/identification";
 import { matchIdentification, type MatchResult } from "@/domain/matching";
-import type { Catalog, Component, Slot } from "@/domain/schemas";
+import type { Bike, Catalog, Component, Slot } from "@/domain/schemas";
+import { clearPendingIdentification, loadPendingIdentification, saveGarage } from "@/lib/storage";
 
 const EYEBROW = "font-mono text-xs uppercase tracking-[0.12em] text-ink-muted";
 
@@ -25,87 +29,6 @@ const SLOT_LABELS: Record<Slot, string> = {
   saddle: "Saddle",
   pedals: "Pedals",
 };
-
-/**
- * Simulated VLM output on the demo SRAM Force AXS bike, until photo onboarding lands
- * (SPEC §6.1). Deliberately realistic: most parts read cleanly, the tire width is a
- * "likely", and the cassette range could not be read, so matching stays ambiguous and
- * the rider is asked. All displayed parts come from the catalog via matching.
- */
-const DEMO_IDENTIFICATIONS: Identification[] = [
-  {
-    slot: "rearDerailleur",
-    brand: "SRAM",
-    model: "Force AXS",
-    modelCode: "RD-FRC-E-E1",
-    speeds: 12,
-    confidence: "high",
-    evidence: "'FORCE' text on derailleur body",
-  },
-  {
-    slot: "wheelset",
-    brand: "Zipp",
-    model: "303 S",
-    modelCode: null,
-    speeds: null,
-    confidence: "high",
-    evidence: "'303 S' decal on rim",
-  },
-  {
-    slot: "tires",
-    brand: "Continental",
-    model: "Grand Prix 5000 S TR 28",
-    modelCode: null,
-    speeds: null,
-    confidence: "medium",
-    evidence: "sidewall text partly hidden by the fork",
-  },
-  {
-    slot: "cassette",
-    brand: "SRAM",
-    model: "Force XG-1270",
-    modelCode: null,
-    speeds: 12,
-    confidence: "low",
-    evidence: "range markings not readable at this angle",
-  },
-  {
-    slot: "crankset",
-    brand: "SRAM",
-    model: "Force 48/35",
-    modelCode: null,
-    speeds: 12,
-    confidence: "high",
-    evidence: "'48/35' printed on chainring",
-  },
-  {
-    slot: "saddle",
-    brand: "Fizik",
-    model: "Vento Argo R5",
-    modelCode: null,
-    speeds: null,
-    confidence: "high",
-    evidence: "'VENTO ARGO' on saddle side",
-  },
-  {
-    slot: "handlebar",
-    brand: "Ritchey",
-    model: "Comp Streem",
-    modelCode: null,
-    speeds: null,
-    confidence: "medium",
-    evidence: "'COMP STREEM' near the stem clamp",
-  },
-  {
-    slot: "pedals",
-    brand: "Shimano",
-    model: "105",
-    modelCode: "PD-R7000",
-    speeds: null,
-    confidence: "high",
-    evidence: "'PD-R7000' engraved on pedal body",
-  },
-];
 
 interface ReviewRow {
   identification: Identification;
@@ -134,9 +57,20 @@ function ambiguityQuestion(row: ReviewRow): string | null {
 }
 
 export function Review({ catalog }: { catalog: Catalog }) {
+  const router = useRouter();
+  // Pending result from the upload step; standalone /review falls back to labelled demo data.
+  const [saveError, setSaveError] = useState<string | null>(null);
+  // Browser storage is an external store: server snapshot is null, client reads sessionStorage.
+  const pending = useSyncExternalStore<PendingIdentification | null>(
+    () => () => {},
+    loadPendingIdentification,
+    () => null,
+  );
+  const identifications = pending?.identifications ?? DEMO_IDENTIFICATIONS;
+  const demo = pending ? pending.demo : true;
   const rows = useMemo<ReviewRow[]>(
     () =>
-      DEMO_IDENTIFICATIONS.map((identification) => ({
+      identifications.map((identification) => ({
         identification,
         result: matchIdentification(identification, catalog),
         alternatives: matchIdentification(identification, catalog, {
@@ -144,27 +78,75 @@ export function Review({ catalog }: { catalog: Catalog }) {
           limit: 50,
         }).candidates.map((candidate) => candidate.component),
       })),
-    [catalog],
+    [catalog, identifications],
   );
 
-  const [chosenIds, setChosenIds] = useState<Record<string, string>>(() =>
-    Object.fromEntries(
+  const [overrides, setOverrides] = useState<Record<string, string>>({});
+  const chosenIds: Record<string, string> = {
+    ...Object.fromEntries(
       rows.flatMap((row) =>
         row.result.candidates[0]
           ? [[row.identification.slot, row.result.candidates[0].component.id]]
           : [],
       ),
     ),
-  );
+    ...overrides,
+  };
+  const setChosenIds = (update: (current: Record<string, string>) => Record<string, string>) =>
+    setOverrides((current) => update({ ...chosenIds, ...current }));
   const [changingSlot, setChangingSlot] = useState<Slot | null>(null);
   const [closeUpSlot, setCloseUpSlot] = useState<Slot | null>(null);
+
+  function confirm() {
+    const parts: Bike["parts"] = {};
+    for (const row of rows) {
+      const slot = row.identification.slot;
+      const chosenId = chosenIds[slot];
+      if (chosenId && row.alternatives.some((part) => part.id === chosenId)) {
+        parts[slot] = { componentId: chosenId };
+      } else {
+        const label = [row.identification.brand, row.identification.model]
+          .filter(Boolean)
+          .join(" ");
+        parts[slot] = label ? { unknown: true, label } : { unknown: true };
+      }
+    }
+    const bike: Bike = {
+      id: "my-bike",
+      name: "My bike",
+      // Frame standards are not guessed from a photo; compatibility answers "unknown".
+      constraints: {},
+      parts,
+    };
+    const saved = saveGarage({
+      version: 1,
+      bike,
+      photoDataUrl: pending?.photoDataUrl,
+      savedAt: new Date().toISOString(),
+    });
+    if (!saved) {
+      // Quota or private mode: retry without the photo before giving up.
+      const savedWithoutPhoto = saveGarage({
+        version: 1,
+        bike,
+        savedAt: new Date().toISOString(),
+      });
+      if (!savedWithoutPhoto) {
+        setSaveError("This browser refused to save your bike (storage full or private mode).");
+        return;
+      }
+      setSaveError("Bike saved without its photo: browser storage is full.");
+    }
+    clearPendingIdentification();
+    router.push("/");
+  }
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-xl flex-col bg-ground">
       <header className="flex h-14 items-center gap-3 border-b border-line bg-surface px-4">
         <Link
-          href="/"
-          aria-label="Back to garage"
+          href="/add"
+          aria-label="Back to photo step"
           className="flex h-11 w-11 items-center justify-center text-xl text-ink"
         >
           ‹
@@ -174,9 +156,27 @@ export function Review({ catalog }: { catalog: Catalog }) {
       </header>
 
       <main className="flex-1 px-4 pb-6 pt-4">
-        <div className="flex h-44 items-center justify-center rounded-xl bg-surface-sunken">
-          <p className="text-sm text-ink-muted">Your bike photo · drive side</p>
+        <div className="overflow-hidden rounded-xl bg-surface-sunken">
+          {pending?.photoDataUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element -- local data URL from this device
+            <img
+              src={pending.photoDataUrl}
+              alt="Your bike, drive side"
+              className="aspect-[4/3] w-full object-cover"
+            />
+          ) : (
+            <div className="flex h-44 items-center justify-center">
+              <p className="text-sm text-ink-muted">Your bike photo · drive side</p>
+            </div>
+          )}
         </div>
+        {demo ? (
+          <p className="mt-3 rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink-body">
+            <span className="font-semibold text-warning">Demo mode.</span> No vision model is
+            connected yet, so these parts are simulated, not read from your photo. Matching and
+            weights below are real catalog data.
+          </p>
+        ) : null}
 
         <h1 className="mt-6 font-display text-3xl font-bold tracking-tight text-ink">
           We found {rows.length} parts
@@ -244,7 +244,7 @@ export function Review({ catalog }: { catalog: Catalog }) {
                 {closeUpSlot === slot && (
                   <p className="mt-3 text-sm text-ink-body">
                     A close-up of the {SLOT_LABELS[slot].toLowerCase()} markings would settle it.
-                    Photo upload arrives with onboarding; for now, pick the right one below.
+                    Pick the right one below, or go back and add a close-up.
                   </p>
                 )}
 
@@ -292,12 +292,18 @@ export function Review({ catalog }: { catalog: Catalog }) {
       </main>
 
       <footer className="sticky bottom-0 border-t border-line bg-ground px-4 py-4">
-        <Link
-          href="/"
-          className="flex h-12 items-center justify-center rounded-md bg-ink font-semibold text-surface"
+        {saveError ? (
+          <p role="alert" className="mb-3 text-sm font-medium text-negative">
+            {saveError}
+          </p>
+        ) : null}
+        <button
+          type="button"
+          onClick={confirm}
+          className="flex h-12 w-full items-center justify-center rounded-md bg-ink font-semibold text-surface"
         >
           Looks right — open my garage
-        </Link>
+        </button>
       </footer>
     </div>
   );

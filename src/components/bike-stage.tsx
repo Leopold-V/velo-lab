@@ -15,6 +15,8 @@ interface BikeStageProps {
   markers: StageMarker[];
   activeSlot: Slot | null;
   onSelect: (slot: Slot) => void;
+  /** Rider's own photo (local data URL). When present it replaces the drawing. */
+  photoDataUrl?: string;
 }
 
 /**
@@ -22,7 +24,7 @@ interface BikeStageProps {
  * wheel circles turning signal orange while a wheel slot is active, numbered white markers.
  * Stands in for the rider's photo until photo onboarding lands (SPEC §6.2).
  */
-export function BikeStage({ markers, activeSlot, onSelect }: BikeStageProps) {
+export function BikeStage({ markers, activeSlot, onSelect, photoDataUrl }: BikeStageProps) {
   const wheelsActive = activeSlot === "wheelset" || activeSlot === "tires";
   const wheelStroke = wheelsActive ? "stroke-signal" : "stroke-ink";
   return (
@@ -31,11 +33,19 @@ export function BikeStage({ markers, activeSlot, onSelect }: BikeStageProps) {
       className="relative aspect-[800/520] overflow-hidden rounded-xl bg-surface-sunken [container-type:size] lg:aspect-auto lg:h-full"
     >
       <div className="relative mx-auto aspect-[800/520] w-[min(100cqw,calc(100cqh*800/520))]">
+        {photoDataUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element -- local data URL from this device
+          <img
+            src={photoDataUrl}
+            alt="Your bike, drive side"
+            className="absolute inset-0 h-full w-full rounded-xl object-cover"
+          />
+        ) : null}
         <svg
           viewBox="0 0 800 520"
           role="img"
           aria-label="Road bike, drive side"
-          className="block h-full w-full"
+          className={photoDataUrl ? "hidden" : "block h-full w-full"}
           preserveAspectRatio="xMidYMid meet"
           fill="none"
           strokeLinecap="round"

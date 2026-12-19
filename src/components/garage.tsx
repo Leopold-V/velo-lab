@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { resolvePart, swapPart } from "@/domain/bike-parts";
 import { checkSwap } from "@/domain/compatibility/check-swap";
 import { DEMO_BIKE } from "@/domain/demo-bike";
@@ -12,6 +12,7 @@ import { BikeStage, type StageMarker } from "./bike-stage";
 import { PartRow } from "./part-row";
 import { SwapCard } from "./swap-card";
 import { TotalsBar } from "./totals-bar";
+import { clearSavedGarage, loadSavedGarage } from "@/lib/storage";
 
 const SLOT_LABELS: Record<Slot, string> = {
   wheelset: "Wheelset",
@@ -76,7 +77,18 @@ interface GarageProps {
  * Demo bike (SRAM Force AXS from the catalog) until photo onboarding.
  */
 export function Garage({ catalog }: GarageProps) {
-  const [bike, setBike] = useState<Bike>(DEMO_BIKE);
+  // Saved garage from localStorage (external store; server snapshot is null = demo bike).
+  const savedGarage = useSyncExternalStore(
+    () => () => {},
+    loadSavedGarage,
+    () => null,
+  );
+  const [bikeOverride, setBikeOverride] = useState<Bike | null>(null);
+  const [resetDone, setResetDone] = useState(false);
+  const isSavedBike = !resetDone && savedGarage !== null;
+  const bike = bikeOverride ?? (isSavedBike ? savedGarage.bike : DEMO_BIKE);
+  const setBike = setBikeOverride;
+  const photoDataUrl = isSavedBike ? savedGarage.photoDataUrl : undefined;
   const [activeSlot, setActiveSlot] = useState<Slot | null>("wheelset");
   const [previewId, setPreviewId] = useState<string | null>(null);
   const [sort, setSort] = useState<SortMode>("perGram");
@@ -142,16 +154,31 @@ export function Garage({ catalog }: GarageProps) {
           </a>
         </nav>
         <Link
-          href="/review"
+          href="/add"
           className="ml-auto hidden h-11 items-center rounded-md px-3 text-sm font-medium text-ink-muted sm:flex"
         >
           Add my bike
         </Link>
+        {isSavedBike ? (
+          <button
+            type="button"
+            onClick={() => {
+              clearSavedGarage();
+              setBike(null);
+              setResetDone(true);
+              setPreviewId(null);
+            }}
+            className="hidden h-11 items-center rounded-md px-3 text-sm font-medium text-ink-muted sm:flex"
+          >
+            Reset garage
+          </button>
+        ) : null}
         <button
           type="button"
           className="ml-auto flex h-11 items-center gap-2 rounded-md border border-line bg-ground px-3 text-sm font-medium text-ink sm:ml-0"
         >
-          Daily Driver<span className="hidden sm:inline"> · Road</span>
+          {isSavedBike ? bike.name : "Daily Driver"}
+          <span className="hidden sm:inline"> · Road</span>
           <span aria-hidden="true">▾</span>
         </button>
       </header>
@@ -163,11 +190,14 @@ export function Garage({ catalog }: GarageProps) {
             <div>
               <p className={EYEBROW}>My garage / 01</p>
               <h1 className="mt-0.5 font-display text-3xl font-bold leading-none tracking-tight lg:text-4xl">
-                Daily Driver
+                {isSavedBike ? bike.name : "Daily Driver"}
               </h1>
             </div>
             <ul className="flex gap-2" aria-label="Bike standards">
-              {["Disc", "12-speed", "12 × 142 mm"].map((chip) => (
+              {(isSavedBike
+                ? ["Your photo", "Saved on this device"]
+                : ["Disc", "12-speed", "12 × 142 mm"]
+              ).map((chip) => (
                 <li
                   key={chip}
                   className="rounded-md border border-line bg-surface px-2.5 py-1.5 text-[13px] text-ink-body"
@@ -179,7 +209,12 @@ export function Garage({ catalog }: GarageProps) {
           </div>
 
           <div className="mt-4 lg:min-h-0 lg:flex-1">
-            <BikeStage markers={markers} activeSlot={activeSlot} onSelect={selectSlot} />
+            <BikeStage
+              markers={markers}
+              activeSlot={activeSlot}
+              onSelect={selectSlot}
+              photoDataUrl={photoDataUrl}
+            />
           </div>
 
           {/* Grouped parts */}
