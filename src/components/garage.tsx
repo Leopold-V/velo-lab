@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { resolvePart, swapPart } from "@/domain/bike-parts";
 import { checkSwap } from "@/domain/compatibility/check-swap";
@@ -17,7 +15,7 @@ import { SwapCard } from "./swap-card";
 import { SwapExplanation } from "./swap-explanation";
 import { TotalsBar } from "./totals-bar";
 import { useI18n, type MessageKey } from "@/lib/i18n";
-import { SiteHeader } from "./site-header";
+import { AddBikeLink, SiteHeader } from "./site-header";
 import { SLOT_LABEL_KEYS } from "./slot-labels";
 import { clearSavedGarage, loadSavedGarage, saveGarage } from "@/lib/storage";
 
@@ -178,12 +176,7 @@ export function Garage({ catalog }: GarageProps) {
   return (
     <div className="flex min-h-dvh flex-col lg:h-dvh lg:overflow-hidden">
       <SiteHeader active="garage">
-        <Link
-          href="/add"
-          className="hidden h-11 items-center rounded-md px-3 text-sm font-medium text-ink-muted sm:flex"
-        >
-          {t("nav.addBike")}
-        </Link>
+        <AddBikeLink />
         {isSavedBike ? (
           <button
             type="button"

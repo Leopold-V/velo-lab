@@ -15,7 +15,7 @@ import { SLOTS, type Catalog as CatalogData, type Slot } from "@/domain/schemas"
 import { useI18n, type MessageKey } from "@/lib/i18n";
 import { loadSavedGarage } from "@/lib/storage";
 import { FitBadge } from "./fit-badge";
-import { SiteHeader } from "./site-header";
+import { AddBikeLink, SiteHeader } from "./site-header";
 import { SLOT_LABEL_KEYS } from "./slot-labels";
 
 const EYEBROW = "font-mono text-xs uppercase tracking-[0.12em] text-ink-muted";
@@ -78,12 +78,7 @@ export function CatalogPage({ catalog }: { catalog: CatalogData }) {
   return (
     <div className="flex min-h-dvh flex-col lg:h-dvh lg:overflow-hidden">
       <SiteHeader active="catalog">
-        <Link
-          href="/add"
-          className="hidden h-11 items-center rounded-md px-3 text-sm font-medium text-ink-muted sm:flex"
-        >
-          {t("nav.addBike")}
-        </Link>
+        <AddBikeLink />
       </SiteHeader>
 
       <div className="flex min-h-0 flex-1 flex-col px-4 py-6 sm:px-10 lg:py-4">
