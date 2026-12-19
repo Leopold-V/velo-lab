@@ -28,10 +28,10 @@ export function SwapCard({ component, delta, check, selected, onSelect }: SwapCa
         onClick={onSelect}
         className={
           selected
-            ? "w-full rounded-lg border-2 border-signal bg-signal-tint p-4 text-left"
+            ? "w-full rounded-lg border-2 border-signal bg-signal-tint p-3.5 text-left"
             : unfit
-              ? "w-full rounded-lg border border-dashed border-line bg-surface-disabled p-4 text-left"
-              : "w-full rounded-lg border border-line bg-surface p-4 text-left"
+              ? "w-full rounded-lg border border-dashed border-line bg-surface-disabled p-3.5 text-left"
+              : "w-full rounded-lg border border-line bg-surface p-3.5 text-left"
         }
       >
         <span className="flex items-start justify-between gap-3">

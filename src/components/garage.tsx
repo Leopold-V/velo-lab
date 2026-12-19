@@ -120,9 +120,9 @@ export function Garage({ catalog }: GarageProps) {
   }
 
   return (
-    <div className="flex min-h-screen flex-col pb-24">
+    <div className="flex min-h-dvh flex-col lg:h-dvh lg:overflow-hidden">
       {/* Header */}
-      <header className="flex items-center gap-8 border-b border-line bg-surface px-4 py-3 sm:px-10">
+      <header className="flex h-14 shrink-0 items-center gap-8 border-b border-line bg-surface px-4 sm:px-10">
         <p className="font-display text-lg font-bold tracking-[0.18em]">VELO LAB</p>
         <nav aria-label="Main" className="hidden items-center gap-6 text-[15px] md:flex">
           <a
@@ -148,13 +148,15 @@ export function Garage({ catalog }: GarageProps) {
         </button>
       </header>
 
-      <div className="grid flex-1 lg:grid-cols-[minmax(0,1fr)_400px]">
+      <div className="grid flex-1 lg:min-h-0 lg:grid-cols-[minmax(0,1fr)_400px]">
         {/* Garage column */}
-        <div className="px-4 py-6 sm:px-10 sm:py-8">
+        <div className="flex min-h-0 flex-col px-4 py-6 sm:px-10 lg:py-4">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className={EYEBROW}>My garage / 01</p>
-              <h1 className="mt-1 font-display text-4xl font-bold tracking-tight">Daily Driver</h1>
+              <h1 className="mt-0.5 font-display text-3xl font-bold leading-none tracking-tight lg:text-4xl">
+                Daily Driver
+              </h1>
             </div>
             <ul className="flex gap-2" aria-label="Bike standards">
               {["Disc", "12-speed", "12 × 142 mm"].map((chip) => (
@@ -168,15 +170,15 @@ export function Garage({ catalog }: GarageProps) {
             </ul>
           </div>
 
-          <div className="mt-5">
+          <div className="mt-4 lg:min-h-0 lg:flex-1">
             <BikeStage markers={markers} activeSlot={activeSlot} onSelect={selectSlot} />
           </div>
 
           {/* Grouped parts */}
-          <div className="mt-6 grid gap-x-10 gap-y-6 md:grid-cols-3">
+          <div className="mt-4 grid shrink-0 gap-x-10 gap-y-6 md:grid-cols-3 lg:mt-3 lg:gap-y-0">
             {GROUPS.map((group) => (
               <section key={group.label} aria-label={group.label}>
-                <h2 className={`${EYEBROW} border-b border-line pb-2`}>{group.label}</h2>
+                <h2 className={`${EYEBROW} border-b border-line pb-2 lg:pb-1`}>{group.label}</h2>
                 <ul>
                   {group.slots
                     .filter((slot) => bike.parts[slot] !== undefined)
@@ -200,7 +202,7 @@ export function Garage({ catalog }: GarageProps) {
               </section>
             ))}
           </div>
-          <p className="mt-4 text-sm text-ink-muted">
+          <p className="mt-4 text-sm text-ink-muted lg:hidden">
             {totals.identifiedCount} parts identified from the catalog
             {totals.unidentifiedSlots.length > 0
               ? ` · ${totals.unidentifiedSlots.length} unknown, excluded from totals`
@@ -213,14 +215,14 @@ export function Garage({ catalog }: GarageProps) {
         {activeSlot ? (
           <aside
             aria-label="Swap alternatives"
-            className="flex flex-col border-t border-line bg-surface px-4 py-6 sm:px-8 lg:border-l lg:border-t-0"
+            className="flex min-h-0 flex-col border-t border-line bg-surface px-4 py-6 sm:px-8 lg:border-l lg:border-t-0 lg:py-4"
           >
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className={EYEBROW}>
                   Swap · {String(activeMarker?.index ?? 1).padStart(2, "0")}
                 </p>
-                <h2 className="mt-1 font-display text-3xl font-bold tracking-tight">
+                <h2 className="mt-0.5 font-display text-2xl font-bold leading-none tracking-tight lg:text-3xl">
                   {SLOT_LABELS[activeSlot]}
                 </h2>
               </div>
@@ -237,7 +239,11 @@ export function Garage({ catalog }: GarageProps) {
               </button>
             </div>
 
-            <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Sort alternatives">
+            <div
+              className="mt-3 flex shrink-0 flex-wrap gap-2"
+              role="group"
+              aria-label="Sort alternatives"
+            >
               {SORTS.map((s) => (
                 <button
                   key={s.id}
@@ -255,35 +261,37 @@ export function Garage({ catalog }: GarageProps) {
               ))}
             </div>
 
-            <ul className="mt-4 flex flex-col gap-3">
-              {alternatives.map(({ component, delta, check }) => (
-                <SwapCard
-                  key={component.id}
-                  component={component}
-                  delta={delta}
-                  check={check}
-                  selected={previewId === component.id}
-                  onSelect={() => setPreviewId(previewId === component.id ? null : component.id)}
-                />
-              ))}
-            </ul>
-            {alternatives.length === 0 ? (
-              <p className="mt-4 text-sm text-ink-muted">
-                No catalog alternative for this slot yet.
+            <div className="mt-3 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pr-1">
+              <ul className="flex flex-col gap-2.5">
+                {alternatives.map(({ component, delta, check }) => (
+                  <SwapCard
+                    key={component.id}
+                    component={component}
+                    delta={delta}
+                    check={check}
+                    selected={previewId === component.id}
+                    onSelect={() => setPreviewId(previewId === component.id ? null : component.id)}
+                  />
+                ))}
+              </ul>
+              {alternatives.length === 0 ? (
+                <p className="mt-4 text-sm text-ink-muted lg:hidden">
+                  No catalog alternative for this slot yet.
+                </p>
+              ) : null}
+
+              <p className="mt-4 text-sm leading-relaxed text-ink-body">
+                {selected
+                  ? selected.check.status === "incompatible"
+                    ? `The ${selected.component.brand} ${selected.component.model} does not fit this bike — the rules above say why, before you spend anything.`
+                    : `Compatibility for the ${selected.component.brand} ${selected.component.model} is checked by tested rules against your frame and current parts, not guessed. Weights and prices come from the catalog sources.`
+                  : currentComponent
+                    ? `Currently: ${currentComponent.brand} ${currentComponent.model}. Pick an alternative to preview the weight and cost change.`
+                    : "This part is not identified yet, so alternatives are shown without a weight delta."}
               </p>
-            ) : null}
+            </div>
 
-            <p className="mt-5 text-[15px] leading-relaxed text-ink-body">
-              {selected
-                ? selected.check.status === "incompatible"
-                  ? `The ${selected.component.brand} ${selected.component.model} does not fit this bike — the rules above say why, before you spend anything.`
-                  : `Compatibility for the ${selected.component.brand} ${selected.component.model} is checked by tested rules against your frame and current parts, not guessed. Weights and prices come from the catalog sources.`
-                : currentComponent
-                  ? `Currently: ${currentComponent.brand} ${currentComponent.model}. Pick an alternative to preview the weight and cost change.`
-                  : "This part is not identified yet, so alternatives are shown without a weight delta."}
-            </p>
-
-            <div className="mt-6 flex gap-3 lg:mt-auto lg:pt-8">
+            <div className="mt-4 flex shrink-0 gap-3 lg:mt-3">
               <button
                 type="button"
                 disabled={!previewBike}

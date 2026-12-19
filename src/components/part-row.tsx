@@ -20,7 +20,7 @@ export function PartRow({ slotLabel, component, unknownLabel, active, onSelect }
         aria-pressed={active}
         aria-label={`${slotLabel}: ${component ? `${component.brand} ${component.model}` : (unknownLabel ?? "Unknown")}`}
         onClick={onSelect}
-        className="flex min-h-11 w-full items-baseline justify-between gap-3 py-2.5 text-left"
+        className="flex min-h-11 w-full items-baseline justify-between gap-3 py-2.5 text-left lg:min-h-7 lg:py-1 lg:text-[13px] lg:leading-5"
       >
         <span className={`min-w-0 truncate ${active ? "font-semibold text-signal-ink" : ""}`}>
           {component ? (

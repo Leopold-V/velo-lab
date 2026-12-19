@@ -54,8 +54,8 @@ export function TotalsBar({
   const previewing = previewGrams !== null;
   const valueSuffix = valueIsPartial ? "+" : "";
   return (
-    <div className="fixed inset-x-0 bottom-0 z-20 bg-invert-surface text-on-invert">
-      <div className="flex w-full items-center gap-6 px-4 py-3 sm:gap-10 sm:px-10">
+    <div className="sticky bottom-0 z-20 shrink-0 bg-invert-surface text-on-invert lg:static">
+      <div className="flex h-16 w-full items-center gap-6 px-4 sm:gap-10 sm:px-10">
         <Stat label="Total weight">
           {formatKg(currentGrams)}
           {previewing ? <Arrow>{formatKg(previewGrams)}</Arrow> : null}
