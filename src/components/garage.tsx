@@ -4,9 +4,7 @@ import { useMemo, useState } from "react";
 import { resolvePart, swapPart } from "@/domain/bike-parts";
 import { checkSwap } from "@/domain/compatibility/check-swap";
 import { DEMO_BIKE } from "@/domain/demo-bike";
-import { formatEur, formatKg } from "@/domain/format";
 import type { Bike, Catalog, Slot } from "@/domain/schemas";
-import { SLOTS } from "@/domain/schemas";
 import { computeBikeTotals, computeSwapDelta } from "@/domain/totals";
 import { BikeStage, type StageMarker } from "./bike-stage";
 import { PartRow } from "./part-row";
@@ -30,65 +28,91 @@ const SLOT_LABELS: Record<Slot, string> = {
   pedals: "Pedals (pair)",
 };
 
-/** Marker positions on the stage drawing, in percent (drive side, front wheel right). */
-const MARKER_POSITIONS: Record<Slot, { x: number; y: number }> = {
-  wheelset: { x: 76.5, y: 73 },
-  tires: { x: 13, y: 58 },
-  cassette: { x: 23.5, y: 73 },
-  chain: { x: 33, y: 66 },
-  crankset: { x: 41.9, y: 73 },
-  rearDerailleur: { x: 28.5, y: 81 },
-  frontDerailleur: { x: 40, y: 63 },
-  shifters: { x: 77, y: 30 },
-  brakes: { x: 68, y: 47 },
-  handlebar: { x: 73.5, y: 22 },
-  stem: { x: 69.5, y: 29 },
-  seatpost: { x: 35, y: 32 },
-  saddle: { x: 34, y: 24 },
-  pedals: { x: 45.5, y: 81.5 },
-};
+/** Five stage markers as in the mockup: wheels, cassette, crankset, saddle, cockpit. */
+const MARKERS: { slot: Slot; x: number; y: number }[] = [
+  { slot: "wheelset", x: 11, y: 42 },
+  { slot: "cassette", x: 25.5, y: 82 },
+  { slot: "crankset", x: 46, y: 86 },
+  { slot: "saddle", x: 40, y: 14 },
+  { slot: "handlebar", x: 80, y: 20 },
+];
+
+const GROUPS: { label: string; slots: Slot[] }[] = [
+  {
+    label: "Drivetrain",
+    slots: [
+      "crankset",
+      "cassette",
+      "chain",
+      "rearDerailleur",
+      "frontDerailleur",
+      "shifters",
+      "brakes",
+      "pedals",
+    ],
+  },
+  { label: "Wheels", slots: ["wheelset", "tires"] },
+  { label: "Cockpit", slots: ["handlebar", "stem", "seatpost", "saddle"] },
+];
+
+type SortMode = "perGram" | "lightest" | "cheapest";
+const SORTS: { id: SortMode; label: string }[] = [
+  { id: "perGram", label: "€ per gram saved" },
+  { id: "lightest", label: "Lightest" },
+  { id: "cheapest", label: "Cheapest" },
+];
+
+const EYEBROW = "font-mono text-xs uppercase tracking-[0.12em] text-ink-muted";
 
 interface GarageProps {
   catalog: Catalog;
 }
 
 /**
- * Garage view (SPEC §6.2/6.3): bike stage with numbered markers, part list, swap panel with
- * catalog alternatives and compatibility, pinned totals bar. Demo bike until photo onboarding.
+ * Garage + swap, realigned on visual direction A mockup (desktop p.1, mobile p.4):
+ * header nav, garage column with stage and grouped parts, swap panel right, totals bar.
+ * Demo bike (SRAM Force AXS from the catalog) until photo onboarding.
  */
 export function Garage({ catalog }: GarageProps) {
   const [bike, setBike] = useState<Bike>(DEMO_BIKE);
-  const [activeSlot, setActiveSlot] = useState<Slot>("wheelset");
+  const [activeSlot, setActiveSlot] = useState<Slot | null>("wheelset");
   const [previewId, setPreviewId] = useState<string | null>(null);
+  const [sort, setSort] = useState<SortMode>("perGram");
 
   const totals = useMemo(() => computeBikeTotals(bike, catalog), [bike, catalog]);
-  const previewBike = previewId ? swapPart(bike, activeSlot, previewId) : null;
+  const previewBike = previewId && activeSlot ? swapPart(bike, activeSlot, previewId) : null;
   const previewTotals = previewBike ? computeBikeTotals(previewBike, catalog) : null;
 
-  const slotsOnBike = SLOTS.filter((slot) => bike.parts[slot] !== undefined);
-  const markers: StageMarker[] = slotsOnBike.map((slot, i) => ({
-    slot,
+  const markers: StageMarker[] = MARKERS.map((m, i) => ({
+    ...m,
     index: i + 1,
-    label: SLOT_LABELS[slot],
-    ...MARKER_POSITIONS[slot],
+    label: SLOT_LABELS[m.slot],
   }));
+  const activeMarker = markers.find((m) => m.slot === activeSlot);
 
-  const current = resolvePart(bike, catalog, activeSlot);
-  const currentComponent = current.kind === "component" ? current.component : undefined;
-  const alternatives = catalog
-    .filter((c) => c.slot === activeSlot && c.id !== currentComponent?.id)
-    .map((component) => ({
-      component,
-      delta: computeSwapDelta(currentComponent, component),
-      check: checkSwap(bike, catalog, activeSlot, component),
-    }))
-    .sort((a, b) => {
-      const rank = (s: string) => (s === "incompatible" ? 1 : 0);
-      return (
-        rank(a.check.status) - rank(b.check.status) ||
-        a.component.weightGrams - b.component.weightGrams
-      );
-    });
+  const current = activeSlot ? resolvePart(bike, catalog, activeSlot) : null;
+  const currentComponent = current?.kind === "component" ? current.component : undefined;
+  const alternatives = activeSlot
+    ? catalog
+        .filter((c) => c.slot === activeSlot && c.id !== currentComponent?.id)
+        .map((component) => ({
+          component,
+          delta: computeSwapDelta(currentComponent, component),
+          check: checkSwap(bike, catalog, activeSlot, component),
+        }))
+        .sort((a, b) => {
+          const rank = (s: string) => (s === "incompatible" ? 1 : 0);
+          const byRank = rank(a.check.status) - rank(b.check.status);
+          if (byRank !== 0) return byRank;
+          const last = Number.POSITIVE_INFINITY;
+          if (sort === "lightest") return a.component.weightGrams - b.component.weightGrams;
+          if (sort === "cheapest")
+            return (a.delta.swapCostEur ?? last) - (b.delta.swapCostEur ?? last);
+          return (a.delta.eurPerGramSaved ?? last) - (b.delta.eurPerGramSaved ?? last);
+        })
+    : [];
+  const selected = alternatives.find((a) => a.component.id === previewId);
+  const buyUrl = selected?.component.sources[0]?.url;
 
   function selectSlot(slot: Slot) {
     setActiveSlot(slot);
@@ -96,96 +120,216 @@ export function Garage({ catalog }: GarageProps) {
   }
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 pb-32 sm:px-10">
-      <header className="flex items-baseline justify-between gap-4 border-b border-line py-4">
-        <p className="font-display text-lg font-bold tracking-tight">VELO LAB</p>
-        <p className="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">
-          Digital garage
-        </p>
+    <div className="flex min-h-screen flex-col pb-24">
+      {/* Header */}
+      <header className="flex items-center gap-8 border-b border-line bg-surface px-4 py-3 sm:px-10">
+        <p className="font-display text-lg font-bold tracking-[0.18em]">VELO LAB</p>
+        <nav aria-label="Main" className="hidden items-center gap-6 text-[15px] md:flex">
+          <a
+            href="#"
+            aria-current="page"
+            className="border-b-2 border-signal pb-0.5 font-medium text-ink"
+          >
+            Garage
+          </a>
+          <a href="#" className="text-ink-muted">
+            Catalog
+          </a>
+          <a href="#" className="text-ink-muted">
+            Compare
+          </a>
+        </nav>
+        <button
+          type="button"
+          className="ml-auto flex h-11 items-center gap-2 rounded-md border border-line bg-ground px-3 text-sm font-medium text-ink"
+        >
+          Daily Driver<span className="hidden sm:inline"> · Road</span>
+          <span aria-hidden="true">▾</span>
+        </button>
       </header>
 
-      <div className="py-6">
-        <p className="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">
-          Garage · demo bike
-        </p>
-        <h1 className="mt-1 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-          {bike.name}
-        </h1>
-        <p className="mt-2 max-w-2xl text-ink-body">
-          Tap a marker or a part, then try any catalog alternative before you spend a euro. Weights
-          and prices come from the catalog, compatibility from tested rules.
-        </p>
-        <p className="mt-3 font-mono text-sm text-ink-muted">
-          {totals.identifiedCount} parts identified · {formatKg(totals.weightGrams)} ·{" "}
-          {formatEur(totals.valueEur)} list value
-          {totals.unidentifiedSlots.length > 0
-            ? ` · ${totals.unidentifiedSlots.length} unknown, excluded from totals`
-            : ""}
-        </p>
-      </div>
+      <div className="grid flex-1 lg:grid-cols-[minmax(0,1fr)_400px]">
+        {/* Garage column */}
+        <div className="px-4 py-6 sm:px-10 sm:py-8">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className={EYEBROW}>My garage / 01</p>
+              <h1 className="mt-1 font-display text-4xl font-bold tracking-tight">Daily Driver</h1>
+            </div>
+            <ul className="flex gap-2" aria-label="Bike standards">
+              {["Disc", "12-speed", "12 × 142 mm"].map((chip) => (
+                <li
+                  key={chip}
+                  className="rounded-md border border-line bg-surface px-2.5 py-1.5 text-[13px] text-ink-body"
+                >
+                  {chip}
+                </li>
+              ))}
+            </ul>
+          </div>
 
-      <BikeStage markers={markers} activeSlot={activeSlot} onSelect={selectSlot} />
+          <div className="mt-5">
+            <BikeStage markers={markers} activeSlot={activeSlot} onSelect={selectSlot} />
+          </div>
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-2">
-        <section aria-label="Parts">
-          <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">
-            Parts on this bike
-          </h2>
-          <ul className="mt-2">
-            {slotsOnBike.map((slot, i) => {
-              const resolved = resolvePart(bike, catalog, slot);
-              const part = bike.parts[slot];
-              return (
-                <PartRow
-                  key={slot}
-                  index={i + 1}
-                  slotLabel={SLOT_LABELS[slot]}
-                  component={resolved.kind === "component" ? resolved.component : undefined}
-                  unknownLabel={part && "unknown" in part ? (part.label ?? "Unknown") : undefined}
-                  active={slot === activeSlot}
-                  onSelect={() => selectSlot(slot)}
-                />
-              );
-            })}
-          </ul>
-        </section>
-
-        <section aria-label="Swap alternatives">
-          <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">
-            Swap · {SLOT_LABELS[activeSlot]}
-          </h2>
-          <p className="mt-2 text-sm text-ink-body">
-            {currentComponent
-              ? `Currently: ${currentComponent.brand} ${currentComponent.model}.`
-              : "This part is not identified yet, so deltas are shown from zero."}{" "}
-            Alternatives from the catalog, lightest first.
-          </p>
-          <ul className="mt-3 flex flex-col gap-3">
-            {alternatives.map(({ component, delta, check }) => (
-              <SwapCard
-                key={component.id}
-                component={component}
-                delta={delta}
-                check={check}
-                selected={previewId === component.id}
-                onSelect={() => setPreviewId(previewId === component.id ? null : component.id)}
-              />
+          {/* Grouped parts */}
+          <div className="mt-6 grid gap-x-10 gap-y-6 md:grid-cols-3">
+            {GROUPS.map((group) => (
+              <section key={group.label} aria-label={group.label}>
+                <h2 className={`${EYEBROW} border-b border-line pb-2`}>{group.label}</h2>
+                <ul>
+                  {group.slots
+                    .filter((slot) => bike.parts[slot] !== undefined)
+                    .map((slot) => {
+                      const resolved = resolvePart(bike, catalog, slot);
+                      const part = bike.parts[slot];
+                      return (
+                        <PartRow
+                          key={slot}
+                          slotLabel={SLOT_LABELS[slot]}
+                          component={resolved.kind === "component" ? resolved.component : undefined}
+                          unknownLabel={
+                            part && "unknown" in part ? (part.label ?? "Unknown") : undefined
+                          }
+                          active={slot === activeSlot}
+                          onSelect={() => selectSlot(slot)}
+                        />
+                      );
+                    })}
+                </ul>
+              </section>
             ))}
-          </ul>
-          {alternatives.length === 0 ? (
-            <p className="mt-3 text-sm text-ink-muted">No catalog alternative for this slot yet.</p>
-          ) : null}
-        </section>
+          </div>
+          <p className="mt-4 text-sm text-ink-muted">
+            {totals.identifiedCount} parts identified from the catalog
+            {totals.unidentifiedSlots.length > 0
+              ? ` · ${totals.unidentifiedSlots.length} unknown, excluded from totals`
+              : ""}
+            {totals.unpricedSlots.length > 0 ? " · bike value covers priced parts only" : ""}.
+          </p>
+        </div>
+
+        {/* Swap panel */}
+        {activeSlot ? (
+          <aside
+            aria-label="Swap alternatives"
+            className="flex flex-col border-t border-line bg-surface px-4 py-6 sm:px-8 lg:border-l lg:border-t-0"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className={EYEBROW}>
+                  Swap · {String(activeMarker?.index ?? 1).padStart(2, "0")}
+                </p>
+                <h2 className="mt-1 font-display text-3xl font-bold tracking-tight">
+                  {SLOT_LABELS[activeSlot]}
+                </h2>
+              </div>
+              <button
+                type="button"
+                aria-label="Close swap panel"
+                onClick={() => {
+                  setActiveSlot(null);
+                  setPreviewId(null);
+                }}
+                className="flex h-11 w-11 items-center justify-center rounded-md border border-line text-lg text-ink"
+              >
+                ×
+              </button>
+            </div>
+
+            <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Sort alternatives">
+              {SORTS.map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  aria-pressed={sort === s.id}
+                  onClick={() => setSort(s.id)}
+                  className={
+                    sort === s.id
+                      ? "h-9 rounded-pill bg-ink px-3 text-[13px] font-medium text-surface"
+                      : "h-9 rounded-pill border border-line px-3 text-[13px] text-ink"
+                  }
+                >
+                  {s.label}
+                </button>
+              ))}
+            </div>
+
+            <ul className="mt-4 flex flex-col gap-3">
+              {alternatives.map(({ component, delta, check }) => (
+                <SwapCard
+                  key={component.id}
+                  component={component}
+                  delta={delta}
+                  check={check}
+                  selected={previewId === component.id}
+                  onSelect={() => setPreviewId(previewId === component.id ? null : component.id)}
+                />
+              ))}
+            </ul>
+            {alternatives.length === 0 ? (
+              <p className="mt-4 text-sm text-ink-muted">
+                No catalog alternative for this slot yet.
+              </p>
+            ) : null}
+
+            <p className="mt-5 text-[15px] leading-relaxed text-ink-body">
+              {selected
+                ? selected.check.status === "incompatible"
+                  ? `The ${selected.component.brand} ${selected.component.model} does not fit this bike — the rules above say why, before you spend anything.`
+                  : `Compatibility for the ${selected.component.brand} ${selected.component.model} is checked by tested rules against your frame and current parts, not guessed. Weights and prices come from the catalog sources.`
+                : currentComponent
+                  ? `Currently: ${currentComponent.brand} ${currentComponent.model}. Pick an alternative to preview the weight and cost change.`
+                  : "This part is not identified yet, so alternatives are shown without a weight delta."}
+            </p>
+
+            <div className="mt-6 flex gap-3 lg:mt-auto lg:pt-8">
+              <button
+                type="button"
+                disabled={!previewBike}
+                onClick={() => {
+                  if (previewBike) setBike(previewBike);
+                  setPreviewId(null);
+                }}
+                className="h-12 flex-1 rounded-md bg-ink px-4 font-semibold text-surface disabled:opacity-40"
+              >
+                Preview on my bike
+              </button>
+              {buyUrl ? (
+                <a
+                  href={buyUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex h-12 flex-1 items-center justify-center rounded-md border border-ink px-4 font-semibold text-ink"
+                >
+                  Where to buy
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  disabled
+                  className="h-12 flex-1 rounded-md border border-ink px-4 font-semibold text-ink disabled:opacity-40"
+                >
+                  Where to buy
+                </button>
+              )}
+            </div>
+          </aside>
+        ) : null}
       </div>
 
       <TotalsBar
         currentGrams={totals.weightGrams}
         previewGrams={previewTotals ? previewTotals.weightGrams : null}
-        onApply={() => {
-          if (previewBike) setBike(previewBike);
-          setPreviewId(null);
-        }}
-        onReset={() => setPreviewId(null)}
+        swapCostEur={selected ? selected.delta.swapCostEur : null}
+        valueEur={totals.valueEur}
+        previewValueEur={
+          previewTotals && selected?.delta.swapCostEur !== null && selected !== undefined
+            ? previewTotals.valueEur
+            : null
+        }
+        valueIsPartial={totals.unpricedSlots.length > 0}
+        hasSelection={activeSlot !== null}
       />
     </div>
   );
