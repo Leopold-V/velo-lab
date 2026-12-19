@@ -66,10 +66,6 @@ const en = {
   "swap.sortLightest": "Lightest",
   "swap.sortCheapest": "Cheapest",
   "swap.none": "No catalog alternative for this slot yet.",
-  "swap.explainIncompatible":
-    "The {part} does not fit this bike — the rules above say why, before you spend anything.",
-  "swap.explainCompatible":
-    "Compatibility for the {part} is checked by tested rules against your frame and current parts, not guessed. Weights and prices come from the catalog sources.",
   "swap.explainCurrent":
     "Currently: {part}. Pick an alternative to preview the weight and cost change.",
   "swap.explainUnknown":
@@ -78,6 +74,138 @@ const en = {
   "swap.whereToBuy": "Where to buy",
   "swap.alternatives": "Swap alternatives",
   "swap.perGramSaved": "{price} per gram saved",
+  "explain.label": "Why it fits or not",
+  "explain.details": "Details ({count})",
+  "explain.extraTitle": "You'll also need",
+  "explain.speeds.match": "Same speed count as the rest of your drivetrain ({speeds}-speed).",
+  "explain.freehub.supported.wheels":
+    "These wheels' freehub takes your {mount} cassette, so it carries over as is.",
+  "explain.freehub.supported.cassette": "{mount} cassette: it fits your wheels' freehub as is.",
+  "explain.capacity.ok":
+    "{largestCog}-tooth largest cog, with a rear derailleur rated to {maxCog}: it works.",
+  "explain.shifting.match": "Same shifting system across shifters and derailleurs ({system}).",
+  "explain.brakeType.match": "Same braking as your bike: {brakeType}.",
+  "explain.rotorMount.match":
+    "Hubs and rotors share the same mount ({rotorMount}): nothing to adapt.",
+  "explain.axle.front.match": "Same front axle as your fork ({axle}).",
+  "explain.axle.rear.match": "Same rear axle as your frame ({axle}).",
+  "explain.axles.match": "Same axles as your bike: {front} at the front, {rear} at the rear.",
+  "explain.carryOver.wheels":
+    "Same axles as your bike ({rear} at the rear) and a {mount} freehub, so your cassette carries over.",
+  "explain.carryOver.wheelsRotors":
+    "Same axles as your bike ({rear} at the rear) and a {mount} freehub, so your cassette and rotors carry over.",
+  "explain.clearance.ok": "{width} tires, and your frame clears up to {max}.",
+  "explain.tireRim.ok": "{width} tires, within the rim's recommended {range}.",
+  "explain.freehub.swapNeeded.wheels":
+    "Your {mount} cassette needs a different freehub body on these wheels: it exists as an option, bought separately.",
+  "explain.freehub.swapNeeded.cassette":
+    "{mount} cassette: your wheels need a different freehub body, available as an option and bought separately.",
+  "explain.rotorMount.adapterNeeded":
+    "Center Lock hubs with 6-bolt rotors: you need Center Lock to 6-bolt adapters.",
+  "explain.rotorMount.rotorsNeeded": "6-bolt hubs with Center Lock rotors: you need 6-bolt rotors.",
+  "explain.tireRim.narrower":
+    "{width} tires are narrower than the rim's recommended {range}: they fit, but it's not ideal.",
+  "explain.tireRim.wider":
+    "{width} tires are wider than the rim's recommended {range}: they fit, but it's not ideal.",
+  "explain.fallback.warning": "It fits with a caveat: check this point before you buy.",
+  "explain.speeds.mismatch":
+    "A {speeds}-speed part on a {otherSpeeds}-speed drivetrain: it won't shift properly.",
+  "explain.freehub.unsupported.wheels":
+    "These wheels' freehub doesn't take your {mount} cassette, and the catalog lists no matching freehub body for them.",
+  "explain.freehub.unsupported.cassette":
+    "{mount} cassette: your wheels' freehub doesn't take it, and the catalog lists no matching freehub body for them.",
+  "explain.capacity.exceeded":
+    "{largestCog}-tooth largest cog, but the rear derailleur tops out at {maxCog}: it can't reach it.",
+  "explain.shifting.mismatch":
+    "{shifters} shifters with a {derailleur} derailleur: those systems don't work together.",
+  "explain.brakeType.mismatch.wheelsFrame":
+    "Wheels for {brakeType}, but your frame is built for {otherBrakeType}: they won't fit.",
+  "explain.brakeType.mismatch.wheelsBrakes":
+    "Wheels for {brakeType}, but yours are {otherBrakeType}: they can't brake on these wheels.",
+  "explain.brakeType.mismatch.brakesFrame":
+    "These are {brakeType}, but your frame is built for {otherBrakeType}: they won't mount.",
+  "explain.brakeType.mismatch.brakesWheels":
+    "These are {brakeType}, but your wheels are built for {otherBrakeType}: they can't brake on them.",
+  "explain.axle.front.mismatch":
+    "These wheels take a {axle} at the front, your fork a {frameAxle}: they won't fit.",
+  "explain.axle.rear.mismatch":
+    "These wheels take a {axle} at the rear, your frame a {frameAxle}: they won't fit.",
+  "explain.clearance.tooWide": "{width} tires, but your frame only clears {max}: they would rub.",
+  "explain.tireRim.needsTubeless.wheels":
+    "Hookless rims: they need tubeless-ready tires, and yours aren't.",
+  "explain.tireRim.needsTubeless.tires":
+    "These tires aren't tubeless-ready, and your hookless rims take tubeless-ready tires only.",
+  "explain.tireRim.tooNarrowHookless":
+    "{width} tires are below the hookless rim's {min} minimum: not safe to ride.",
+  "explain.slotMismatch": "This part doesn't go in this slot.",
+  "explain.fallback.incompatible": "Our rules say this part doesn't fit your bike.",
+  "explain.unknown.frame": "Your frame's specs aren't on file yet, so we can't check {checks}.",
+  "explain.unknown.unidentified":
+    "Without the exact model of {part} in the catalog, we can't check {checks}.",
+  "explain.unknown.data": "The catalog data doesn't say enough to check {checks}.",
+  "explain.noRules":
+    "We don't check compatibility for this kind of part yet: only weight and price are compared.",
+  "explain.extra.freehub": "{mount} freehub body (sold separately)",
+  "explain.extra.rotorAdapter": "Center Lock to 6-bolt adapters (sold separately)",
+  "explain.extra.rotors6Bolt": "6-bolt rotors (sold separately)",
+  "check.speeds": "the speed count",
+  "check.freehub": "the freehub body",
+  "check.cassette-capacity": "the rear derailleur's capacity",
+  "check.shifting": "the shifting system",
+  "check.brake-type": "the brake type",
+  "check.rotor-mount": "the rotor mount",
+  "check.front-axle": "the front axle",
+  "check.rear-axle": "the rear axle",
+  "check.axles": "the axles",
+  "check.tire-clearance": "the frame's tire clearance",
+  "check.tire-rim": "the tire and rim fit",
+  "check.tubeless": "the tubeless fit",
+  "check.hookless": "whether the rim is hookless",
+  "check.tire-range": "the rim's recommended tire widths",
+  "partRef.frame": "your frame",
+  "partRef.wheelset": "your wheels",
+  "partRef.tires": "your tires",
+  "partRef.cassette": "your cassette",
+  "partRef.chain": "your chain",
+  "partRef.crankset": "your crankset",
+  "partRef.rearDerailleur": "your rear derailleur",
+  "partRef.frontDerailleur": "your front derailleur",
+  "partRef.shifters": "your shifters",
+  "partRef.brakes": "your brakes",
+  "partRef.handlebar": "your handlebar",
+  "partRef.stem": "your stem",
+  "partRef.seatpost": "your seatpost",
+  "partRef.saddle": "your saddle",
+  "partRef.pedals": "your pedals",
+  "std.axle.qr-100": "100 mm quick release",
+  "std.axle.qr-130": "130 mm quick release",
+  "std.axle.qr-135": "135 mm quick release",
+  "std.axle.thru-12x100": "12 × 100 mm thru-axle",
+  "std.axle.thru-15x100": "15 × 100 mm thru-axle",
+  "std.axle.thru-12x142": "12 × 142 mm thru-axle",
+  "std.mount.shimano-hg-10": "Shimano HG 8–10-speed",
+  "std.mount.shimano-hg-11": "Shimano HG",
+  "std.mount.shimano-hg-l2-12": "Shimano HG L2",
+  "std.mount.sram-xdr": "SRAM XDR",
+  "std.mount.campagnolo-fw": "Campagnolo",
+  "std.mount.campagnolo-n3w": "Campagnolo N3W",
+  "std.shifting.shimano-mech-10": "Shimano mechanical 10-speed",
+  "std.shifting.shimano-mech-11": "Shimano mechanical 11-speed",
+  "std.shifting.shimano-mech-12": "Shimano mechanical 12-speed",
+  "std.shifting.shimano-di2-11": "Shimano Di2 11-speed",
+  "std.shifting.shimano-di2-12": "Shimano Di2 12-speed",
+  "std.shifting.sram-mech-10": "SRAM mechanical 10-speed",
+  "std.shifting.sram-mech-11": "SRAM mechanical 11-speed",
+  "std.shifting.sram-etap-11": "SRAM eTap 11-speed",
+  "std.shifting.sram-axs-12": "SRAM AXS 12-speed",
+  "std.shifting.campagnolo-mech-11": "Campagnolo mechanical 11-speed",
+  "std.shifting.campagnolo-mech-12": "Campagnolo mechanical 12-speed",
+  "std.shifting.campagnolo-eps-12": "Campagnolo EPS 12-speed",
+  "std.shifting.campagnolo-wireless-12": "Campagnolo wireless 12-speed",
+  "std.brakeType.disc": "disc brakes",
+  "std.brakeType.rim": "rim brakes",
+  "std.rotorMount.centerlock": "Center Lock",
+  "std.rotorMount.6-bolt": "6-bolt",
   "fit.ok": "Fits your bike",
   "fit.warning": "Fits, but {reason}",
   "fit.warningPlain": "Fits with a caveat",
@@ -334,10 +462,6 @@ const fr: Record<MessageKey, string> = {
   "swap.sortLightest": "Plus léger",
   "swap.sortCheapest": "Moins cher",
   "swap.none": "Pas encore d'alternative au catalogue pour cette pièce.",
-  "swap.explainIncompatible":
-    "Le {part} ne convient pas à ce vélo — les règles ci-dessus disent pourquoi, avant tout achat.",
-  "swap.explainCompatible":
-    "La compatibilité du {part} est vérifiée par des règles testées, par rapport à votre cadre et à vos pièces actuelles, sans deviner. Poids et prix viennent des sources du catalogue.",
   "swap.explainCurrent":
     "Actuellement : {part}. Choisissez une alternative pour voir le changement de poids et de coût.",
   "swap.explainUnknown":
@@ -346,6 +470,143 @@ const fr: Record<MessageKey, string> = {
   "swap.whereToBuy": "Où l'acheter",
   "swap.alternatives": "Alternatives de remplacement",
   "swap.perGramSaved": "{price} par gramme gagné",
+  "explain.label": "Pourquoi ça passe ou non",
+  "explain.details": "Détails ({count})",
+  "explain.extraTitle": "À prévoir en plus",
+  "explain.speeds.match":
+    "Même nombre de vitesses que le reste de votre transmission ({speeds} vitesses).",
+  "explain.freehub.supported.wheels":
+    "Le corps de roue libre de ces roues accepte votre cassette {mount} : elle se remonte telle quelle.",
+  "explain.freehub.supported.cassette":
+    "Cassette {mount} : elle se monte telle quelle sur le corps de roue libre de vos roues.",
+  "explain.capacity.ok":
+    "Grand pignon de {largestCog} dents, dérailleur arrière prévu jusqu'à {maxCog} dents : ça passe.",
+  "explain.shifting.match":
+    "Même système de vitesses pour les leviers et les dérailleurs ({system}).",
+  "explain.brakeType.match": "Même freinage que votre vélo : {brakeType}.",
+  "explain.rotorMount.match": "Moyeux et disques au même standard ({rotorMount}) : rien à adapter.",
+  "explain.axle.front.match": "Même axe avant que votre fourche ({axle}).",
+  "explain.axle.rear.match": "Même axe arrière que votre cadre ({axle}).",
+  "explain.axles.match": "Mêmes axes que votre vélo : {front} à l'avant, {rear} à l'arrière.",
+  "explain.carryOver.wheels":
+    "Mêmes axes que votre vélo ({rear} à l'arrière) et corps de roue libre {mount} : votre cassette se remonte telle quelle.",
+  "explain.carryOver.wheelsRotors":
+    "Mêmes axes que votre vélo ({rear} à l'arrière) et corps de roue libre {mount} : votre cassette et vos disques se remontent tels quels.",
+  "explain.clearance.ok": "Pneus de {width} : votre cadre accepte jusqu'à {max}.",
+  "explain.tireRim.ok": "Pneus de {width}, dans la plage conseillée pour la jante ({range}).",
+  "explain.freehub.swapNeeded.wheels":
+    "Votre cassette {mount} demande un autre corps de roue libre sur ces roues : il existe en option, à acheter en plus.",
+  "explain.freehub.swapNeeded.cassette":
+    "Cassette {mount} : vos roues demandent un autre corps de roue libre, disponible en option et à acheter en plus.",
+  "explain.rotorMount.adapterNeeded":
+    "Moyeux Center Lock et disques 6 trous : il faut des adaptateurs Center Lock vers 6 trous.",
+  "explain.rotorMount.rotorsNeeded":
+    "Moyeux 6 trous et disques Center Lock : il faut des disques 6 trous.",
+  "explain.tireRim.narrower":
+    "Pneus de {width}, plus étroits que la plage conseillée pour la jante ({range}) : ça se monte, mais ce n'est pas l'idéal.",
+  "explain.tireRim.wider":
+    "Pneus de {width}, plus larges que la plage conseillée pour la jante ({range}) : ça se monte, mais ce n'est pas l'idéal.",
+  "explain.fallback.warning": "Ça passe avec une réserve : vérifiez ce point avant d'acheter.",
+  "explain.speeds.mismatch":
+    "Pièce {speeds} vitesses sur une transmission {otherSpeeds} vitesses : le passage des vitesses ne fonctionnera pas.",
+  "explain.freehub.unsupported.wheels":
+    "Le corps de roue libre de ces roues n'accepte pas votre cassette {mount}, et le catalogue ne leur connaît pas de corps adapté.",
+  "explain.freehub.unsupported.cassette":
+    "Cassette {mount} : le corps de roue libre de vos roues ne l'accepte pas, et le catalogue ne leur connaît pas de corps adapté.",
+  "explain.capacity.exceeded":
+    "Grand pignon de {largestCog} dents, mais le dérailleur arrière est limité à {maxCog} : il ne pourra pas monter dessus.",
+  "explain.shifting.mismatch":
+    "Leviers {shifters} et dérailleur {derailleur} : ces systèmes ne fonctionnent pas ensemble.",
+  "explain.brakeType.mismatch.wheelsFrame":
+    "Roues pour {brakeType}, alors que votre cadre est prévu pour {otherBrakeType} : elles ne s'y montent pas.",
+  "explain.brakeType.mismatch.wheelsBrakes":
+    "Roues pour {brakeType}, alors que vous avez des {otherBrakeType} : ils ne pourront pas freiner dessus.",
+  "explain.brakeType.mismatch.brakesFrame":
+    "Ce sont des {brakeType}, alors que votre cadre est prévu pour {otherBrakeType} : ils ne s'y montent pas.",
+  "explain.brakeType.mismatch.brakesWheels":
+    "Ce sont des {brakeType}, alors que vos roues sont prévues pour {otherBrakeType} : ils ne pourront pas freiner dessus.",
+  "explain.axle.front.mismatch":
+    "Ces roues ont un {axle} à l'avant, votre fourche un {frameAxle} : elles ne s'y montent pas.",
+  "explain.axle.rear.mismatch":
+    "Ces roues ont un {axle} à l'arrière, votre cadre un {frameAxle} : elles ne s'y montent pas.",
+  "explain.clearance.tooWide":
+    "Pneus de {width}, mais votre cadre n'accepte que {max} : ils frotteraient.",
+  "explain.tireRim.needsTubeless.wheels":
+    "Jantes hookless : il faut des pneus tubeless-ready, et les vôtres ne le sont pas.",
+  "explain.tireRim.needsTubeless.tires":
+    "Ces pneus ne sont pas tubeless-ready, et vos jantes hookless n'acceptent que des pneus tubeless-ready.",
+  "explain.tireRim.tooNarrowHookless":
+    "Pneus de {width}, sous le minimum de {min} de la jante hookless : à ne pas monter, ce n'est pas sûr.",
+  "explain.slotMismatch": "Cette pièce ne va pas à cet emplacement.",
+  "explain.fallback.incompatible": "D'après nos règles, cette pièce ne convient pas à votre vélo.",
+  "explain.unknown.frame":
+    "Les cotes de votre cadre ne sont pas encore renseignées : impossible de vérifier {checks}.",
+  "explain.unknown.unidentified":
+    "Sans la référence exacte de {part} dans le catalogue, impossible de vérifier {checks}.",
+  "explain.unknown.data": "Le catalogue ne précise pas tout ce qu'il faut pour vérifier {checks}.",
+  "explain.noRules":
+    "Pas de règle de compatibilité pour ce type de pièce pour l'instant : seuls le poids et le prix sont comparés.",
+  "explain.extra.freehub": "Corps de roue libre {mount} (vendu séparément)",
+  "explain.extra.rotorAdapter": "Adaptateurs Center Lock vers 6 trous (vendus séparément)",
+  "explain.extra.rotors6Bolt": "Disques 6 trous (vendus séparément)",
+  "check.speeds": "le nombre de vitesses",
+  "check.freehub": "le corps de roue libre",
+  "check.cassette-capacity": "la capacité du dérailleur arrière",
+  "check.shifting": "le système de vitesses",
+  "check.brake-type": "le type de frein",
+  "check.rotor-mount": "le montage des disques",
+  "check.front-axle": "l'axe avant",
+  "check.rear-axle": "l'axe arrière",
+  "check.axles": "les axes",
+  "check.tire-clearance": "le passage de pneu du cadre",
+  "check.tire-rim": "la compatibilité pneu/jante",
+  "check.tubeless": "la compatibilité tubeless",
+  "check.hookless": "le type de jante (hookless ou non)",
+  "check.tire-range": "la plage de pneus conseillée pour la jante",
+  "partRef.frame": "votre cadre",
+  "partRef.wheelset": "vos roues",
+  "partRef.tires": "vos pneus",
+  "partRef.cassette": "votre cassette",
+  "partRef.chain": "votre chaîne",
+  "partRef.crankset": "votre pédalier",
+  "partRef.rearDerailleur": "votre dérailleur arrière",
+  "partRef.frontDerailleur": "votre dérailleur avant",
+  "partRef.shifters": "vos leviers",
+  "partRef.brakes": "vos freins",
+  "partRef.handlebar": "votre cintre",
+  "partRef.stem": "votre potence",
+  "partRef.seatpost": "votre tige de selle",
+  "partRef.saddle": "votre selle",
+  "partRef.pedals": "vos pédales",
+  "std.axle.qr-100": "blocage rapide 100 mm",
+  "std.axle.qr-130": "blocage rapide 130 mm",
+  "std.axle.qr-135": "blocage rapide 135 mm",
+  "std.axle.thru-12x100": "axe traversant 12 × 100 mm",
+  "std.axle.thru-15x100": "axe traversant 15 × 100 mm",
+  "std.axle.thru-12x142": "axe traversant 12 × 142 mm",
+  "std.mount.shimano-hg-10": "Shimano HG 8–10 vitesses",
+  "std.mount.shimano-hg-11": "Shimano HG",
+  "std.mount.shimano-hg-l2-12": "Shimano HG L2",
+  "std.mount.sram-xdr": "SRAM XDR",
+  "std.mount.campagnolo-fw": "Campagnolo",
+  "std.mount.campagnolo-n3w": "Campagnolo N3W",
+  "std.shifting.shimano-mech-10": "Shimano mécanique 10 vitesses",
+  "std.shifting.shimano-mech-11": "Shimano mécanique 11 vitesses",
+  "std.shifting.shimano-mech-12": "Shimano mécanique 12 vitesses",
+  "std.shifting.shimano-di2-11": "Shimano Di2 11 vitesses",
+  "std.shifting.shimano-di2-12": "Shimano Di2 12 vitesses",
+  "std.shifting.sram-mech-10": "SRAM mécanique 10 vitesses",
+  "std.shifting.sram-mech-11": "SRAM mécanique 11 vitesses",
+  "std.shifting.sram-etap-11": "SRAM eTap 11 vitesses",
+  "std.shifting.sram-axs-12": "SRAM AXS 12 vitesses",
+  "std.shifting.campagnolo-mech-11": "Campagnolo mécanique 11 vitesses",
+  "std.shifting.campagnolo-mech-12": "Campagnolo mécanique 12 vitesses",
+  "std.shifting.campagnolo-eps-12": "Campagnolo EPS 12 vitesses",
+  "std.shifting.campagnolo-wireless-12": "Campagnolo sans fil 12 vitesses",
+  "std.brakeType.disc": "freins à disque",
+  "std.brakeType.rim": "freins sur jante",
+  "std.rotorMount.centerlock": "Center Lock",
+  "std.rotorMount.6-bolt": "6 trous",
   "fit.ok": "Compatible avec votre vélo",
   "fit.warning": "Compatible, mais {reason}",
   "fit.warningPlain": "Compatible avec une réserve",

@@ -6,6 +6,7 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 import { resolvePart, swapPart } from "@/domain/bike-parts";
 import { checkSwap } from "@/domain/compatibility/check-swap";
 import { DEMO_BIKE } from "@/domain/demo-bike";
+import { explainSwap } from "@/domain/explanations";
 import type { PartPosition } from "@/domain/identification";
 import { resolveMarkerPosition } from "@/domain/marker-positions";
 import type { Bike, Catalog, Slot } from "@/domain/schemas";
@@ -13,6 +14,7 @@ import { computeBikeTotals, computeSwapDelta } from "@/domain/totals";
 import { BikeStage, type StageMarker } from "./bike-stage";
 import { PartRow } from "./part-row";
 import { SwapCard } from "./swap-card";
+import { SwapExplanation } from "./swap-explanation";
 import { TotalsBar } from "./totals-bar";
 import { useI18n, type MessageKey } from "@/lib/i18n";
 import { SiteHeader } from "./site-header";
@@ -128,6 +130,16 @@ export function Garage({ catalog }: GarageProps) {
     : [];
   const selected = alternatives.find((a) => a.component.id === previewId);
   const buyUrl = selected?.component.sources[0]?.url;
+  const selectedExplanation =
+    selected && activeSlot
+      ? explainSwap({
+          bike,
+          catalog,
+          slot: activeSlot,
+          candidate: selected.component,
+          check: selected.check,
+        })
+      : null;
 
   function selectSlot(slot: Slot) {
     setActiveSlot(slot);
@@ -370,21 +382,17 @@ export function Garage({ catalog }: GarageProps) {
                 <p className="mt-4 text-sm text-ink-muted lg:hidden">{t("swap.none")}</p>
               ) : null}
 
-              <p className="mt-4 text-sm leading-relaxed text-ink-body">
-                {selected
-                  ? selected.check.status === "incompatible"
-                    ? t("swap.explainIncompatible", {
-                        part: `${selected.component.brand} ${selected.component.model}`,
-                      })
-                    : t("swap.explainCompatible", {
-                        part: `${selected.component.brand} ${selected.component.model}`,
-                      })
-                  : currentComponent
+              {selectedExplanation ? (
+                <SwapExplanation explanation={selectedExplanation} />
+              ) : (
+                <p className="mt-4 text-sm leading-relaxed text-ink-body">
+                  {currentComponent
                     ? t("swap.explainCurrent", {
                         part: `${currentComponent.brand} ${currentComponent.model}`,
                       })
                     : t("swap.explainUnknown")}
-              </p>
+                </p>
+              )}
             </div>
 
             <div className="mt-4 flex shrink-0 gap-3 lg:mt-3">

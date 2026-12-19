@@ -18,6 +18,15 @@ export const compatibilityResultSchema = z.object({
 });
 export type CompatibilityResult = z.infer<typeof compatibilityResultSchema>;
 
+/**
+ * A rule's result with its code narrowed to the rule's exported code list, so a rule cannot
+ * return a code that is missing from that list (and therefore from the explanations).
+ */
+export type RuleResult<Code extends string, ExtraPart extends string = never> = Omit<
+  CompatibilityResult,
+  "code" | "extraParts"
+> & { code: Code; extraParts?: ExtraPart[] };
+
 export const RULE_IDS = [
   "drivetrain-speeds",
   "freehub-body",

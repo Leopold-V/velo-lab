@@ -1,5 +1,5 @@
 import type { CassetteMount, CassetteSpecs } from "@/domain/schemas";
-import type { CompatibilityResult } from "./types";
+import type { RuleResult } from "./types";
 
 interface CassetteInput {
   mount: CassetteSpecs["mount"];
@@ -10,6 +10,18 @@ interface WheelInput {
   alternativeFreehubBodies?: readonly CassetteMount[];
 }
 
+/** Every reason code this rule can return (explanations must cover each one). */
+export const FREEHUB_BODY_CODES = [
+  "freehub-supported",
+  "freehub-swap-needed",
+  "freehub-unsupported",
+  "freehub-unknown",
+] as const;
+export type FreehubBodyCode = (typeof FREEHUB_BODY_CODES)[number];
+
+/** Extra part this rule can ask for: a freehub body for the cassette's mount. */
+export type FreehubBodyExtraPart = `freehub-body:${CassetteMount}`;
+
 /**
  * SPEC §9 "Freehub body": the wheel's freehub must accept the cassette's mount or one of the
  * bodies it also fits (`alsoFits`). If the wheel has an
@@ -18,7 +30,7 @@ interface WheelInput {
 export function checkFreehubBody(
   cassette: CassetteInput | undefined,
   wheel: WheelInput | undefined,
-): CompatibilityResult {
+): RuleResult<FreehubBodyCode, FreehubBodyExtraPart> {
   if (cassette === undefined || wheel === undefined) {
     return { status: "unknown", code: "freehub-unknown" };
   }

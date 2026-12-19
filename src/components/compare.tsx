@@ -11,8 +11,10 @@ import {
 } from "@/domain/catalog-browse";
 import { checkSwap } from "@/domain/compatibility/check-swap";
 import { DEMO_BIKE } from "@/domain/demo-bike";
+import { explainSwap, rankedReasonCodes } from "@/domain/explanations";
 import { formatEur, formatEurPerGram, formatGrams } from "@/domain/format";
 import type { Catalog, Component } from "@/domain/schemas";
+import { renderExplanationItem } from "@/lib/explanation-text";
 import { useI18n, type MessageKey } from "@/lib/i18n";
 import { loadSavedGarage } from "@/lib/storage";
 import { FitBadge } from "./fit-badge";
@@ -181,12 +183,22 @@ export function ComparePage({ catalog }: { catalog: Catalog }) {
                   </th>
                   {rows.map((row) => {
                     const check = checkSwap(bike, catalog, row.component.slot, row.component);
-                    const codes = check.results
-                      .filter((result) => result.status !== "ok" && result.code)
-                      .map((result) => result.code as string);
+                    const codes = rankedReasonCodes(check);
+                    const lead = explainSwap({
+                      bike,
+                      catalog,
+                      slot: row.component.slot,
+                      candidate: row.component,
+                      check,
+                    }).items[0];
                     return (
                       <td key={row.component.id}>
                         <FitBadge status={check.status} codes={codes} />
+                        {lead ? (
+                          <p className="mt-1 text-[13px] leading-snug text-ink-body">
+                            {renderExplanationItem(lead, t, locale)}
+                          </p>
+                        ) : null}
                       </td>
                     );
                   })}

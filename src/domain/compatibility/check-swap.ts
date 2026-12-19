@@ -13,6 +13,10 @@ import { checkTireRim } from "./tire-rim";
 import type { CompatibilityResult, RuleId, SwapCheck, SwapRuleResult } from "./types";
 import { worstStatus } from "./types";
 
+/** Codes `checkSwap` sets itself when the swap is invalid and no rule ran. */
+export const SWAP_CODES = ["candidate-slot-mismatch"] as const;
+export type SwapCode = (typeof SWAP_CODES)[number];
+
 /** The component in each slot of the bike after the swap; `undefined` = unknown or absent. */
 interface SwapContext {
   part<S extends Slot>(slot: S): ComponentOf<S> | undefined;
@@ -140,7 +144,8 @@ export function checkSwap(
   candidate: Component,
 ): SwapCheck {
   if (!isComponentOf(candidate, slot)) {
-    return { status: "incompatible", code: "candidate-slot-mismatch", results: [], extraParts: [] };
+    const code: SwapCode = "candidate-slot-mismatch";
+    return { status: "incompatible", code, results: [], extraParts: [] };
   }
 
   const ctx: SwapContext = {

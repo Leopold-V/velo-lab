@@ -1,10 +1,27 @@
 import type { BrakeType, RotorMount } from "@/domain/schemas";
-import type { CompatibilityResult } from "./types";
+import type { RuleResult } from "./types";
 
 interface DiscInput {
   brakeType: BrakeType;
   rotorMount?: RotorMount;
 }
+
+/** Every reason code this rule can return (explanations must cover each one). */
+export const ROTOR_MOUNT_CODES = [
+  "rotor-mount-match",
+  "rotor-mount-not-applicable",
+  "rotor-mount-adapter-needed",
+  "rotor-mount-rotors-needed",
+  "rotor-mount-unknown",
+] as const;
+export type RotorMountCode = (typeof ROTOR_MOUNT_CODES)[number];
+
+/** Extra parts this rule can ask for. */
+export const ROTOR_MOUNT_EXTRA_PARTS = [
+  "rotor-adapter:centerlock-to-6-bolt",
+  "rotors:6-bolt",
+] as const;
+export type RotorMountExtraPart = (typeof ROTOR_MOUNT_EXTRA_PARTS)[number];
 
 /**
  * SPEC §9 "Rotor mount": the wheel hub's rotor interface vs the rotors of the brake set.
@@ -15,7 +32,7 @@ interface DiscInput {
 export function checkRotorMount(
   wheel: DiscInput | undefined,
   brakes: DiscInput | undefined,
-): CompatibilityResult {
+): RuleResult<RotorMountCode, RotorMountExtraPart> {
   if (wheel === undefined || brakes === undefined) {
     return { status: "unknown", code: "rotor-mount-unknown" };
   }
