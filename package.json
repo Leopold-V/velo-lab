@@ -12,7 +12,8 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "npm run lint && npm run typecheck && npm run format:check && npm run test"
+    "check": "npm run lint && npm run typecheck && npm run format:check && npm run test",
+    "eval": "tsx --conditions=react-server scripts/eval-identification.ts"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
@@ -22,6 +23,7 @@
     "openai": "^7.79.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -34,7 +36,9 @@
     "eslint-config-next": "16.5.3",
     "eslint-config-prettier": "^10.2.0",
     "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
     "tailwindcss": "4.3.5",
+    "tsx": "^4.23.16",
     "typescript": "^5",
     "vitest": "^5.1.2"
   },

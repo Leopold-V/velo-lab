@@ -37,6 +37,13 @@ npm run dev                  # http://localhost:3000
 | `npm run format`    | Format all files with Prettier                 |
 | `npm test`          | Run unit tests (Vitest)                        |
 | `npm run check`     | Lint + typecheck + format check + tests, in CI |
+| `npm run eval`      | Measure photo identification accuracy          |
+
+## Evaluation
+
+Identification accuracy is measured on our own labelled photos with `npm run eval` (brand and model
+accuracy per part, latency, token usage). Photos and results stay local; see
+[eval/README.md](./eval/README.md) for the step-by-step guide.
 
 ## License
 

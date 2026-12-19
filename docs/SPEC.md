@@ -187,6 +187,8 @@ interface Identification {
 }
 ```
 
+- The response is `{ "identifications": Identification[] }`, one entry per visible slot (wrapped
+  in an object because JSON mode only guarantees a top-level object; a bare array is also accepted).
 - Invalid JSON → one retry with the validation error fed back; then treat slot as unknown.
 - **Catalog matching:** deterministic fuzzy match on brand + modelCode + model
   (`src/domain/matching`). The VLM never picks catalog IDs directly.
@@ -251,7 +253,10 @@ The identification step is the main technical risk; measure it.
 - **Dataset:** `eval/` with ≥ 20 labelled photos (own bike, friends', bike shop), each with
   ground-truth brand/model per visible slot. Photos must be our own or used with permission.
 - **Script:** `npm run eval` runs identification on the dataset and reports brand accuracy,
-  model accuracy and per-slot results, plus average latency and token cost.
+  model accuracy and per-slot results, plus average latency and token cost. Photos, labels and
+  results are git-ignored (the repo is public); guide in `eval/README.md`.
+- **Matching:** names are compared ignoring case, spaces, accents and punctuation; a matching
+  engraved model code counts as a correct model.
 - **MVP targets:** ≥ 85 % brand accuracy and ≥ 60 % model accuracy on visible drivetrain parts.
   Below target → lean harder on close-up prompts and user confirmation.
 - Results are published in the README (counts towards the "technological implementation" score).
