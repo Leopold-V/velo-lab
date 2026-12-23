@@ -18,6 +18,7 @@ import {
 } from "@/domain/merge-identifications";
 import { createTokenFactoryClient } from "@/lib/ai/client";
 import { identifyComponents } from "@/lib/ai/identify";
+import { runRound3 } from "@/lib/ai/experiment";
 import { describeAiError } from "@/lib/ai/describe-error";
 import { summarizeIdentifications } from "@/lib/ai/summarize-identifications";
 import { matchBike } from "@/domain/bike-matching";
@@ -110,6 +111,18 @@ export async function POST(request: Request): Promise<Response> {
 
   try {
     const client = createTokenFactoryClient(visionEnv);
+    // THROWAWAY experiment, runs beside the normal identification.
+    const wholePhoto = decoded.find((photo) => photo.kind === "whole");
+    const experiment = wholePhoto?.bytes
+      ? runRound3(
+          client,
+          visionEnv.NEBIUS_VISION_MODEL,
+          { data: wholePhoto.bytes, mimeType: "image/jpeg" },
+          wholePhoto.details
+            .filter((bytes) => bytes !== null)
+            .map((data) => ({ data, mimeType: "image/jpeg" as const })),
+        )
+      : Promise.resolve();
     const groups: IdentificationGroup[] = [];
     const rotorObservations: (RotorObservation | undefined)[] = [];
     const markings: string[] = [];
@@ -155,6 +168,7 @@ export async function POST(request: Request): Promise<Response> {
       rotorObservations.push(result.rotorMount);
       markings.push(...result.markings);
     }
+    await experiment;
     const identifications = mergeIdentifications(groups);
     // Ids from our own list only: the markings themselves are photo content and stay out of the logs.
     const bikes = matchBike({ markings, identifications }, getBikeBuilds(), getCatalog());
