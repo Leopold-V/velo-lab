@@ -14,29 +14,55 @@ import { slotSchema } from "./schemas/slot";
  * and the identifications are simulated — the UI must say so.
  */
 
+/** Enlarged crops sent with the whole-bike photo: top left, top right, bottom left, bottom right. */
+export const DETAIL_CROP_COUNT = 4;
+
 export const identifyPhotoSchema = z.object({
   imageDataUrl: jpegDataUrlSchema,
   kind: photoKindSchema,
   /** Set when the review screen asks for a close-up of one specific part. */
   targetSlot: slotSchema.optional(),
+  /**
+   * Whole-bike photo only: overlapping crops of the same photo at full resolution, so the model
+   * can read small markings. All four or none. Not extra photos: they don't count in MAX_PHOTOS.
+   */
+  detailDataUrls: z.array(jpegDataUrlSchema).length(DETAIL_CROP_COUNT).optional(),
 });
 export type IdentifyPhoto = z.infer<typeof identifyPhotoSchema>;
 
 /** Total base64 budget across the batch; the route answers 413 beyond it. */
 export const MAX_IDENTIFY_PAYLOAD_CHARS = 4_500_000;
 
+function photoChars(photo: { imageDataUrl: string; detailDataUrls?: string[] }): number {
+  return (photo.detailDataUrls ?? []).reduce(
+    (total, url) => total + url.length,
+    photo.imageDataUrl.length,
+  );
+}
+
+/** Leaves room for the JSON around the photos: Vercel refuses request bodies over 4.5 MB. */
+const DETAIL_BUDGET_CHARS = 4_200_000;
+
+/** Drop the detail crops when the batch would be too heavy: the photos themselves come first. */
+export function fitDetailCrops(photos: IdentifyPhoto[]): IdentifyPhoto[] {
+  const total = photos.reduce((sum, photo) => sum + photoChars(photo), 0);
+  if (total <= DETAIL_BUDGET_CHARS) return photos;
+  return photos.map((photo) => ({ ...photo, detailDataUrls: undefined }));
+}
+
 export const identifyRequestSchema = z
   .union([
     z.object({ photos: z.array(identifyPhotoSchema).min(1).max(MAX_PHOTOS) }),
     // Legacy single-photo shape, kept so older clients keep working.
-    z.object({ imageDataUrl: jpegDataUrlSchema }).transform((value) => ({
-      photos: [{ imageDataUrl: value.imageDataUrl, kind: "whole" as const }],
-    })),
+    z
+      .object({ imageDataUrl: jpegDataUrlSchema })
+      .transform((value): { photos: IdentifyPhoto[] } => ({
+        photos: [{ imageDataUrl: value.imageDataUrl, kind: "whole" }],
+      })),
   ])
   .refine(
     ({ photos }) =>
-      photos.reduce((total, photo) => total + photo.imageDataUrl.length, 0) <=
-      MAX_IDENTIFY_PAYLOAD_CHARS,
+      photos.reduce((total, photo) => total + photoChars(photo), 0) <= MAX_IDENTIFY_PAYLOAD_CHARS,
     { message: "Photo payload too large" },
   );
 export type IdentifyRequest = z.infer<typeof identifyRequestSchema>;

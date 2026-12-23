@@ -80,6 +80,21 @@ describe("identificationResponseSchema", () => {
     ).toBe(false);
   });
 
+  it("ignores entries without a slot of ours and keeps the others", () => {
+    const parsed = identificationResponseSchema.parse({
+      markings: ["CANYON (down tube)"],
+      identifications: [{ ...cassette, slot: "frame" }, cassette],
+    });
+    expect(parsed.identifications.map((item) => item.slot)).toEqual([cassette.slot]);
+  });
+
+  it("still rejects an answer made only of unknown slots, or with a broken known slot", () => {
+    const onlyFrame = { identifications: [{ ...cassette, slot: "frame" }] };
+    expect(identificationResponseSchema.safeParse(onlyFrame).success).toBe(false);
+    const broken = { identifications: [{ slot: cassette.slot }, cassette] };
+    expect(identificationResponseSchema.safeParse(broken).success).toBe(false);
+  });
+
   it("wraps a bare array", () => {
     expect(identificationResponseSchema.parse([cassette]).identifications).toHaveLength(1);
   });

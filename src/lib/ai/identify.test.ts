@@ -87,6 +87,18 @@ describe("buildIdentifyMessages", () => {
     expect(content[0].text).toMatch(/Photo 2: a close-up/);
   });
 
+  it("describes the enlarged crops between the whole bike and the close-ups", () => {
+    const messages = buildIdentifyMessages({
+      wholeBike: jpeg(1),
+      details: [jpeg(2), jpeg(3), jpeg(4), jpeg(5)],
+      closeUps: [jpeg(6)],
+    });
+    const text = JSON.stringify(messages[1]?.content);
+    expect(text).toMatch(/Photo 2: photo 1 enlarged, top left/);
+    expect(text).toMatch(/Photo 5: photo 1 enlarged, bottom right/);
+    expect(text).toMatch(/Photo 6: a close-up/);
+  });
+
   it("rejects more than 6 close-ups", () => {
     const closeUps = Array.from({ length: 7 }, (_, i) => jpeg(i));
     expect(() => buildIdentifyMessages({ wholeBike: jpeg(0), closeUps })).toThrow();
