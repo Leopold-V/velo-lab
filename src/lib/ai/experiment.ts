@@ -6,56 +6,49 @@ import { buildIdentifyMessages, parseIdentifyAnswer, toDataUrl, type InputImage 
 import { summarizeIdentifications } from "./summarize-identifications";
 
 /**
- * THROWAWAY (branch test/identify-variants, never merged): runs several ways of asking on the same
- * photo and logs one comparable line per variant. No photo content or free text is logged.
+ * THROWAWAY (branch test/identify-variants, never merged). Round 2: does sending crops of the
+ * full-resolution photo help, and how stable are the answers? Each variant runs several times.
+ * No photo content or free text is logged, only which of a few expected bike words were read.
  */
 
-const EVIDENCE_FIRST_PROMPT = `You are an expert road-bike mechanic. Look at the photo and name the bike's components.
+const READ_FIRST_PROMPT = `You are an expert road-bike mechanic. Photo 1 shows a whole bike. The next photos are enlarged, overlapping crops of photo 1 (top left, top right, bottom left, bottom right): use them to read small text.
 
-Work in this order:
-1. Read every marking on the bike itself: frame, rims, tire sidewalls, crank, derailleurs, levers, saddle. Text may be rotated, curved or upside down.
-2. Recognise unmarked parts by their shape: battery on the derailleur, lever hoods, chainring and crank design.
-3. Name the brand, and the model or group when you can. The rider corrects mistakes afterwards, so a likely answer with "low" confidence is useful; an empty one is not.
+First read every marking on the bike itself: frame, rims, tire sidewalls, crank, derailleurs, levers, saddle. Text may be rotated, curved or upside down. Then identify the components from those markings and from distinctive shapes.
 
-Then output one JSON object:
-{"identifications":[{"slot":"...","evidence":"what you read or recognised","brand":"..." or null,"model":"..." or null,"modelCode":null,"speeds":null,"confidence":"high"|"medium"|"low","position":{"x":0.0,"y":0.0}}]}
+Output one JSON object only:
+{"markings":["exact text (where)"],"identifications":[{"slot":"...","evidence":"marking or shape","brand":"..." or null,"model":"..." or null,"modelCode":null,"speeds":null,"confidence":"high"|"medium"|"low","position":{"x":0.0,"y":0.0}}]}
 
-Allowed slots: ${SLOTS.join(", ")}. One entry per visible slot. x and y are fractions of the image width and height. Fill modelCode only when it is printed on the part. Never give weights or prices.`;
+Rules:
+- "high" only when you quote a marking that names the brand or model. "medium" when a distinctive shape supports it: say which. "low" for a guess. If two brands are equally plausible, use null.
+- Do not fall back on the most common brand. Compare the shapes: SRAM AXS derailleurs carry their own small battery on the derailleur; Shimano Di2 derailleurs have no battery on them.
+- Allowed slots: ${SLOTS.join(", ")}. One entry per visible slot.
+- x and y are fractions of the width and height of photo 1.
+- Never give weights or prices.`;
 
-const READ_PROMPT = `You are an expert road-bike mechanic. List every marking you can read on this bike (they may be rotated or curved: frame, rims, tire sidewalls, crank, derailleurs, levers, saddle). Then, for each visible component, say the most likely brand and model or groupset and why, and roughly where it is in the photo as fractions of width and height. Ignore everything that is not the bike.`;
-
-const NO_THINKING = { chat_template_kwargs: { enable_thinking: false } };
+const EXPECTED_WORDS = ["canyon", "ultimate", "schwalbe", "elite", "sram", "rival", "wahoo"];
+const DEEPSEEK = "deepseek-ai/DeepSeek-V4.1-Flash-1017";
 
 interface Variant {
   name: string;
   model?: string;
-  prompt: "current" | "evidence-first" | "two-step";
-  jsonMode: boolean;
-  extra?: Record<string, unknown>;
+  prompt: "current" | "read-first";
+  tiles: boolean;
+  runs: number;
 }
 
 const VARIANTS: Variant[] = [
-  { name: "A-current", prompt: "current", jsonMode: true },
-  { name: "B-current-nothink", prompt: "current", jsonMode: true, extra: NO_THINKING },
-  { name: "C-evidence-json", prompt: "evidence-first", jsonMode: true },
-  { name: "D-evidence-nojson", prompt: "evidence-first", jsonMode: false },
+  { name: "whole-current", prompt: "current", tiles: false, runs: 2 },
+  { name: "tiles-current", prompt: "current", tiles: true, runs: 3 },
+  { name: "tiles-read-first", prompt: "read-first", tiles: true, runs: 3 },
   {
-    name: "E-evidence-nojson-nothink",
-    prompt: "evidence-first",
-    jsonMode: false,
-    extra: NO_THINKING,
-  },
-  { name: "F-two-step-nothink", prompt: "two-step", jsonMode: false, extra: NO_THINKING },
-  { name: "G-kimi", model: "moonshotai/Kimi-K3.1-Pro", prompt: "evidence-first", jsonMode: false },
-  {
-    name: "H-deepseek",
-    model: "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    prompt: "evidence-first",
-    jsonMode: false,
+    name: "deepseek-tiles-read-first",
+    model: DEEPSEEK,
+    prompt: "read-first",
+    tiles: true,
+    runs: 2,
   },
 ];
 
-/** The JSON object inside an answer that may carry reasoning or prose around it. */
 function extractJson(text: string): string {
   const start = text.indexOf("{");
   const end = text.lastIndexOf("}");
@@ -65,75 +58,70 @@ function extractJson(text: string): string {
 async function runVariant(
   client: OpenAI,
   defaultModel: string,
-  image: InputImage,
+  whole: InputImage,
+  tiles: InputImage[],
   variant: Variant,
+  run: number,
 ): Promise<Identification[]> {
-  const model = variant.model ?? defaultModel;
+  const name = `${variant.name}#${run}`;
+  const closeUps = variant.tiles ? tiles : [];
+  const messages: ChatCompletionMessageParam[] =
+    variant.prompt === "current"
+      ? buildIdentifyMessages({ wholeBike: whole, closeUps })
+      : [
+          {
+            role: "user",
+            content: [
+              ...[whole, ...closeUps].map((image) => ({
+                type: "image_url" as const,
+                image_url: { url: toDataUrl(image) },
+              })),
+              { type: "text", text: READ_FIRST_PROMPT },
+            ],
+          },
+        ];
   const start = Date.now();
-  let tokensIn = 0;
-  let tokensOut = 0;
-  const ask = async (messages: ChatCompletionMessageParam[], jsonMode: boolean) => {
-    const completion = await client.chat.completions.create({
-      model,
-      messages,
-      max_tokens: 12_000,
-      temperature: 0,
-      ...(jsonMode ? { response_format: { type: "json_object" as const } } : {}),
-      ...variant.extra,
-    });
-    tokensIn += completion.usage?.prompt_tokens ?? 0;
-    tokensOut += completion.usage?.completion_tokens ?? 0;
-    const choice = completion.choices[0];
-    return { text: choice?.message.content ?? "", finish: choice?.finish_reason ?? "none" };
-  };
-  const photo = (text: string): ChatCompletionMessageParam => ({
-    role: "user",
-    content: [
-      { type: "image_url", image_url: { url: toDataUrl(image) } },
-      { type: "text", text },
-    ],
-  });
   try {
-    let answer: { text: string; finish: string };
-    if (variant.prompt === "current") {
-      answer = await ask(
-        buildIdentifyMessages({ wholeBike: image, closeUps: [] }),
-        variant.jsonMode,
-      );
-    } else if (variant.prompt === "evidence-first") {
-      answer = await ask([photo(EVIDENCE_FIRST_PROMPT)], variant.jsonMode);
-    } else {
-      const notes = await ask([photo(READ_PROMPT)], false);
-      answer = await ask(
-        [
-          photo(READ_PROMPT),
-          { role: "assistant", content: notes.text },
-          { role: "user", content: EVIDENCE_FIRST_PROMPT },
-        ],
-        false,
-      );
-    }
-    const parsed = parseIdentifyAnswer(extractJson(answer.text));
-    const stats = `ms=${Date.now() - start} in=${tokensIn} out=${tokensOut} finish=${answer.finish}`;
+    const completion = await client.chat.completions.create({
+      model: variant.model ?? defaultModel,
+      messages,
+      max_tokens: 16_000,
+      temperature: 0,
+      response_format: { type: "json_object" },
+    });
+    const text = completion.choices[0]?.message.content ?? "";
+    const read = EXPECTED_WORDS.filter((word) => text.toLowerCase().includes(word));
+    const stats = `images=${1 + closeUps.length} ms=${Date.now() - start} in=${completion.usage?.prompt_tokens} out=${completion.usage?.completion_tokens} finish=${completion.choices[0]?.finish_reason} words=${read.join(",") || "none"}`;
+    const parsed = parseIdentifyAnswer(extractJson(text));
     if (!parsed.ok) {
-      console.warn(`variant ${variant.name}: ${stats} INVALID chars=${answer.text.length}`);
+      const reason = parsed.error.replace(/\s+/g, " ").slice(0, 200);
+      console.warn(`round2 ${name}: ${stats} INVALID ${reason}`);
       return [];
     }
-    console.info(`variant ${variant.name}: ${stats} ${summarizeIdentifications(parsed.value)}`);
+    console.info(`round2 ${name}: ${stats} ${summarizeIdentifications(parsed.value)}`);
     return parsed.value;
   } catch (error) {
-    console.error(`variant ${variant.name}: FAILED ${describeAiError(error)}`);
+    console.error(`round2 ${name}: FAILED ${describeAiError(error)}`);
     return [];
   }
 }
 
-/** Run all variants in parallel; return the answer that names the most parts. */
+/** Run everything in parallel; show the first usable "tiles-read-first" answer on screen. */
 export async function runIdentifyExperiment(
   client: OpenAI,
   model: string,
-  image: InputImage,
+  whole: InputImage,
+  tiles: InputImage[],
 ): Promise<Identification[]> {
-  const answers = await Promise.all(VARIANTS.map((v) => runVariant(client, model, image, v)));
-  const named = (items: Identification[]) => items.filter((item) => item.brand).length;
-  return answers.reduce((best, next) => (named(next) > named(best) ? next : best), []);
+  const jobs = VARIANTS.flatMap((variant) =>
+    Array.from({ length: variant.runs }, (_, i) => ({ variant, run: i + 1 })),
+  );
+  const answers = await Promise.all(
+    jobs.map(async ({ variant, run }) => ({
+      variant,
+      items: await runVariant(client, model, whole, tiles, variant, run),
+    })),
+  );
+  const usable = answers.filter((answer) => answer.items.length > 0);
+  return (usable.find((a) => a.variant.name === "tiles-read-first") ?? usable[0])?.items ?? [];
 }

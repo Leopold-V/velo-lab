@@ -98,10 +98,8 @@ export function AddBike() {
         body: JSON.stringify({
           photos: [
             { imageDataUrl: photo.identifyDataUrl, kind: "whole" },
-            ...closeUps.map((closeUp) => ({
-              imageDataUrl: closeUp.photo.identifyDataUrl,
-              kind: closeUp.kind,
-            })),
+            // THROWAWAY (test branch): crops of the same photo instead of close-ups.
+            ...photo.tileDataUrls.map((imageDataUrl) => ({ imageDataUrl, kind: "other" })),
           ],
         }),
       });

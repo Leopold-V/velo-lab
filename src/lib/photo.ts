@@ -11,6 +11,8 @@ export interface ProcessedPhoto {
   storageDataUrl: string;
   width: number;
   height: number;
+  /** THROWAWAY (test branch): four overlapping crops from the full-resolution original. */
+  tileDataUrls: string[];
 }
 
 /** Machine-readable code; the UI translates it (src/lib/i18n.tsx). */
@@ -91,6 +93,39 @@ function encodeJpeg(
   return canvas.toDataURL("image/jpeg", quality);
 }
 
+/** THROWAWAY (test branch): 2 x 2 overlapping crops at up to 1280 px each. Re-encoded, so no EXIF. */
+async function encodeTiles(file: File): Promise<string[]> {
+  const full = await createImageBitmap(file);
+  try {
+    const width = Math.round(full.width * 0.56);
+    const height = Math.round(full.height * 0.56);
+    const scale = Math.min(1, 1280 / Math.max(width, height));
+    return [0, 1].flatMap((row) =>
+      [0, 1].map((column) => {
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(width * scale);
+        canvas.height = Math.round(height * scale);
+        const context = canvas.getContext("2d");
+        if (!context) throw new PhotoError("prepare-failed");
+        context.drawImage(
+          full,
+          column * (full.width - width),
+          row * (full.height - height),
+          width,
+          height,
+          0,
+          0,
+          canvas.width,
+          canvas.height,
+        );
+        return canvas.toDataURL("image/jpeg", 0.8);
+      }),
+    );
+  } finally {
+    full.close();
+  }
+}
+
 export async function processBikePhoto(file: File): Promise<ProcessedPhoto> {
   if (!file.type.startsWith("image/") && !isHeic(file)) {
     throw new PhotoError("not-an-image");
@@ -110,6 +145,7 @@ export async function processBikePhoto(file: File): Promise<ProcessedPhoto> {
       storageDataUrl: encodeJpeg(source, 900, 0.72),
       width: source.width,
       height: source.height,
+      tileDataUrls: await encodeTiles(file),
     };
   } catch {
     throw new PhotoError("prepare-failed");

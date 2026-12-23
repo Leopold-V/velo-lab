@@ -108,13 +108,20 @@ export async function POST(request: Request): Promise<Response> {
     const client = createTokenFactoryClient(visionEnv);
     const groups: IdentificationGroup[] = [];
     const rotorObservations: (RotorObservation | undefined)[] = [];
-    // THROWAWAY experiment branch: whole-bike photo through every variant, close-ups ignored.
+    // THROWAWAY experiment branch: whole-bike photo and its crops through every variant.
     const whole = decoded.find((photo) => photo.kind === "whole");
     if (whole?.bytes) {
-      const identifications = await runIdentifyExperiment(client, visionEnv.NEBIUS_VISION_MODEL, {
-        data: whole.bytes,
-        mimeType: "image/jpeg",
-      });
+      const tiles = decoded.flatMap((photo) =>
+        photo.kind !== "whole" && photo.bytes
+          ? [{ data: photo.bytes, mimeType: "image/jpeg" as const }]
+          : [],
+      );
+      const identifications = await runIdentifyExperiment(
+        client,
+        visionEnv.NEBIUS_VISION_MODEL,
+        { data: whole.bytes, mimeType: "image/jpeg" },
+        tiles,
+      );
       return Response.json(
         identifyResponseSchema.parse({
           demo: false,
