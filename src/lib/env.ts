@@ -69,7 +69,11 @@ export function getVisionEnv(): VisionEnv {
  */
 export function getVisionEnvOrNull(): VisionEnv | null {
   try {
-    return parseVisionEnv(process.env);
+    // THROWAWAY (test branch): the variable may only be set for Production.
+    return parseVisionEnv({
+      ...process.env,
+      NEBIUS_VISION_MODEL: process.env.NEBIUS_VISION_MODEL || "nvidia/Nemotron-3.5-Super-VL",
+    });
   } catch {
     return null;
   }
