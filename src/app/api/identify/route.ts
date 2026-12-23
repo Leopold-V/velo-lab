@@ -18,6 +18,7 @@ import {
 } from "@/domain/merge-identifications";
 import { createTokenFactoryClient } from "@/lib/ai/client";
 import { identifyComponents } from "@/lib/ai/identify";
+import { runIdentifyExperiment } from "@/lib/ai/experiment";
 import { describeAiError } from "@/lib/ai/describe-error";
 import { summarizeIdentifications } from "@/lib/ai/summarize-identifications";
 import { getVisionEnvOrNull } from "@/lib/env";
@@ -107,6 +108,22 @@ export async function POST(request: Request): Promise<Response> {
     const client = createTokenFactoryClient(visionEnv);
     const groups: IdentificationGroup[] = [];
     const rotorObservations: (RotorObservation | undefined)[] = [];
+    // THROWAWAY experiment branch: whole-bike photo through every variant, close-ups ignored.
+    const whole = decoded.find((photo) => photo.kind === "whole");
+    if (whole?.bytes) {
+      const identifications = await runIdentifyExperiment(client, visionEnv.NEBIUS_VISION_MODEL, {
+        data: whole.bytes,
+        mimeType: "image/jpeg",
+      });
+      return Response.json(
+        identifyResponseSchema.parse({
+          demo: false,
+          identifications: mergeIdentifications([
+            { kind: "whole", photoIndex: 0, identifications },
+          ]),
+        }),
+      );
+    }
     for (const [photoIndex, photo] of decoded.entries()) {
       // bytes checked non-null above; the guard keeps TypeScript honest without assertions.
       if (!photo.bytes) continue;
