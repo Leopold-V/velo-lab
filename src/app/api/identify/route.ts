@@ -18,6 +18,7 @@ import {
 } from "@/domain/merge-identifications";
 import { createTokenFactoryClient } from "@/lib/ai/client";
 import { identifyComponents } from "@/lib/ai/identify";
+import { describeAiError } from "@/lib/ai/describe-error";
 import { getVisionEnvOrNull } from "@/lib/env";
 import { identifyRateLimiter } from "@/lib/rate-limit";
 
@@ -126,6 +127,9 @@ export async function POST(request: Request): Promise<Response> {
         `identify: kind=${photo.kind} model=${result.model} attempts=${result.attempts} latencyMs=${result.latencyMs} tokens=${result.usage.totalTokens} ok=${result.ok}`,
       );
       if (!result.ok) {
+        console.warn(
+          `identify: invalid model answer kind=${photo.kind} error=${result.error.slice(0, 300)}`,
+        );
         return Response.json(
           { error: "The vision model could not read a photo. Try a clearer drive-side shot." },
           { status: 502 },
@@ -141,7 +145,9 @@ export async function POST(request: Request): Promise<Response> {
         rotorMount: mergeRotorObservations(rotorObservations),
       }),
     );
-  } catch {
+  } catch (error) {
+    // Error class, HTTP status and provider message only: never the request body (SPEC §8.3).
+    console.error(`identify: Token Factory call failed: ${describeAiError(error)}`);
     return Response.json(
       { error: "Identification is unavailable right now. Your photos were not stored." },
       { status: 502 },
