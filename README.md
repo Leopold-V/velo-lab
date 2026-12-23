@@ -4,7 +4,7 @@
 
 Velo Lab is a digital garage for cyclists. Take a photo of your bike, and a vision-language model
 identifies its components. Then swap any part (wheels, groupset, tires, saddle…) and instantly see
-the difference in weight and price, with compatibility checks and the best current prices.
+the difference in weight and price, with compatibility checks you can trust.
 
 Built for the [Nebius AI Builder Hackathon](https://nebiusaibuilderhackathon.devpost.com/).
 
@@ -12,9 +12,15 @@ Built for the [Nebius AI Builder Hackathon](https://nebiusaibuilderhackathon.dev
 
 ## How Nebius is used
 
-- **Nebius Token Factory**: a vision-language model identifies components from photos, and a text
-  model explains compatibility and swap results. All inference goes directly through the
-  Token Factory API.
+- **Nebius Token Factory**: a vision-language model identifies the bike's components from one photo
+  (brand, model, confidence and the visual evidence for each part). The call goes directly to the
+  Token Factory API from a server route; the key never reaches the browser.
+
+What the AI does **not** do, on purpose: it never supplies weights, prices or specs (they come from a
+sourced catalog in `data/`), and it never decides compatibility (deterministic, unit-tested rules
+in `src/domain/compatibility`). Without an API key the app runs in a clearly labelled demo mode.
+
+Planned: current prices from retailers via Tavily.
 
 ## Getting started
 
