@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { slotSchema } from "@/domain/schemas/slot";
+import { SLOTS, slotSchema } from "@/domain/schemas/slot";
 import { rotorMountSchema } from "@/domain/schemas/standards";
 
 /** Slots come from the shared domain schema (docs/SPEC.md §7). Re-exported for existing importers. */
@@ -60,13 +60,36 @@ export const rotorObservationSchema = z.object({
 export type RotorObservation = z.infer<typeof rotorObservationSchema>;
 
 /**
+ * Drop entries for things that have no slot (models like to add "frame"), so one extra entry does
+ * not throw away every good one. If nothing would be left, keep the list as it is: the answer is
+ * then rejected and the model gets its retry.
+ */
+function withoutUnknownSlots(items: unknown[]): unknown[] {
+  const known = items.filter((item) => {
+    const slot =
+      typeof item === "object" && item !== null && "slot" in item ? item.slot : undefined;
+    return typeof slot !== "string" || SLOTS.some((candidate) => candidate === slot);
+  });
+  return known.length > 0 ? known : items;
+}
+
+/**
  * The model's full response: one identification per visible slot.
  * We ask for `{ "identifications": [...] }` because JSON mode only guarantees a top-level
  * object; a bare array is also accepted and wrapped.
  */
 export const identificationResponseSchema = z
   .preprocess(
-    (value) => (Array.isArray(value) ? { identifications: value } : value),
+    (value) => {
+      const wrapped: unknown = Array.isArray(value) ? { identifications: value } : value;
+      if (typeof wrapped !== "object" || wrapped === null || !("identifications" in wrapped)) {
+        return wrapped;
+      }
+      const { identifications } = wrapped;
+      return Array.isArray(identifications)
+        ? { ...wrapped, identifications: withoutUnknownSlots(identifications) }
+        : wrapped;
+    },
     z.object({
       identifications: z.array(identificationSchema),
       rotorMount: rotorObservationSchema.optional(),

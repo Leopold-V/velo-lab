@@ -75,8 +75,10 @@ export async function POST(request: Request): Promise<Response> {
   const decoded = photos.map((photo) => ({
     ...photo,
     bytes: decodeJpegDataUrl(photo.imageDataUrl),
+    // Close-ups are already detailed: crops only help on the whole-bike photo.
+    details: (photo.kind === "whole" ? (photo.detailDataUrls ?? []) : []).map(decodeJpegDataUrl),
   }));
-  if (decoded.some((photo) => !photo.bytes)) {
+  if (decoded.some((photo) => !photo.bytes || photo.details.includes(null))) {
     return Response.json({ error: "A photo could not be read as JPEG." }, { status: 400 });
   }
 
@@ -111,7 +113,13 @@ export async function POST(request: Request): Promise<Response> {
       // bytes checked non-null above; the guard keeps TypeScript honest without assertions.
       if (!photo.bytes) continue;
       const result = await identifyComponents(
-        { wholeBike: { data: photo.bytes, mimeType: "image/jpeg" }, closeUps: [] },
+        {
+          wholeBike: { data: photo.bytes, mimeType: "image/jpeg" },
+          details: photo.details
+            .filter((bytes) => bytes !== null)
+            .map((data) => ({ data, mimeType: "image/jpeg" as const })),
+          closeUps: [],
+        },
         {
           model: visionEnv.NEBIUS_VISION_MODEL,
           client,
@@ -125,7 +133,7 @@ export async function POST(request: Request): Promise<Response> {
       );
       // Token usage only; never photo content (SPEC §8.3).
       console.info(
-        `identify: kind=${photo.kind} model=${result.model} attempts=${result.attempts} latencyMs=${result.latencyMs} tokens=${result.usage.totalTokens} ok=${result.ok}`,
+        `identify: kind=${photo.kind} details=${photo.details.length} model=${result.model} attempts=${result.attempts} latencyMs=${result.latencyMs} tokens=${result.usage.totalTokens} ok=${result.ok}`,
       );
       // What the model answered, per part (brand, model, confidence): no photo content (SPEC §8.3).
       if (result.ok)

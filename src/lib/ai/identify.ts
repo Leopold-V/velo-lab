@@ -14,6 +14,7 @@ import {
 } from "@/domain/identification";
 import { getTokenFactoryClient } from "@/lib/ai/client";
 import {
+  DETAIL_CROP_AREAS,
   IDENTIFY_SYSTEM_PROMPT,
   buildIdentifyRetryText,
   buildIdentifyUserText,
@@ -38,6 +39,8 @@ export type InputImage = z.infer<typeof inputImageSchema>;
 
 export const identifyImagesSchema = z.object({
   wholeBike: inputImageSchema,
+  /** Enlarged crops of the whole-bike photo, in DETAIL_CROP_AREAS order. */
+  details: z.array(inputImageSchema).max(DETAIL_CROP_AREAS.length).default([]),
   closeUps: z.array(inputImageSchema).max(MAX_CLOSE_UPS).default([]),
 });
 export type IdentifyImages = z.input<typeof identifyImagesSchema>;
@@ -104,13 +107,19 @@ export function buildIdentifyMessages(
   images: IdentifyImages,
   closeUpFocus?: string,
 ): ChatCompletionMessageParam[] {
-  const { wholeBike, closeUps } = identifyImagesSchema.parse(images);
-  const ordered = [wholeBike, ...closeUps];
-  const descriptions: PromptImageDescription[] = ordered.map((_, i) =>
-    closeUpFocus && i === 0
-      ? { index: 1, kind: "closeUp" as const, focus: closeUpFocus }
-      : { index: i + 1, kind: i === 0 ? ("wholeBike" as const) : ("closeUp" as const) },
-  );
+  const { wholeBike, details, closeUps } = identifyImagesSchema.parse(images);
+  const ordered = [wholeBike, ...details, ...closeUps];
+  const descriptions: PromptImageDescription[] = ordered.map((_, i) => {
+    const index = i + 1;
+    if (i === 0) {
+      return closeUpFocus
+        ? { index, kind: "closeUp", focus: closeUpFocus }
+        : { index, kind: "wholeBike" };
+    }
+    return i <= details.length
+      ? { index, kind: "detail", focus: DETAIL_CROP_AREAS[i - 1] }
+      : { index, kind: "closeUp" };
+  });
   const content: ChatCompletionContentPart[] = [
     { type: "text", text: buildIdentifyUserText(descriptions) },
     ...ordered.map((image): ChatCompletionContentPart => ({

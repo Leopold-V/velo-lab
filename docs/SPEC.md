@@ -219,8 +219,10 @@ Dura-Ace (11- and 12-speed), SRAM Rival/Force/Red AXS, plus common wheels, tires
 
 - **Model:** Nemotron 3.5 Super VL on Token Factory (required for the NVIDIA bonus). Fallback:
   another Token Factory VLM, configured via `NEBIUS_VISION_MODEL`.
-- **Input:** 1 whole-bike photo + 0–6 close-ups, resized client-side (max 1600 px long edge,
-  JPEG), EXIF stripped.
+- **Input:** 1 whole-bike photo + 0–5 close-ups, resized client-side (max 1280 px long edge,
+  JPEG), EXIF stripped. The whole-bike photo also comes with 4 overlapping crops of the original
+  (each up to 1280 px), because the model cannot read small markings such as tire sidewalls on the
+  full view. Crops are dropped when the request would exceed the upload limit.
 - **Output:** strict JSON, validated with zod:
 
 ```ts
@@ -243,6 +245,9 @@ evidence }`: what the photos show about the disc rotors, which have no slot (spl
   mount wins; equally confident disagreement → null). The review screen pre-fills a "Fixation des
   disques" choice with it (Center Lock / 6 trous / Je ne sais pas); the rider's answer is saved as
   `Bike.rotorMount`.
+- Entries for something that has no slot (e.g. "frame") are ignored; the rest of the answer is kept.
+- Naming rule: high confidence needs a marking the model quotes; two equally plausible brands →
+  null. A confident wrong part is worse than an unknown one.
 - Invalid JSON → one retry with the validation error fed back; then treat slot as unknown.
 - **Catalog matching:** deterministic fuzzy match on brand + modelCode + model
   (`src/domain/matching`). The VLM never picks catalog IDs directly.

@@ -27,8 +27,8 @@ const EVAL_DIR = path.join(ROOT, "eval");
 const PHOTOS_DIR = path.join(EVAL_DIR, "photos");
 const LABELS_FILE = path.join(EVAL_DIR, "labels.json");
 const RESULTS_DIR = path.join(EVAL_DIR, "results");
-const MAX_LONG_EDGE_PX = 1600;
-const JPEG_QUALITY = 85;
+const MAX_LONG_EDGE_PX = 1280;
+const JPEG_QUALITY = 80;
 
 const HELP = `Measure how well the vision model identifies bike components.
 
@@ -113,7 +113,35 @@ function checkPhotosExist(labels: EvalLabels): void {
   }
 }
 
-/** Resize to max 1600 px long edge, JPEG, metadata stripped (sharp drops EXIF/GPS by default). */
+/** Same as the app (src/lib/photo.ts): four overlapping crops of the full-resolution photo. */
+async function prepareDetailCrops(file: string): Promise<InputImage[]> {
+  const { data, info } = await sharp(path.join(PHOTOS_DIR, file))
+    .rotate()
+    .toBuffer({ resolveWithObject: true });
+  if (Math.max(info.width, info.height) <= MAX_LONG_EDGE_PX) return [];
+  const width = Math.round(info.width * 0.56);
+  const height = Math.round(info.height * 0.56);
+  const corners = [0, info.height - height].flatMap((top) =>
+    [0, info.width - width].map((left) => ({ left, top, width, height })),
+  );
+  return Promise.all(
+    corners.map(async (corner) => {
+      const crop = await sharp(data)
+        .extract(corner)
+        .resize({
+          width: MAX_LONG_EDGE_PX,
+          height: MAX_LONG_EDGE_PX,
+          fit: "inside",
+          withoutEnlargement: true,
+        })
+        .jpeg({ quality: JPEG_QUALITY })
+        .toBuffer();
+      return { data: new Uint8Array(crop), mimeType: "image/jpeg" as const };
+    }),
+  );
+}
+
+/** Resize to the app's size, JPEG, metadata stripped (sharp drops EXIF/GPS by default). */
 async function preparePhoto(file: string): Promise<InputImage> {
   const data = await sharp(path.join(PHOTOS_DIR, file))
     .rotate() // apply the EXIF orientation before metadata is dropped
@@ -138,7 +166,8 @@ async function runCase(
       [evalCase.wholeBike, ...evalCase.closeUps].map(preparePhoto),
     );
     if (!wholeBike) throw new Error("No whole-bike photo");
-    const result = await identifyComponents({ wholeBike, closeUps }, { client, model });
+    const details = await prepareDetailCrops(evalCase.wholeBike);
+    const result = await identifyComponents({ wholeBike, details, closeUps }, { client, model });
     return result.ok
       ? {
           status: "ok",

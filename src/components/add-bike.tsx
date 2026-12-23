@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 
-import { identifyResponseSchema } from "@/domain/identify-api";
+import { fitDetailCrops, identifyResponseSchema } from "@/domain/identify-api";
 import { MAX_PHOTOS, type PhotoKind } from "@/domain/merge-identifications";
 import { PhotoError, processBikePhoto, type ProcessedPhoto } from "@/lib/photo";
 import { LanguageToggle, useI18n, type MessageKey } from "@/lib/i18n";
@@ -55,7 +55,7 @@ export function AddBike() {
     setError(null);
     setBusy(true);
     try {
-      setPhoto(await processBikePhoto(file));
+      setPhoto(await processBikePhoto(file, { detailCrops: true }));
     } catch (cause) {
       setPhoto(null);
       setError(photoErrorMessage(cause));
@@ -96,13 +96,17 @@ export function AddBike() {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          photos: [
-            { imageDataUrl: photo.identifyDataUrl, kind: "whole" },
+          photos: fitDetailCrops([
+            {
+              imageDataUrl: photo.identifyDataUrl,
+              kind: "whole",
+              ...(photo.detailDataUrls.length > 0 ? { detailDataUrls: photo.detailDataUrls } : {}),
+            },
             ...closeUps.map((closeUp) => ({
               imageDataUrl: closeUp.photo.identifyDataUrl,
               kind: closeUp.kind,
             })),
-          ],
+          ]),
         }),
       });
       const payload: unknown = await response.json().catch(() => null);

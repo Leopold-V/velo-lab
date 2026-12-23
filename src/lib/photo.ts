@@ -5,9 +5,11 @@
  */
 
 export interface ProcessedPhoto {
-  /** Max 1600 px long edge, sent to /api/identify. */
+  /** Max 1280 px long edge, sent to /api/identify. */
   identifyDataUrl: string;
-  /** Max 1000 px long edge, kept in localStorage for the garage stage. */
+  /** Four enlarged, overlapping crops for reading small markings; empty if they add nothing. */
+  detailDataUrls: string[];
+  /** Max 900 px long edge, kept in localStorage for the garage stage. */
   storageDataUrl: string;
   width: number;
   height: number;
@@ -91,7 +93,52 @@ function encodeJpeg(
   return canvas.toDataURL("image/jpeg", quality);
 }
 
-export async function processBikePhoto(file: File): Promise<ProcessedPhoto> {
+const IDENTIFY_EDGE_PX = 1280;
+/** Each crop covers 56 % of the width and height, so neighbours overlap and split no logo. */
+const DETAIL_CROP_FRACTION = 0.56;
+
+/**
+ * Crops of the original at higher resolution (order: DETAIL_CROP_AREAS). A nice-to-have: any failure returns no crops, never an error.
+ */
+async function encodeDetailCrops(file: File): Promise<string[]> {
+  const url = URL.createObjectURL(file);
+  try {
+    const probe = new Image();
+    probe.src = url;
+    await probe.decode();
+    const { naturalWidth: fullWidth, naturalHeight: fullHeight } = probe;
+    // Small photos: the identify copy already holds every pixel.
+    if (Math.max(fullWidth, fullHeight) <= IDENTIFY_EDGE_PX) return [];
+    const width = Math.round(fullWidth * DETAIL_CROP_FRACTION);
+    const height = Math.round(fullHeight * DETAIL_CROP_FRACTION);
+    const crops: string[] = [];
+    const scale = Math.min(1, IDENTIFY_EDGE_PX / Math.max(width, height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    const context = canvas.getContext("2d");
+    if (!context) return [];
+    // Draw from the <img>, which applies the EXIF rotation. createImageBitmap's crop arguments
+    // return the wrong corners for photos stored sideways (seen in Chromium).
+    for (const y of [0, fullHeight - height]) {
+      for (const x of [0, fullWidth - width]) {
+        context.drawImage(probe, x, y, width, height, 0, 0, canvas.width, canvas.height);
+        crops.push(canvas.toDataURL("image/jpeg", 0.8));
+      }
+    }
+    return crops;
+  } catch {
+    return [];
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+/** Set `detailCrops` for the whole-bike photo; close-ups don't need them. */
+export async function processBikePhoto(
+  file: File,
+  { detailCrops = false }: { detailCrops?: boolean } = {},
+): Promise<ProcessedPhoto> {
   if (!file.type.startsWith("image/") && !isHeic(file)) {
     throw new PhotoError("not-an-image");
   }
@@ -106,7 +153,8 @@ export async function processBikePhoto(file: File): Promise<ProcessedPhoto> {
   }
   try {
     return {
-      identifyDataUrl: encodeJpeg(source, 1280, 0.8),
+      identifyDataUrl: encodeJpeg(source, IDENTIFY_EDGE_PX, 0.8),
+      detailDataUrls: detailCrops ? await encodeDetailCrops(file) : [],
       storageDataUrl: encodeJpeg(source, 900, 0.72),
       width: source.width,
       height: source.height,
