@@ -64,6 +64,7 @@ describe("identificationResponseSchema", () => {
   it("accepts an empty list", () => {
     expect(identificationResponseSchema.parse({ identifications: [] })).toEqual({
       identifications: [],
+      markings: [],
     });
   });
 
@@ -93,6 +94,14 @@ describe("identificationResponseSchema", () => {
     expect(identificationResponseSchema.safeParse(onlyFrame).success).toBe(false);
     const broken = { identifications: [{ slot: cassette.slot }, cassette] };
     expect(identificationResponseSchema.safeParse(broken).success).toBe(false);
+  });
+
+  it("keeps the markings, and never rejects an answer because of them", () => {
+    const parse = (markings: unknown) =>
+      identificationResponseSchema.parse({ identifications: [], markings }).markings;
+    expect(parse(["CANYON (down tube)"])).toEqual(["CANYON (down tube)"]);
+    expect(parse("CANYON")).toEqual([]);
+    expect(parse(Array.from({ length: 90 }, () => "x"))).toHaveLength(40);
   });
 
   it("wraps a bare array", () => {

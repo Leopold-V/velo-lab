@@ -20,6 +20,9 @@ import { createTokenFactoryClient } from "@/lib/ai/client";
 import { identifyComponents } from "@/lib/ai/identify";
 import { describeAiError } from "@/lib/ai/describe-error";
 import { summarizeIdentifications } from "@/lib/ai/summarize-identifications";
+import { matchBike } from "@/domain/bike-matching";
+import { getBikeBuilds } from "@/lib/bike-builds";
+import { getCatalog } from "@/lib/catalog";
 import { getVisionEnvOrNull } from "@/lib/env";
 import { identifyRateLimiter } from "@/lib/rate-limit";
 
@@ -109,6 +112,7 @@ export async function POST(request: Request): Promise<Response> {
     const client = createTokenFactoryClient(visionEnv);
     const groups: IdentificationGroup[] = [];
     const rotorObservations: (RotorObservation | undefined)[] = [];
+    const markings: string[] = [];
     for (const [photoIndex, photo] of decoded.entries()) {
       // bytes checked non-null above; the guard keeps TypeScript honest without assertions.
       if (!photo.bytes) continue;
@@ -149,12 +153,20 @@ export async function POST(request: Request): Promise<Response> {
       }
       groups.push({ kind: photo.kind, photoIndex, identifications: result.identifications });
       rotorObservations.push(result.rotorMount);
+      markings.push(...result.markings);
     }
+    const identifications = mergeIdentifications(groups);
+    // Ids from our own list only: the markings themselves are photo content and stay out of the logs.
+    const bikes = matchBike({ markings, identifications }, getBikeBuilds(), getCatalog());
+    console.info(
+      `identify: bike ${bikes.status} ${bikes.candidates.map(({ build }) => build.id).join(",")}`,
+    );
     return Response.json(
       identifyResponseSchema.parse({
         demo: false,
-        identifications: mergeIdentifications(groups),
+        identifications,
         rotorMount: mergeRotorObservations(rotorObservations),
+        markings,
       }),
     );
   } catch (error) {

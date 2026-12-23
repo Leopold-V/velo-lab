@@ -60,6 +60,16 @@ export const rotorObservationSchema = z.object({
 export type RotorObservation = z.infer<typeof rotorObservationSchema>;
 
 /**
+ * Text read on the bike ("CANYON (down tube)"), used to recognise the frame. Helpful extra: a
+ * missing or malformed list never rejects the answer. Sent back to the rider's browser, never logged.
+ */
+export const markingsSchema = z
+  .array(z.string().transform((text) => text.slice(0, 120)))
+  .transform((items) => items.slice(0, 40))
+  .catch([])
+  .default([]);
+
+/**
  * Drop entries for things that have no slot (models like to add "frame"), so one extra entry does
  * not throw away every good one. If nothing would be left, keep the list as it is: the answer is
  * then rejected and the model gets its retry.
@@ -93,6 +103,7 @@ export const identificationResponseSchema = z
     z.object({
       identifications: z.array(identificationSchema),
       rotorMount: rotorObservationSchema.optional(),
+      markings: markingsSchema,
     }),
   )
   .refine(

@@ -182,7 +182,11 @@ depends on it: eval, marker-position accuracy, `/api/explain`) is missing, pendi
   logos were never read. DeepSeek V4.1 Flash read text but guessed wrong brands with high confidence.
 - The rotor mount was pre-filled as 6-bolt, while Marvel hubs are Center Lock: don't trust it blindly.
 - `test/identify-variants` and `test/identify-detail-crops` are throwaway branches: never merge them.
-- Idea to decide with the owner: one "which groupset?" question that fills all its parts.
+- **Bike first, then parts** (owner's decision): `data/bikes` holds factory parts lists,
+  `src/domain/bike-matching` picks the versions from the frame text plus the parts read, the review
+  screen asks "C'est votre vélo ?" (`bike-picker.tsx`). Only the Canyon Ultimate CF SL is covered (7
+  versions, source 99spokes). Next: more models; weights for DT Swiss Performance LN / P 1800,
+  Schwalbe One TLE, Rival power-meter crankset, which show "— g" today.
 
 ## 7. Next steps (revised: no-key work first, then key work)
 

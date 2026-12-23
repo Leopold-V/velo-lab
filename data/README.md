@@ -42,3 +42,14 @@ How to research and add parts step by step: `.claude/skills/catalog-research/SKI
   `mount` is the body it is made for and `alsoFits` lists other bodies its maker says it fits.
 - **Unsure?** Leave optional spec fields out (compatibility rules then answer "unknown") and never
   invent a value.
+
+## Complete bikes (`bikes/*.json`)
+
+Factory parts lists, used to fill the garage once the rider confirms their bike. One entry per
+version and model year (schema: `src/domain/schemas/bike-build.ts`).
+
+- `family` is the text on the frame; its first word must be readable on the bike.
+- Use `componentId` only when the source names that exact variant (range, width, generation).
+  Otherwise give `brand` + `model`: the app shows the name and no weight.
+- Don't copy weights from the bike's spec page: they are often per bike size or converted.
+- Leave out anything the source does not list, and say so in the source note.

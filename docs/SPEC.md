@@ -67,7 +67,14 @@ change in weight and price, with compatibility warnings and links to the best cu
    whole-bike photo, provenance kept. Only the main photo is kept for the garage.
 3. App strips EXIF metadata (including GPS) client-side before upload.
 4. VLM returns one identification per slot (see §8). App matches each to the catalog.
-5. Review screen: each slot shows the match, its confidence, and a "Change" button.
+5. **Bike first, then parts.** The frame text gives the model ("Canyon Ultimate CF SL") and the parts
+   read choose between its versions (SRAM or Shimano). The review screen asks "Is this your bike?"
+   with the versions still possible; it is preselected only when the photo clearly points to one.
+   Confirming fills the factory parts, labelled "factory part, please check". A part whose photo
+   reading shows another brand or model stays as read (the rider changed it), except that the
+   confirmed groupset is only overruled by a sure catalog match. The rider can always pick from the
+   full list or say "another bike".
+6. Review screen: each slot shows the match, its confidence, and a "Change" button.
    - High confidence: pre-selected.
    - Low confidence, ambiguous/no catalog match, or a missing key part (wheelset, rear
      derailleur, cassette, crankset): app asks for a targeted close-up of that part with
@@ -76,7 +83,7 @@ change in weight and price, with compatibility warnings and links to the best cu
      real sourced part, or free-text brand + model when absent from the catalog — a manual
      part with unknown weight (— g, excluded from totals, "manual entry" badge). Absent
      slots can be added by hand too.
-6. User confirms → bike is saved to the garage.
+7. User confirms → bike is saved to the garage.
 
 ### 6.2 Garage view
 
@@ -147,6 +154,22 @@ interface Source {
   note?: string;
 }
 
+// A complete bike as sold (data/bikes/*.json). Factory parts point to the catalog only when the
+// source names that exact variant; otherwise they carry a name and no weight.
+interface BikeBuild {
+  id: string;
+  brand: string;
+  family: string; // written on the frame, shared by several versions: "Ultimate CF SL"
+  name: string; // "Ultimate CF SL 7 AXS"
+  year: number;
+  groupset: string;
+  colors: string[];
+  constraints: FrameConstraints;
+  rotorMount?: "centerlock" | "6-bolt";
+  parts: Partial<Record<Slot, { componentId: string } | { brand: string; model: string }>>;
+  sources: Source[];
+}
+
 interface PriceOffer {
   componentId: string;
   retailer: string;
@@ -162,7 +185,12 @@ interface Bike {
   frameWeightGrams?: number; // optional, entered by user
   constraints: FrameConstraints; // brake type, axle standards, max tire width
   rotorMount?: "centerlock" | "6-bolt"; // the disc rotors on the bike (no slot): from the photo, confirmed by the rider
-  parts: Partial<Record<Slot, { componentId: string } | { unknown: true; label?: string }>>;
+  parts: Partial<
+    Record<
+      Slot,
+      { componentId: string; factory?: true } | { unknown: true; label?: string; factory?: true }
+    >
+  >; // factory: from the parts list, not seen
 }
 
 // Every field optional: riders often don't know them; rules then answer "unknown".
@@ -245,6 +273,8 @@ evidence }`: what the photos show about the disc rotors, which have no slot (spl
   mount wins; equally confident disagreement → null). The review screen pre-fills a "Fixation des
   disques" choice with it (Center Lock / 6 trous / Je ne sais pas); the rider's answer is saved as
   `Bike.rotorMount`.
+- The response also carries `markings: string[]`, the text read on the bike. It is matched against
+  `data/bikes` (`src/domain/bike-matching`), returned to the browser, and never logged.
 - Entries for something that has no slot (e.g. "frame") are ignored; the rest of the answer is kept.
 - Naming rule: high confidence needs a marking the model quotes; two equally plausible brands →
   null. A confident wrong part is worse than an unknown one.
