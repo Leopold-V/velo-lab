@@ -51,3 +51,20 @@ mount `"sram-xdr"` (confirmed on sram.com).
 recommended: Paceline", and Paceline exists in both mounts: RT-PLN-A1 is 6-bolt, RT-PLN-A2 is
 Center Lock (sram.com model pages). The systems are sold and weighed without rotors (spec sheet),
 and retailers sell them both bare and bundled with Center Lock Paceline X rotors: no default mount.
+
+## Added 2026-12-23: Rival eTap AXS, D1 generation (2021)
+
+The owner's groupset, still very common on complete bikes. Specs from sram.com; weights and euro
+prices from launch coverage (Gravel Cyclist, BikeRadar, The Pro's Closet), which agree with each
+other. Prices are the **2021 launch RRP**, not today's. The cassettes (CS-XG-1250-D1) were already in
+the catalog and are shared with E1.
+
+To double-check:
+
+1. **Batteries: D1 and E1 derailleur weights are probably not comparable.** E1 figures exclude the
+   battery (SRAM sheet). D1 figures seem to include it: Bikerumor measured the D1 rear derailleur at
+   342 g without battery against 366 g claimed. A D1 → E1 swap then overstates the saving on each
+   derailleur. Claimed figures kept; no correction computed.
+2. Crankset: 844 g is given for 48/35 at 175 mm by one source and for 46/33 by another.
+3. Chain: D1 is quoted for 120 links, E1 for 114.
+4. Rotor mount of the brakes is unknown (Paceline rotors exist in both mounts).

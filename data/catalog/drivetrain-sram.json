@@ -550,5 +550,178 @@
         "note": "weight: 'Shift-Brake System' column of SRAM's Force/Rival E1 2x weight sheet (SRAM press material hosted by slowtwitch.com): 746 g for Rival E1 2x; per the sheet's methodology = left + right lever with coin cell battery, calipers, hydraulic fluid, hoses (950 mm / 1800 mm), pads and bolts; rotors not included. Sold and weighed as one system: no separate lever or caliper weights."
       }
     ]
+  },
+  {
+    "id": "sram-rival-etap-axs-d1-rd",
+    "slot": "rearDerailleur",
+    "brand": "SRAM",
+    "model": "Rival eTap AXS Rear Derailleur (D1)",
+    "modelCode": "RD-RIV-E-D1",
+    "weightGrams": 366,
+    "msrpEur": 265,
+    "specs": {
+      "speeds": 12,
+      "shiftingSystem": "sram-axs-12",
+      "maxCog": 36
+    },
+    "sources": [
+      {
+        "url": "https://www.sram.com/en/sram/models/rd-riv-e-d1",
+        "retrievedAt": "2026-12-23",
+        "note": "specs (12-speed, AXS, 36T max, 1x and 2x); no weight on this page"
+      },
+      {
+        "url": "https://www.gravelcyclist.com/bicycle-tech/electronic-shifting-for-the-masses-sram-launches-rival-etap-axs-affordable-power-meter/",
+        "retrievedAt": "2026-12-23",
+        "note": "weight (366 g, SRAM's launch figure as published by Gravel Cyclist, April 2021) and price (launch RRP in EUR)"
+      },
+      {
+        "url": "https://www.bikeradar.com/news/sram-rival-axs",
+        "retrievedAt": "2026-12-23",
+        "note": "same weight and EUR launch price in BikeRadar's table"
+      }
+    ]
+  },
+  {
+    "id": "sram-rival-etap-axs-d1-fd",
+    "slot": "frontDerailleur",
+    "brand": "SRAM",
+    "model": "Rival eTap AXS Front Derailleur (D1)",
+    "modelCode": "FD-RIV-E-D1",
+    "weightGrams": 180,
+    "msrpEur": 180,
+    "specs": {
+      "speeds": 12,
+      "shiftingSystem": "sram-axs-12"
+    },
+    "sources": [
+      {
+        "url": "https://www.sram.com/en/sram/models/fd-riv-e-d1",
+        "retrievedAt": "2026-12-23",
+        "note": "specs (12-speed, AXS, standard chainline 46/33, 48/35, 50/37); no weight on this page"
+      },
+      {
+        "url": "https://www.gravelcyclist.com/bicycle-tech/electronic-shifting-for-the-masses-sram-launches-rival-etap-axs-affordable-power-meter/",
+        "retrievedAt": "2026-12-23",
+        "note": "weight (180 g, SRAM's launch figure as published by Gravel Cyclist, April 2021) and price (launch RRP in EUR)"
+      },
+      {
+        "url": "https://www.bikeradar.com/news/sram-rival-axs",
+        "retrievedAt": "2026-12-23",
+        "note": "same weight and EUR launch price in BikeRadar's table"
+      }
+    ]
+  },
+  {
+    "id": "sram-rival-d1-crankset-48-35-175",
+    "slot": "crankset",
+    "brand": "SRAM",
+    "model": "Rival Crankset (D1) 2x 48/35T, 175 mm, DUB",
+    "modelCode": "FC-RIV-D1",
+    "weightGrams": 844,
+    "msrpEur": 135,
+    "specs": {
+      "speeds": 12,
+      "chainrings": [48, 35],
+      "crankLengthMm": 175
+    },
+    "sources": [
+      {
+        "url": "https://www.sram.com/en/sram/models/fc-riv-d1",
+        "retrievedAt": "2026-12-23",
+        "note": "specs (12-speed, 46/33 and 48/35, 160 to 175 mm, DUB); no weight on this page"
+      },
+      {
+        "url": "https://www.theproscloset.com/blogs/news/sram-rival-etap-axs-first-look-review",
+        "retrievedAt": "2026-12-23",
+        "note": "weight (844 g for 48/35T, 175 mm)"
+      },
+      {
+        "url": "https://www.gravelcyclist.com/bicycle-tech/electronic-shifting-for-the-masses-sram-launches-rival-etap-axs-affordable-power-meter/",
+        "retrievedAt": "2026-12-23",
+        "note": "weight (844 g, SRAM's launch figure as published by Gravel Cyclist, April 2021) and price (launch RRP in EUR)"
+      }
+    ]
+  },
+  {
+    "id": "sram-rival-d1-crankset-46-33",
+    "slot": "crankset",
+    "brand": "SRAM",
+    "model": "Rival Crankset (D1) 2x 46/33T, DUB",
+    "modelCode": "FC-RIV-D1",
+    "weightGrams": 844,
+    "msrpEur": 135,
+    "specs": {
+      "speeds": 12,
+      "chainrings": [46, 33]
+    },
+    "sources": [
+      {
+        "url": "https://www.sram.com/en/sram/models/fc-riv-d1",
+        "retrievedAt": "2026-12-23",
+        "note": "specs (12-speed, 46/33 and 48/35, 160 to 175 mm, DUB); no weight on this page"
+      },
+      {
+        "url": "https://www.bikeradar.com/news/sram-rival-axs",
+        "retrievedAt": "2026-12-23",
+        "note": "weight (844 g for 46/33T; crank length not stated) and price (launch RRP in EUR)"
+      }
+    ]
+  },
+  {
+    "id": "sram-rival-d1-chain",
+    "slot": "chain",
+    "brand": "SRAM",
+    "model": "Rival Flattop Chain (D1), 120 links",
+    "modelCode": "CN-RIV-D1",
+    "weightGrams": 266,
+    "msrpEur": 31,
+    "specs": {
+      "speeds": 12
+    },
+    "sources": [
+      {
+        "url": "https://www.sram.com/en/service/models/cn-riv-d1",
+        "retrievedAt": "2026-12-23",
+        "note": "specs (12-speed, Road Flattop); no weight on this page"
+      },
+      {
+        "url": "https://www.gravelcyclist.com/bicycle-tech/electronic-shifting-for-the-masses-sram-launches-rival-etap-axs-affordable-power-meter/",
+        "retrievedAt": "2026-12-23",
+        "note": "weight (266 g for 120 links, SRAM's launch figure as published by Gravel Cyclist, April 2021) and price (launch RRP in EUR)"
+      },
+      {
+        "url": "https://www.bikeradar.com/news/sram-rival-axs",
+        "retrievedAt": "2026-12-23",
+        "note": "same weight and EUR launch price in BikeRadar's table"
+      }
+    ]
+  },
+  {
+    "id": "sram-rival-etap-axs-d1-hrd-shift-brake-system",
+    "slot": "shifters",
+    "brand": "SRAM",
+    "model": "Rival eTap AXS D1 HRD shift-brake system (levers + calipers)",
+    "weightGrams": 845,
+    "msrpEur": 410,
+    "specs": {
+      "speeds": 12,
+      "shiftingSystem": "sram-axs-12",
+      "integratedBrakes": {
+        "brakeType": "disc"
+      }
+    },
+    "sources": [
+      {
+        "url": "https://www.bikeradar.com/news/sram-rival-axs",
+        "retrievedAt": "2026-12-23",
+        "note": "weight (845 g for the pair) and price (launch RRP EUR 205 per side, x2)"
+      },
+      {
+        "url": "https://www.gravelcyclist.com/bicycle-tech/electronic-shifting-for-the-masses-sram-launches-rival-etap-axs-affordable-power-meter/",
+        "retrievedAt": "2026-12-23",
+        "note": "same 845 g, stated with caliper and hydraulic hose; front and rear sold separately at EUR 205"
+      }
+    ]
   }
 ]

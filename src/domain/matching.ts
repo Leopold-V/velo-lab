@@ -83,7 +83,8 @@ const STOPWORDS = new Set([
 /**
  * Known aliases, token → equivalent tokens. Shimano 12-speed cassettes are sold under
  * CS-R7101/CS-R8101 but photos and markings may show R7100/R8100 (docs/HANDOFF.md §5);
- * "GP5000" is how Continental's Grand Prix 5000 is written on the tire.
+ * "GP5000" is how Continental's Grand Prix 5000 is written on the tire. Elitewheels rims only
+ * say "ELITE".
  */
 const ALIASES: Record<string, string[]> = {
   r7100: ["r7101"],
@@ -92,6 +93,7 @@ const ALIASES: Record<string, string[]> = {
   r8101: ["r8100"],
   gp5000: ["grand", "prix", "5000"],
   gp: ["grand", "prix"],
+  elitewheels: ["elite"],
 };
 
 /** Lowercase, strip accents, split on anything non-alphanumeric. */

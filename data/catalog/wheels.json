@@ -615,5 +615,119 @@
       }
     ],
     "msrpEur": 2700
+  },
+  {
+    "id": "elitewheels-marvel-50d-xdr",
+    "slot": "wheelset",
+    "brand": "Elitewheels",
+    "model": "Marvel 50D Disc (12x100 / 12x142, SRAM XDR)",
+    "weightGrams": 1692,
+    "specs": {
+      "brakeType": "disc",
+      "rotorMount": "centerlock",
+      "frontAxle": "thru-12x100",
+      "rearAxle": "thru-12x142",
+      "freehubBodies": ["sram-xdr"],
+      "alternativeFreehubBodies": ["shimano-hg-11"],
+      "rimInternalWidthMm": 17,
+      "recommendedTireWidthMm": {
+        "minMm": 23,
+        "maxMm": 30
+      },
+      "tubelessReady": true
+    },
+    "sources": [
+      {
+        "url": "https://www.elite-wheels.com/product/elitewheels-marvel-disc-wheelset-ceramic-bearing/",
+        "retrievedAt": "2026-12-23",
+        "note": "weight (1692 g +/- 30 g for the pair, without valves and rim tape), specs: 50 mm deep, 17 mm internal, hook type not stated, left out, recommended tires 23-30 mm, Center Lock, thru axles, freehub chosen when ordering; no euro price published"
+      }
+    ]
+  },
+  {
+    "id": "elitewheels-marvel-50d-hg",
+    "slot": "wheelset",
+    "brand": "Elitewheels",
+    "model": "Marvel 50D Disc (12x100 / 12x142, Shimano HG)",
+    "weightGrams": 1692,
+    "specs": {
+      "brakeType": "disc",
+      "rotorMount": "centerlock",
+      "frontAxle": "thru-12x100",
+      "rearAxle": "thru-12x142",
+      "freehubBodies": ["shimano-hg-11"],
+      "alternativeFreehubBodies": ["sram-xdr"],
+      "rimInternalWidthMm": 17,
+      "recommendedTireWidthMm": {
+        "minMm": 23,
+        "maxMm": 30
+      },
+      "tubelessReady": true
+    },
+    "sources": [
+      {
+        "url": "https://www.elite-wheels.com/product/elitewheels-marvel-disc-wheelset-ceramic-bearing/",
+        "retrievedAt": "2026-12-23",
+        "note": "weight (1692 g +/- 30 g for the pair, without valves and rim tape), specs: 50 mm deep, 17 mm internal, hook type not stated, left out, recommended tires 23-30 mm, Center Lock, thru axles, freehub chosen when ordering; no euro price published"
+      }
+    ]
+  },
+  {
+    "id": "elitewheels-marvel-50d-ii-xdr",
+    "slot": "wheelset",
+    "brand": "Elitewheels",
+    "model": "Marvel 50D II Disc (12x100 / 12x142, SRAM XDR)",
+    "weightGrams": 1500,
+    "specs": {
+      "brakeType": "disc",
+      "rotorMount": "centerlock",
+      "frontAxle": "thru-12x100",
+      "rearAxle": "thru-12x142",
+      "freehubBodies": ["sram-xdr"],
+      "alternativeFreehubBodies": ["shimano-hg-11", "campagnolo-n3w"],
+      "rimInternalWidthMm": 23,
+      "recommendedTireWidthMm": {
+        "minMm": 28,
+        "maxMm": 30
+      },
+      "hookless": false,
+      "tubelessReady": true
+    },
+    "sources": [
+      {
+        "url": "https://www.elite-wheels.com/product/marvel-50d-ii-disc-brake-carbon-road-bike-wheelset-700c/",
+        "retrievedAt": "2026-12-23",
+        "note": "weight (1500 g +/- 30 g for the pair, without valves and rim tape), specs: 50 mm deep, 23 mm internal, reduced ETRTO hooks, recommended tires 28-30 mm, Center Lock, thru axles, freehub chosen when ordering; no euro price published"
+      }
+    ]
+  },
+  {
+    "id": "elitewheels-marvel-50d-ii-hg",
+    "slot": "wheelset",
+    "brand": "Elitewheels",
+    "model": "Marvel 50D II Disc (12x100 / 12x142, Shimano HG)",
+    "weightGrams": 1500,
+    "specs": {
+      "brakeType": "disc",
+      "rotorMount": "centerlock",
+      "frontAxle": "thru-12x100",
+      "rearAxle": "thru-12x142",
+      "freehubBodies": ["shimano-hg-11"],
+      "alternativeFreehubBodies": ["sram-xdr", "campagnolo-n3w"],
+      "rimInternalWidthMm": 23,
+      "recommendedTireWidthMm": {
+        "minMm": 28,
+        "maxMm": 30
+      },
+      "hookless": false,
+      "tubelessReady": true
+    },
+    "sources": [
+      {
+        "url": "https://www.elite-wheels.com/product/marvel-50d-ii-disc-brake-carbon-road-bike-wheelset-700c/",
+        "retrievedAt": "2026-12-23",
+        "note": "weight (1500 g +/- 30 g for the pair, without valves and rim tape), specs: 50 mm deep, 23 mm internal, reduced ETRTO hooks, recommended tires 28-30 mm, Center Lock, thru axles, freehub chosen when ordering; no euro price published"
+      }
+    ]
   }
 ]

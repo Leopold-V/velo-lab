@@ -63,7 +63,11 @@ describe.each(fileNames)("data/catalog/%s.json", (fileName) => {
       true,
     );
 
-    const [min, max] = WEIGHT_RANGE_G[c.slot];
+    // A shift-brake system holds the levers and the calipers: both ranges add up.
+    const [slotMin, slotMax] = WEIGHT_RANGE_G[c.slot];
+    const [extraMin, extraMax] =
+      c.slot === "shifters" && c.specs.integratedBrakes ? WEIGHT_RANGE_G.brakes : [0, 0];
+    const [min, max] = [slotMin + extraMin, slotMax + extraMax];
     expect(
       c.weightGrams >= min && c.weightGrams <= max,
       `${c.weightGrams} g is outside the plausible ${c.slot} range ${min}–${max} g: check the source (tires and pedals are pairs)`,
