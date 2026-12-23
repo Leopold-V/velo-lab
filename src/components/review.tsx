@@ -20,7 +20,10 @@ import {
   type CloseUpRequest,
   type MergedIdentification,
 } from "@/domain/merge-identifications";
+import { factoryPartApplies, factoryPartName, matchBike } from "@/domain/bike-matching";
 import { SLOTS, type Bike, type Catalog, type Component, type Slot } from "@/domain/schemas";
+import type { BikeBuild } from "@/domain/schemas/bike-build";
+import { BikePicker } from "./bike-picker";
 import { clearPendingIdentification, loadPendingIdentification, saveGarage } from "@/lib/storage";
 import { SLOT_LABEL_KEYS } from "./slot-labels";
 import { PhotoError, processBikePhoto } from "@/lib/photo";
@@ -33,6 +36,8 @@ interface ReviewRow {
   identification: MergedIdentification;
   result: MatchResult;
   alternatives: Component[];
+  /** Set when the confirmed bike's factory part stands for this slot (not seen on the photo). */
+  factory?: { name: string; componentId?: string };
 }
 
 interface ManualEntry {
@@ -55,7 +60,7 @@ function badgeFor(
     : { label: t("review.likely"), className: "text-warning" };
 }
 
-export function Review({ catalog }: { catalog: Catalog }) {
+export function Review({ catalog, builds }: { catalog: Catalog; builds: readonly BikeBuild[] }) {
   const { locale, t } = useI18n();
   const router = useRouter();
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -84,43 +89,87 @@ export function Review({ catalog }: { catalog: Catalog }) {
   const [closeUpBusy, setCloseUpBusy] = useState<Slot | null>(null);
   const [closeUpMessage, setCloseUpMessage] = useState<string | null>(null);
 
-  const rows = useMemo<ReviewRow[]>(
-    () =>
-      identifications.map((identification) => ({
+  // The complete bike: recognised from the frame text and the parts read, confirmed by the rider.
+  const bikeMatch = useMemo(
+    () => matchBike({ markings: pending?.markings ?? [], identifications }, builds, catalog),
+    [builds, catalog, identifications, pending],
+  );
+  const [bikeChoice, setBikeChoice] = useState<string | null | undefined>(undefined);
+  const suggestedId =
+    bikeMatch.status === "match" ? (bikeMatch.candidates[0]?.build.id ?? null) : null;
+  const selectedBuild = builds.find(
+    (build) => build.id === (bikeChoice === undefined ? suggestedId : bikeChoice),
+  );
+
+  const rows = useMemo<ReviewRow[]>(() => {
+    const seen = new Set(identifications.map((item) => item.slot));
+    // Factory parts the photo did not show get a row too, so the rider can check them.
+    const unseen = SLOTS.filter((slot) => selectedBuild?.parts[slot] && !seen.has(slot)).map(
+      (slot): MergedIdentification => ({
+        slot,
+        brand: null,
+        model: null,
+        modelCode: null,
+        speeds: null,
+        confidence: "low",
+        evidence: "",
+      }),
+    );
+    return [...identifications, ...unseen].map((identification) => {
+      const result = matchIdentification(identification, catalog);
+      const part = selectedBuild?.parts[identification.slot];
+      const name = part && factoryPartName(part, catalog);
+      return {
         identification,
-        result: matchIdentification(identification, catalog),
+        result,
         alternatives: matchIdentification(identification, catalog, {
           minScore: 0,
           limit: 50,
         }).candidates.map((candidate) => candidate.component),
-      })),
-    [catalog, identifications],
-  );
+        ...(part && name && factoryPartApplies(identification, part, catalog, result)
+          ? {
+              factory: {
+                name: `${name.brand} ${name.model}`,
+                ...("componentId" in part ? { componentId: part.componentId } : {}),
+              },
+            }
+          : {}),
+      };
+    });
+  }, [catalog, identifications, selectedBuild]);
 
+  const factorySlots = new Set(
+    rows.filter((row) => row.factory).map((row) => row.identification.slot),
+  );
   const requests = closeUpRequests(
     rows.map((row) => ({
       slot: row.identification.slot,
       confidence: row.identification.confidence,
       matchStatus: row.result.status,
     })),
-  ).filter((request) => !dismissed.has(request.slot));
+  ).filter((request) => !dismissed.has(request.slot) && !factorySlots.has(request.slot));
 
   const [overrides, setOverrides] = useState<Record<string, string>>({});
   const [manualEntries, setManualEntries] = useState<Partial<Record<Slot, ManualEntry>>>({});
   const chosenIds: Record<string, string> = {
     ...Object.fromEntries(
-      rows.flatMap((row) =>
-        row.result.candidates[0]
-          ? [[row.identification.slot, row.result.candidates[0].component.id]]
-          : [],
-      ),
+      rows.flatMap((row) => {
+        const id = row.factory ? row.factory.componentId : row.result.candidates[0]?.component.id;
+        return id ? [[row.identification.slot, id]] : [];
+      }),
     ),
     ...overrides,
   };
   // Disc rotors (no slot of their own): prefilled from the photo, always correctable or skippable.
   const [rotorChoice, setRotorChoice] = useState<RotorMount | "unknown" | null>(null);
   const detectedRotor = pending?.rotorMount;
-  const rotorValue: RotorMount | "unknown" = rotorChoice ?? detectedRotor?.mount ?? "unknown";
+  // The confirmed bike's factory rotors beat a doubtful reading, not a sure one.
+  const rotorFromPhoto =
+    !selectedBuild?.rotorMount || detectedRotor?.confidence === "high"
+      ? detectedRotor?.mount
+      : undefined;
+  const rotorValue: RotorMount | "unknown" =
+    rotorChoice ?? rotorFromPhoto ?? selectedBuild?.rotorMount ?? "unknown";
   const [changingSlot, setChangingSlot] = useState<Slot | null>(null);
   const [manualSlot, setManualSlot] = useState<Slot | null>(null);
   const [activeSlot, setActiveSlot] = useState<Slot | null>(null);
@@ -200,7 +249,10 @@ export function Review({ catalog }: { catalog: Catalog }) {
       if (manual) {
         parts[slot] = { manual: true, brand: manual.brand, model: manual.model };
       } else if (chosenId && catalog.some((part) => part.id === chosenId && part.slot === slot)) {
-        parts[slot] = { componentId: chosenId };
+        const fromFactory = row.factory !== undefined && overrides[slot] === undefined;
+        parts[slot] = { componentId: chosenId, ...(fromFactory ? { factory: true } : {}) };
+      } else if (row.factory) {
+        parts[slot] = { unknown: true, label: row.factory.name, factory: true };
       } else {
         const label = [row.identification.brand, row.identification.model]
           .filter(Boolean)
@@ -219,8 +271,8 @@ export function Review({ catalog }: { catalog: Catalog }) {
     }
     const bike: Bike = {
       id: "my-bike",
-      name: "My bike",
-      constraints: {},
+      name: selectedBuild ? `${selectedBuild.brand} ${selectedBuild.name}` : "My bike",
+      constraints: selectedBuild?.constraints ?? {},
       ...(rotorValue === "unknown" ? {} : { rotorMount: rotorValue }),
       parts,
     };
@@ -306,8 +358,18 @@ export function Review({ catalog }: { catalog: Catalog }) {
           </p>
         ) : null}
 
+        <BikePicker
+          builds={builds}
+          match={bikeMatch}
+          selected={selectedBuild}
+          onSelect={(id) => {
+            setBikeChoice(id);
+            setRotorChoice(null);
+          }}
+        />
+
         <h1 className="mt-6 font-display text-3xl font-bold tracking-tight text-ink">
-          {t("review.found", { count: rows.length })}
+          {t(selectedBuild ? "review.toCheck" : "review.found", { count: rows.length })}
         </h1>
         <p className="mt-2 text-ink-body">{t("review.intro")}</p>
 
@@ -396,7 +458,9 @@ export function Review({ catalog }: { catalog: Catalog }) {
               ? undefined
               : catalog.find((part) => part.id === chosenIds[slot] && part.slot === slot);
             const badge = badgeFor(row, chosen, manual, t);
-            const ambiguous = row.result.status === "ambiguous" && !manual;
+            const factory =
+              row.factory && !manual && overrides[slot] === undefined ? row.factory : undefined;
+            const ambiguous = row.result.status === "ambiguous" && !manual && !row.factory;
             const [first, second] = row.result.candidates;
             const question = ambiguous
               ? first && second
@@ -430,12 +494,23 @@ export function Review({ catalog }: { catalog: Catalog }) {
                         ? `${manual.brand} ${manual.model}`
                         : chosen
                           ? `${chosen.brand} ${chosen.model}`
-                          : t("review.noMatch")}
+                          : (factory?.name ?? t("review.noMatch"))}
                     </p>
                     {manual ? (
                       <p className="mt-1 text-sm text-ink-muted">
                         <span className="font-medium">{badge.label}</span> ·{" "}
                         {t("review.manualWeightUnknown")} · <span className="font-mono">— g</span>
+                      </p>
+                    ) : factory ? (
+                      <p className="mt-1 text-sm font-medium text-ink-muted">
+                        {t("review.factoryBadge")}
+                        {factory.componentId ? null : (
+                          <>
+                            {" "}
+                            · {t("review.manualWeightUnknown")} ·{" "}
+                            <span className="font-mono">— g</span>
+                          </>
+                        )}
                       </p>
                     ) : question ? (
                       <p className="mt-1 text-sm text-warning">
@@ -449,8 +524,17 @@ export function Review({ catalog }: { catalog: Catalog }) {
                   <div className="flex shrink-0 flex-col gap-2">
                     <button
                       type="button"
-                      onClick={() => setChangingSlot(changingSlot === slot ? null : slot)}
-                      aria-expanded={changingSlot === slot}
+                      onClick={() => {
+                        // Nothing was read: search the catalog instead of listing random parts.
+                        if (row.alternatives.length === 0) {
+                          setManualSlot(manualSlot === slot ? null : slot);
+                        } else {
+                          setChangingSlot(changingSlot === slot ? null : slot);
+                        }
+                      }}
+                      aria-expanded={
+                        row.alternatives.length === 0 ? manualSlot === slot : changingSlot === slot
+                      }
                       className="flex h-11 items-center rounded-md border border-line bg-surface px-4 text-sm font-medium text-ink"
                     >
                       {t("review.change")}

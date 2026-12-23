@@ -33,10 +33,20 @@ export const manualPartSchema = z.strictObject({
 });
 export type ManualPart = z.infer<typeof manualPartSchema>;
 
+/**
+ * Set on parts taken from the bike's factory parts list rather than seen on the photo: the rider
+ * confirmed the bike, not each part. Swapping or choosing the part by hand clears it.
+ */
+const factoryFlag = z.literal(true).optional();
+
 export const bikePartSchema = z.union([
-  z.strictObject({ componentId: z.string().min(1) }),
+  z.strictObject({ componentId: z.string().min(1), factory: factoryFlag }),
   manualPartSchema,
-  z.strictObject({ unknown: z.literal(true), label: z.string().min(1).optional() }),
+  z.strictObject({
+    unknown: z.literal(true),
+    label: z.string().min(1).optional(),
+    factory: factoryFlag,
+  }),
 ]);
 
 export type BikePart = z.infer<typeof bikePartSchema>;

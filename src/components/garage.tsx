@@ -86,6 +86,10 @@ export function Garage({ catalog }: GarageProps) {
 
   const [markerOverrides, setMarkerOverrides] = useState<Partial<Record<Slot, PartPosition>>>({});
   const [markerPositionsReset, setMarkerPositionsReset] = useState(false);
+  // Parts filled from the factory list, not seen on the photo: said once, clearly.
+  const factoryCount = Object.values(bike.parts).filter(
+    (part) => "factory" in part && part.factory === true,
+  ).length;
   const markerSlots = isSavedBike ? (Object.keys(bike.parts) as Slot[]) : DEMO_MARKER_SLOTS;
   const markers: StageMarker[] = markerSlots.map((slot, i) => ({
     slot,
@@ -230,7 +234,11 @@ export function Garage({ catalog }: GarageProps) {
             </div>
             <ul className="flex flex-wrap gap-2" aria-label={t("stage.bike")}>
               {(isSavedBike
-                ? [t("garage.chipPhoto"), t("garage.chipSaved")]
+                ? [
+                    t("garage.chipPhoto"),
+                    t("garage.chipSaved"),
+                    ...(factoryCount > 0 ? [t("garage.chipFactory", { count: factoryCount })] : []),
+                  ]
                 : [t("garage.chipDisc"), t("garage.chipSpeeds"), t("garage.chipAxle")]
               ).map((chip) => (
                 <li
@@ -345,6 +353,12 @@ export function Garage({ catalog }: GarageProps) {
                           }
                           weightLabel={
                             resolved.kind === "included" ? t("part.includedWeight") : undefined
+                          }
+                          factory={
+                            resolved.kind !== "included" &&
+                            part !== undefined &&
+                            "factory" in part &&
+                            part.factory === true
                           }
                           active={target === activeSlot}
                           onSelect={() => selectSlot(target)}

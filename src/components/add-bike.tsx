@@ -125,6 +125,7 @@ export function AddBike() {
         demo: result.demo,
         identifications: result.identifications,
         rotorMount: result.rotorMount,
+        markings: result.markings,
         photoCount,
       };
       // Only the main photo is kept; close-ups are never stored durably.

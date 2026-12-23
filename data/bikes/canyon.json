@@ -1,0 +1,428 @@
+[
+  {
+    "id": "canyon-2022-ultimate-cf-sl-7-disc-etap",
+    "brand": "Canyon",
+    "family": "Ultimate CF SL",
+    "name": "Ultimate CF SL 7 Disc eTap",
+    "year": 2022,
+    "groupset": "SRAM Rival eTap AXS",
+    "colors": ["True Dark Red"],
+    "constraints": {
+      "brakeType": "disc",
+      "frontAxle": "thru-12x100",
+      "rearAxle": "thru-12x142"
+    },
+    "rotorMount": "centerlock",
+    "parts": {
+      "rearDerailleur": {
+        "componentId": "sram-rival-etap-axs-d1-rd"
+      },
+      "frontDerailleur": {
+        "componentId": "sram-rival-etap-axs-d1-fd"
+      },
+      "shifters": {
+        "componentId": "sram-rival-etap-axs-d1-hrd-shift-brake-system"
+      },
+      "chain": {
+        "componentId": "sram-rival-d1-chain"
+      },
+      "crankset": {
+        "brand": "SRAM",
+        "model": "Rival AXS crankset with power meter"
+      },
+      "cassette": {
+        "componentId": "sram-rival-xg-1250-10-30"
+      },
+      "wheelset": {
+        "brand": "DT Swiss",
+        "model": "P 1800 Spline db"
+      },
+      "tires": {
+        "componentId": "continental-grand-prix-5000-28"
+      },
+      "seatpost": {
+        "brand": "Canyon",
+        "model": "S13 VCLS CF"
+      },
+      "saddle": {
+        "brand": "Selle Italia",
+        "model": "SLR Boost Superflow S"
+      }
+    },
+    "sources": [
+      {
+        "url": "https://99spokes.com/bikes/canyon/2022/ultimate-cf-sl-7-disc-etap",
+        "retrievedAt": "2026-12-23",
+        "note": "factory parts, colours, axles, Center Lock. Handlebar, stem and tire clearance not listed"
+      }
+    ]
+  },
+  {
+    "id": "canyon-2023-ultimate-cf-sl-7-etap",
+    "brand": "Canyon",
+    "family": "Ultimate CF SL",
+    "name": "Ultimate CF SL 7 eTap",
+    "year": 2023,
+    "groupset": "SRAM Rival eTap AXS",
+    "colors": ["Deep Polar"],
+    "constraints": {
+      "brakeType": "disc",
+      "frontAxle": "thru-12x100",
+      "rearAxle": "thru-12x142"
+    },
+    "rotorMount": "centerlock",
+    "parts": {
+      "rearDerailleur": {
+        "componentId": "sram-rival-etap-axs-d1-rd"
+      },
+      "frontDerailleur": {
+        "componentId": "sram-rival-etap-axs-d1-fd"
+      },
+      "shifters": {
+        "componentId": "sram-rival-etap-axs-d1-hrd-shift-brake-system"
+      },
+      "chain": {
+        "componentId": "sram-rival-d1-chain"
+      },
+      "crankset": {
+        "brand": "SRAM",
+        "model": "Rival AXS crankset with power meter"
+      },
+      "cassette": {
+        "componentId": "sram-rival-xg-1250-10-30"
+      },
+      "wheelset": {
+        "brand": "DT Swiss",
+        "model": "P 1800 Spline db"
+      },
+      "tires": {
+        "componentId": "continental-grand-prix-5000-28"
+      },
+      "seatpost": {
+        "brand": "Canyon",
+        "model": "SP0055"
+      },
+      "saddle": {
+        "brand": "Selle Italia",
+        "model": "SLR Boost Superflow S"
+      }
+    },
+    "sources": [
+      {
+        "url": "https://99spokes.com/bikes/canyon/2023/ultimate-cf-sl-7-etap",
+        "retrievedAt": "2026-12-23",
+        "note": "factory parts, colours, axles, Center Lock. Handlebar, stem and tire clearance not listed"
+      }
+    ]
+  },
+  {
+    "id": "canyon-2024-ultimate-cf-sl-7-axs",
+    "brand": "Canyon",
+    "family": "Ultimate CF SL",
+    "name": "Ultimate CF SL 7 AXS",
+    "year": 2024,
+    "groupset": "SRAM Rival eTap AXS",
+    "colors": ["Black Snow", "Deep Red"],
+    "constraints": {
+      "brakeType": "disc",
+      "frontAxle": "thru-12x100",
+      "rearAxle": "thru-12x142",
+      "maxTireWidthMm": 33
+    },
+    "rotorMount": "centerlock",
+    "parts": {
+      "rearDerailleur": {
+        "componentId": "sram-rival-etap-axs-d1-rd"
+      },
+      "frontDerailleur": {
+        "componentId": "sram-rival-etap-axs-d1-fd"
+      },
+      "shifters": {
+        "componentId": "sram-rival-etap-axs-d1-hrd-shift-brake-system"
+      },
+      "chain": {
+        "componentId": "sram-rival-d1-chain"
+      },
+      "crankset": {
+        "brand": "SRAM",
+        "model": "Rival AXS crankset with power meter"
+      },
+      "cassette": {
+        "componentId": "sram-rival-xg-1250-10-30"
+      },
+      "wheelset": {
+        "brand": "DT Swiss",
+        "model": "Performance LN"
+      },
+      "tires": {
+        "brand": "Schwalbe",
+        "model": "One TLE 28 mm"
+      },
+      "seatpost": {
+        "brand": "Canyon",
+        "model": "SP0055"
+      },
+      "saddle": {
+        "brand": "Selle Italia",
+        "model": "Model X 145 mm"
+      }
+    },
+    "sources": [
+      {
+        "url": "https://99spokes.com/bikes/canyon/2024/ultimate-cf-sl-7-axs",
+        "retrievedAt": "2026-12-23",
+        "note": "factory parts, colours, axles, Center Lock, tire clearance. Handlebar and stem not listed"
+      }
+    ]
+  },
+  {
+    "id": "canyon-2025-ultimate-cf-sl-7-axs",
+    "brand": "Canyon",
+    "family": "Ultimate CF SL",
+    "name": "Ultimate CF SL 7 AXS",
+    "year": 2025,
+    "groupset": "SRAM Rival eTap AXS",
+    "colors": ["Ash Grey"],
+    "constraints": {
+      "brakeType": "disc",
+      "frontAxle": "thru-12x100",
+      "rearAxle": "thru-12x142",
+      "maxTireWidthMm": 33
+    },
+    "rotorMount": "centerlock",
+    "parts": {
+      "rearDerailleur": {
+        "componentId": "sram-rival-etap-axs-d1-rd"
+      },
+      "frontDerailleur": {
+        "componentId": "sram-rival-etap-axs-d1-fd"
+      },
+      "shifters": {
+        "componentId": "sram-rival-etap-axs-d1-hrd-shift-brake-system"
+      },
+      "chain": {
+        "componentId": "sram-rival-d1-chain"
+      },
+      "crankset": {
+        "brand": "SRAM",
+        "model": "Rival crankset"
+      },
+      "cassette": {
+        "componentId": "sram-rival-xg-1250-10-36"
+      },
+      "wheelset": {
+        "brand": "DT Swiss",
+        "model": "Performance LN"
+      },
+      "tires": {
+        "brand": "Schwalbe",
+        "model": "One 28 mm"
+      },
+      "seatpost": {
+        "brand": "Canyon",
+        "model": "SP0055"
+      },
+      "saddle": {
+        "brand": "Selle Italia",
+        "model": "Model X 145 mm"
+      }
+    },
+    "sources": [
+      {
+        "url": "https://99spokes.com/bikes/canyon/2025/ultimate-cf-sl-7-axs",
+        "retrievedAt": "2026-12-23",
+        "note": "factory parts, colours, axles, Center Lock, tire clearance. Chainring sizes, handlebar and stem not listed"
+      }
+    ]
+  },
+  {
+    "id": "canyon-2024-ultimate-cf-sl-8-di2",
+    "brand": "Canyon",
+    "family": "Ultimate CF SL",
+    "name": "Ultimate CF SL 8 Di2",
+    "year": 2024,
+    "groupset": "Shimano Ultegra Di2",
+    "colors": ["Deep Red"],
+    "constraints": {
+      "brakeType": "disc",
+      "frontAxle": "thru-12x100",
+      "rearAxle": "thru-12x142",
+      "maxTireWidthMm": 33
+    },
+    "rotorMount": "centerlock",
+    "parts": {
+      "rearDerailleur": {
+        "componentId": "shimano-rd-r8150"
+      },
+      "frontDerailleur": {
+        "componentId": "shimano-fd-r8150"
+      },
+      "shifters": {
+        "componentId": "shimano-st-r8170"
+      },
+      "brakes": {
+        "componentId": "shimano-br-r8170"
+      },
+      "crankset": {
+        "brand": "Shimano",
+        "model": "Ultegra R8100 crankset with 4iiii power meter"
+      },
+      "cassette": {
+        "componentId": "shimano-cs-r8101-11-30"
+      },
+      "chain": {
+        "componentId": "shimano-cn-m8100"
+      },
+      "wheelset": {
+        "brand": "DT Swiss",
+        "model": "AR1600"
+      },
+      "tires": {
+        "componentId": "schwalbe-pro-one-tle-28"
+      },
+      "seatpost": {
+        "brand": "Canyon",
+        "model": "SP0055"
+      },
+      "saddle": {
+        "brand": "Selle Italia",
+        "model": "SLR Boost Superflow S"
+      }
+    },
+    "sources": [
+      {
+        "url": "https://99spokes.com/bikes/canyon/2024/ultimate-cf-sl-8-di2",
+        "retrievedAt": "2026-12-23",
+        "note": "factory parts, colours, axles, Center Lock, tire clearance. Chainring sizes, handlebar and stem not listed"
+      }
+    ]
+  },
+  {
+    "id": "canyon-2024-ultimate-cf-sl-7-di2",
+    "brand": "Canyon",
+    "family": "Ultimate CF SL",
+    "name": "Ultimate CF SL 7 Di2",
+    "year": 2024,
+    "groupset": "Shimano 105 Di2",
+    "colors": ["Deep Red", "Black Snow"],
+    "constraints": {
+      "brakeType": "disc",
+      "frontAxle": "thru-12x100",
+      "rearAxle": "thru-12x142",
+      "maxTireWidthMm": 33
+    },
+    "rotorMount": "centerlock",
+    "parts": {
+      "rearDerailleur": {
+        "componentId": "shimano-rd-r7150"
+      },
+      "frontDerailleur": {
+        "componentId": "shimano-fd-r7150"
+      },
+      "shifters": {
+        "componentId": "shimano-st-r7170"
+      },
+      "brakes": {
+        "componentId": "shimano-br-r7170"
+      },
+      "crankset": {
+        "brand": "Shimano",
+        "model": "105 R7100 crankset with 4iiii power meter"
+      },
+      "cassette": {
+        "componentId": "shimano-cs-r7101-11-34"
+      },
+      "chain": {
+        "componentId": "shimano-cn-m7100"
+      },
+      "wheelset": {
+        "brand": "DT Swiss",
+        "model": "P 1800"
+      },
+      "tires": {
+        "brand": "Schwalbe",
+        "model": "One 28 mm"
+      },
+      "seatpost": {
+        "brand": "Canyon",
+        "model": "SP0055"
+      },
+      "saddle": {
+        "brand": "Selle Italia",
+        "model": "Model X 145 mm"
+      }
+    },
+    "sources": [
+      {
+        "url": "https://99spokes.com/bikes/canyon/2024/ultimate-cf-sl-7-di2",
+        "retrievedAt": "2026-12-23",
+        "note": "factory parts, colours, axles, Center Lock, tire clearance. Chainring sizes, handlebar and stem not listed"
+      }
+    ]
+  },
+  {
+    "id": "canyon-2025-ultimate-cf-sl-7",
+    "brand": "Canyon",
+    "family": "Ultimate CF SL",
+    "name": "Ultimate CF SL 7",
+    "year": 2025,
+    "groupset": "Shimano 105",
+    "colors": ["Ash Grey"],
+    "constraints": {
+      "brakeType": "disc",
+      "frontAxle": "thru-12x100",
+      "rearAxle": "thru-12x142",
+      "maxTireWidthMm": 33
+    },
+    "rotorMount": "centerlock",
+    "parts": {
+      "rearDerailleur": {
+        "componentId": "shimano-rd-r7100"
+      },
+      "frontDerailleur": {
+        "brand": "Shimano",
+        "model": "105 FD-R7100"
+      },
+      "shifters": {
+        "componentId": "shimano-st-r7120"
+      },
+      "brakes": {
+        "brand": "Shimano",
+        "model": "105 hydraulic disc calipers"
+      },
+      "crankset": {
+        "brand": "Shimano",
+        "model": "105 R7100 crankset"
+      },
+      "cassette": {
+        "componentId": "shimano-cs-r7101-11-34"
+      },
+      "chain": {
+        "componentId": "shimano-cn-m7100"
+      },
+      "wheelset": {
+        "brand": "DT Swiss",
+        "model": "Performance LN"
+      },
+      "tires": {
+        "brand": "Schwalbe",
+        "model": "One TLE 28 mm"
+      },
+      "seatpost": {
+        "brand": "Canyon",
+        "model": "SP0055"
+      },
+      "saddle": {
+        "brand": "Selle Italia",
+        "model": "Model X 145 mm"
+      }
+    },
+    "sources": [
+      {
+        "url": "https://99spokes.com/bikes/canyon/2025/ultimate-cf-sl-7",
+        "retrievedAt": "2026-12-23",
+        "note": "factory parts, colours, axles, Center Lock, tire clearance. Chainring sizes, handlebar and stem not listed"
+      }
+    ]
+  }
+]

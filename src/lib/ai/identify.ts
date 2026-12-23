@@ -92,6 +92,8 @@ export type IdentifyResult =
       identifications: Identification[];
       /** What the photo shows about the disc rotors (no slot of their own). */
       rotorMount?: RotorObservation;
+      /** Text read on the bike. May hold anything visible: never log it. */
+      markings: string[];
     })
   | (IdentifyResultBase & { ok: false; identifications: []; error: string });
 
@@ -134,7 +136,7 @@ export function buildIdentifyMessages(
 }
 
 type ParseOutcome =
-  | { ok: true; value: Identification[]; rotorMount?: RotorObservation }
+  | { ok: true; value: Identification[]; rotorMount?: RotorObservation; markings: string[] }
   | { ok: false; error: string };
 
 /** Strip Markdown code fences some models add despite instructions. */
@@ -153,7 +155,8 @@ export function parseIdentifyAnswer(content: string | null | undefined): ParseOu
   }
   const result = identificationResponseSchema.safeParse(json);
   if (!result.success) return { ok: false, error: z.prettifyError(result.error) };
-  return { ok: true, value: result.data.identifications, rotorMount: result.data.rotorMount };
+  const { identifications, rotorMount, markings } = result.data;
+  return { ok: true, value: identifications, rotorMount, markings };
 }
 
 function addUsage(total: TokenUsage, completion: ChatCompletion): TokenUsage {
@@ -204,6 +207,7 @@ export async function identifyComponents(
         ok: true,
         identifications: outcome.value,
         rotorMount: outcome.rotorMount,
+        markings: outcome.markings,
         model,
         attempts: attempt,
         latencyMs: now() - start,

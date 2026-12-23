@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { rotorObservationSchema } from "./identification";
+import { markingsSchema, rotorObservationSchema } from "./identification";
 
 import { jpegDataUrlSchema } from "./garage-storage";
 import { MAX_PHOTOS, mergedIdentificationSchema, photoKindSchema } from "./merge-identifications";
@@ -72,6 +72,7 @@ export const identifyResponseSchema = z.object({
   identifications: z.array(mergedIdentificationSchema),
   /** Merged rotor observation over all photos, when the model reported one. */
   rotorMount: rotorObservationSchema.optional(),
+  markings: markingsSchema,
 });
 export type IdentifyResponse = z.infer<typeof identifyResponseSchema>;
 

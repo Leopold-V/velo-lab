@@ -46,6 +46,8 @@ export const pendingIdentificationSchema = z.object({
   identifications: z.array(mergedIdentificationSchema),
   /** What the photos showed about the disc rotors (merged), if anything. */
   rotorMount: rotorObservationSchema.optional(),
+  /** Text read on the bike, to recognise the frame. */
+  markings: z.array(z.string()).optional(),
   /** Photos already spent in the onboarding loop (whole + close-ups), for the cap. */
   photoCount: z.number().int().min(0).optional(),
   photoDataUrl: jpegDataUrlSchema.optional(),

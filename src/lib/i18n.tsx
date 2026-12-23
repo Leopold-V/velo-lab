@@ -284,6 +284,17 @@ const en = {
   "review.demoTitle": "Demo mode.",
   "review.demoBody":
     "No vision model is connected yet, so these parts are simulated, not read from your photo. Matching and weights below are real catalog data.",
+  "bike.pick": "Choose my bike from the list",
+  "bike.title": "Is this your bike?",
+  "bike.titleWhich": "Which one is your bike?",
+  "bike.hint":
+    "We fill in its factory parts and keep what the photo shows you changed. You check the rest.",
+  "bike.none": "Another bike, or I don't know",
+  "bike.showAll": "Show every version",
+  "review.factoryBadge": "Factory part, please check",
+  "part.factory": "factory",
+  "review.toCheck": "{count} parts to check",
+  "garage.chipFactory": "{count} factory parts to check",
   "review.found": "We found {count} parts",
   "review.intro": "Check each one. Tap Change if we got it wrong — your bike, your call.",
   "review.read": "read “{text}”",
@@ -706,6 +717,17 @@ const fr: Record<MessageKey, string> = {
   "review.demoTitle": "Mode démo.",
   "review.demoBody":
     "Aucun modèle de vision n'est encore connecté : ces pièces sont simulées, pas lues sur votre photo. L'appariement au catalogue et les poids ci-dessous sont réels.",
+  "bike.pick": "Choisir mon vélo dans la liste",
+  "bike.title": "C'est votre vélo ?",
+  "bike.titleWhich": "Lequel est votre vélo ?",
+  "bike.hint":
+    "Nous remplissons ses pièces d'origine et gardons ce que la photo montre de changé. Vous vérifiez le reste.",
+  "bike.none": "Un autre vélo, ou je ne sais pas",
+  "bike.showAll": "Voir toutes les versions",
+  "review.factoryBadge": "Pièce d'origine, à vérifier",
+  "part.factory": "d'origine",
+  "review.toCheck": "{count} pièces à vérifier",
+  "garage.chipFactory": "{count} pièces d'origine à vérifier",
   "review.found": "Nous avons trouvé {count} pièces",
   "review.intro":
     "Vérifiez chacune. Touchez Modifier si nous nous sommes trompés — votre vélo, votre choix.",
