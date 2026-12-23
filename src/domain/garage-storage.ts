@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { groupsetBrandSchema } from "./groupset-observation";
 import { rotorObservationSchema } from "./identification";
 
 import { partPositionSchema } from "./identification";
@@ -48,6 +49,8 @@ export const pendingIdentificationSchema = z.object({
   rotorMount: rotorObservationSchema.optional(),
   /** Text read on the bike, to recognise the frame. */
   markings: z.array(z.string()).optional(),
+  /** SRAM or Shimano, when the drivetrain crop settled it. */
+  groupsetBrand: groupsetBrandSchema.nullish(),
   /** Photos already spent in the onboarding loop (whole + close-ups), for the cap. */
   photoCount: z.number().int().min(0).optional(),
   photoDataUrl: jpegDataUrlSchema.optional(),
