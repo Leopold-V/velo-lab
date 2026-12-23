@@ -91,7 +91,16 @@ export function Review({ catalog, builds }: { catalog: Catalog; builds: readonly
 
   // The complete bike: recognised from the frame text and the parts read, confirmed by the rider.
   const bikeMatch = useMemo(
-    () => matchBike({ markings: pending?.markings ?? [], identifications }, builds, catalog),
+    () =>
+      matchBike(
+        {
+          markings: pending?.markings ?? [],
+          identifications,
+          groupsetBrand: pending?.groupsetBrand,
+        },
+        builds,
+        catalog,
+      ),
     [builds, catalog, identifications, pending],
   );
   const [bikeChoice, setBikeChoice] = useState<string | null | undefined>(undefined);

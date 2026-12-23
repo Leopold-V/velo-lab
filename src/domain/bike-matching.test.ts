@@ -58,9 +58,27 @@ describe("matchBike", () => {
     expect(groupsets(result).has("SRAM")).toBe(true);
   });
 
-  it("finds the frame name on another part, and needs both brand and family", () => {
+  it("follows the groupset question, even against one doubtful part", () => {
+    const result = matchBike(
+      {
+        markings: FRAME,
+        identifications: [reading("shifters", "Shimano", null)],
+        groupsetBrand: "SRAM",
+      },
+      builds,
+      catalog,
+    );
+    expect(groupsets(result)).toEqual(new Set(["SRAM"]));
+  });
+
+  it("offers the maker's bikes as a question when only the maker was read", () => {
+    const result = match(["CANYON"], [reading("tires", "Schwalbe", "One", "high")]);
+    expect(result.status).toBe("ambiguous");
+    expect(result.candidates.length).toBeGreaterThan(1);
+  });
+
+  it("finds the frame name on another part, and needs the right maker", () => {
     expect(match([], [reading("seatpost", "Canyon", "Ultimate CF SL")]).status).not.toBe("none");
-    expect(match(["CANYON"], []).status).toBe("none");
     expect(match(["TREK", "ULTIMATE"], []).status).toBe("none");
   });
 });

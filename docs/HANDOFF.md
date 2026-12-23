@@ -182,6 +182,10 @@ depends on it: eval, marker-position accuracy, `/api/explain`) is missing, pendi
   logos were never read. DeepSeek V4.1 Flash read text but guessed wrong brands with high confidence.
 - The rotor mount was pre-filled as 6-bolt, while Marvel hubs are Center Lock: don't trust it blindly.
 - `test/identify-variants` and `test/identify-detail-crops` are throwaway branches: never merge them.
+- **Closed questions beat open ones.** "SRAM or Shimano?" on the drivetrain crop alone, reasoning on:
+  right 4 times out of 4 on the owner's bike. With three photos or without reasoning: often wrong.
+  Not yet tried on a Shimano bike. The main identification still takes 30 to 60 s; without reasoning
+  it takes 8 to 10 s but no longer recognises the frame.
 - **Bike first, then parts** (owner's decision): `data/bikes` holds factory parts lists,
   `src/domain/bike-matching` picks the versions from the frame text plus the parts read, the review
   screen asks "C'est votre vélo ?" (`bike-picker.tsx`). Only the Canyon Ultimate CF SL is covered (7

@@ -1,3 +1,4 @@
+import type { GroupsetBrand } from "./groupset-observation";
 import type { Confidence, Identification } from "./identification";
 import { matchIdentification, normalizeTokens, type MatchResult } from "./matching";
 import type { BikeBuild, FactoryPart } from "./schemas/bike-build";
@@ -74,7 +75,12 @@ function readingScore(
 }
 
 export function matchBike(
-  photo: { markings: readonly string[]; identifications: readonly Identification[] },
+  photo: {
+    markings: readonly string[];
+    identifications: readonly Identification[];
+    /** Answer to the closed "SRAM or Shimano?" question, when settled. */
+    groupsetBrand?: GroupsetBrand | null;
+  },
   builds: readonly BikeBuild[],
   catalog: readonly Component[],
 ): BikeMatch {
@@ -85,15 +91,17 @@ export function matchBike(
       ...photo.identifications.map((item) => `${item.brand ?? ""} ${item.model ?? ""}`),
     ].flatMap(normalizeTokens),
   );
-  const candidates = builds
-    .filter((build) => {
-      const [family] = normalizeTokens(build.family);
-      return (
-        family !== undefined &&
-        read.has(family) &&
-        normalizeTokens(build.brand).every((token) => read.has(token))
-      );
-    })
+  const reads = (text: string) => normalizeTokens(text).every((token) => read.has(token));
+  const sameMaker = builds.filter((build) => reads(build.brand));
+  const sameFrame = sameMaker.filter((build) => reads(build.family.split(" ")[0] ?? build.family));
+  // Only the maker was read ("CANYON"): still offer its bikes, but as a question.
+  const frameRead = sameFrame.length > 0;
+  const possible = frameRead ? sameFrame : sameMaker;
+  const { groupsetBrand } = photo;
+  const sameGroupset = groupsetBrand
+    ? possible.filter((build) => build.groupset.startsWith(groupsetBrand))
+    : [];
+  const candidates = (sameGroupset.length > 0 ? sameGroupset : possible)
     .map((build) => ({
       build,
       score: photo.identifications.reduce(
@@ -109,7 +117,8 @@ export function matchBike(
   if (!best) return { status: "none", candidates: [] };
   const plausible = candidates.filter(({ score }) => best.score - score < PLAUSIBLE_GAP);
   // A lone version is not proof: without any supporting part, still ask.
-  const clear = best.score >= CLEAR_LEAD && (!second || best.score - second.score >= CLEAR_LEAD);
+  const clear =
+    frameRead && best.score >= CLEAR_LEAD && (!second || best.score - second.score >= CLEAR_LEAD);
   return { status: clear ? "match" : "ambiguous", candidates: clear ? [best] : plausible };
 }
 
