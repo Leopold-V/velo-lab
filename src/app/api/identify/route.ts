@@ -19,6 +19,7 @@ import {
 import { createTokenFactoryClient } from "@/lib/ai/client";
 import { identifyComponents } from "@/lib/ai/identify";
 import { describeAiError } from "@/lib/ai/describe-error";
+import { summarizeIdentifications } from "@/lib/ai/summarize-identifications";
 import { getVisionEnvOrNull } from "@/lib/env";
 import { identifyRateLimiter } from "@/lib/rate-limit";
 
@@ -126,6 +127,9 @@ export async function POST(request: Request): Promise<Response> {
       console.info(
         `identify: kind=${photo.kind} model=${result.model} attempts=${result.attempts} latencyMs=${result.latencyMs} tokens=${result.usage.totalTokens} ok=${result.ok}`,
       );
+      // What the model answered, per part (brand, model, confidence): no photo content (SPEC §8.3).
+      if (result.ok)
+        console.info(`identify: answer ${summarizeIdentifications(result.identifications)}`);
       if (!result.ok) {
         console.warn(
           `identify: invalid model answer kind=${photo.kind} error=${result.error.slice(0, 300)}`,
