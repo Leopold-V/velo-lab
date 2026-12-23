@@ -107,3 +107,9 @@ traditional hooked or 'tubeless crochet' rims".
 - fulcrum-soniq-al — hookless: only a retailer field (mantel.com "Not Hookless"), maker silent.
 - Discrepancy noted, not changed: WH-RS370-TL recommended tires are "28-40C" on bike.shimano.com
   (catalog value) but "28-622 - 45-622" in Shimano's productinfo table.
+
+## Added 2026-12-23: Elitewheels Marvel 50D and 50D II
+
+From elite-wheels.com. Two generations with different weights (1692 g / 1500 g) and rims (17 / 23 mm
+internal). One entry per freehub (XDR, HG), because the body is chosen when ordering. No euro price
+published, so none given. The 50D page does not say whether the rim is hooked: left out.

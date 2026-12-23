@@ -170,6 +170,20 @@ depends on it: eval, marker-position accuracy, `/api/explain`) is missing, pendi
   propose them again. If re-proposed, comment `@dependabot rebase` (the owner must post it: bot
   commands from Claude's GitHub account are neutralised).
 
+### First real identification runs (2026-12-23)
+
+- The key works on Production and Preview; `NEBIUS_VISION_MODEL` is `nvidia/Nemotron-3.5-Super-VL` and
+  was set for Production only when last checked (without it, previews run in demo mode).
+- Owner's bike: Canyon Ultimate CF SL, **SRAM Rival eTap AXS (D1)**, **Elite Marvel 50** (generation to
+  confirm), Schwalbe One. His photos stay out of the repo.
+- What we learned: the full view alone is too coarse for small text; crops of the original (#33) read
+  the tire every time. Unmarked groupset parts stay null or change from run to run. Asking for a
+  "best guess" gives confident wrong Shimano parts: don't bring that back. Rims with dark-on-dark
+  logos were never read. DeepSeek V4.1 Flash read text but guessed wrong brands with high confidence.
+- The rotor mount was pre-filled as 6-bolt, while Marvel hubs are Center Lock: don't trust it blindly.
+- `test/identify-variants` and `test/identify-detail-crops` are throwaway branches: never merge them.
+- Idea to decide with the owner: one "which groupset?" question that fills all its parts.
+
 ## 7. Next steps (revised: no-key work first, then key work)
 
 Original SPEC §14 plan (weeks 1–12, Dec 19–Mar 10) is well ahead of schedule on product surface;
