@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { groupsetBrandSchema } from "./groupset-observation";
 import { markingsSchema, rotorObservationSchema } from "./identification";
 
 import { jpegDataUrlSchema } from "./garage-storage";
@@ -73,6 +74,8 @@ export const identifyResponseSchema = z.object({
   /** Merged rotor observation over all photos, when the model reported one. */
   rotorMount: rotorObservationSchema.optional(),
   markings: markingsSchema,
+  /** SRAM or Shimano, when the drivetrain crop settled it. */
+  groupsetBrand: groupsetBrandSchema.nullish(),
 });
 export type IdentifyResponse = z.infer<typeof identifyResponseSchema>;
 

@@ -18,6 +18,8 @@ import {
 } from "@/domain/merge-identifications";
 import { createTokenFactoryClient } from "@/lib/ai/client";
 import { identifyComponents } from "@/lib/ai/identify";
+import { identifyGroupsetBrand } from "@/lib/ai/groupset";
+import { DETAIL_CROP_AREAS } from "@/lib/ai/prompts/identify";
 import { describeAiError } from "@/lib/ai/describe-error";
 import { summarizeIdentifications } from "@/lib/ai/summarize-identifications";
 import { matchBike } from "@/domain/bike-matching";
@@ -110,6 +112,16 @@ export async function POST(request: Request): Promise<Response> {
 
   try {
     const client = createTokenFactoryClient(visionEnv);
+    // Asked alongside the main identification, so it adds no waiting time.
+    const drivetrain = decoded.find((photo) => photo.kind === "whole")?.details[
+      DETAIL_CROP_AREAS.indexOf("bottom left")
+    ];
+    const groupsetQuestion = drivetrain
+      ? identifyGroupsetBrand(client, visionEnv.NEBIUS_VISION_MODEL, {
+          data: drivetrain,
+          mimeType: "image/jpeg",
+        })
+      : Promise.resolve(null);
     const groups: IdentificationGroup[] = [];
     const rotorObservations: (RotorObservation | undefined)[] = [];
     const markings: string[] = [];
@@ -156,10 +168,15 @@ export async function POST(request: Request): Promise<Response> {
       markings.push(...result.markings);
     }
     const identifications = mergeIdentifications(groups);
+    const groupsetBrand = await groupsetQuestion;
     // Ids from our own list only: the markings themselves are photo content and stay out of the logs.
-    const bikes = matchBike({ markings, identifications }, getBikeBuilds(), getCatalog());
+    const bikes = matchBike(
+      { markings, identifications, groupsetBrand },
+      getBikeBuilds(),
+      getCatalog(),
+    );
     console.info(
-      `identify: bike ${bikes.status} ${bikes.candidates.map(({ build }) => build.id).join(",")}`,
+      `identify: groupset=${groupsetBrand ?? "unsettled"} bike ${bikes.status} ${bikes.candidates.map(({ build }) => build.id).join(",")}`,
     );
     return Response.json(
       identifyResponseSchema.parse({
@@ -167,6 +184,7 @@ export async function POST(request: Request): Promise<Response> {
         identifications,
         rotorMount: mergeRotorObservations(rotorObservations),
         markings,
+        groupsetBrand,
       }),
     );
   } catch (error) {

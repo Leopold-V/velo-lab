@@ -275,6 +275,10 @@ evidence }`: what the photos show about the disc rotors, which have no slot (spl
   `Bike.rotorMount`.
 - The response also carries `markings: string[]`, the text read on the bike. It is matched against
   `data/bikes` (`src/domain/bike-matching`), returned to the browser, and never logged.
+- **SRAM or Shimano?** Alongside, one closed question goes out twice (each brand named first once)
+  with the enlarged drivetrain crop only. The brand counts only if both answers agree and rest on
+  what was seen (battery on the front derailleur or not). It only narrows the versions of the
+  recognised bike; it never names a part.
 - Entries for something that has no slot (e.g. "frame") are ignored; the rest of the answer is kept.
 - Naming rule: high confidence needs a marking the model quotes; two equally plausible brands →
   null. A confident wrong part is worse than an unknown one.
